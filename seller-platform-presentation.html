@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Seller Platform – Presentation – Adi Mizrahi</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --page-bg:#E2DED6; --surface:#F5F3EF; --ink:#0C0B0A; --muted:#5A544C; --soft:#7A736A; --line:#D3CEC5;
+  --accent:#E86A9B; --accent-wash:#F7DCE6; --ok:#2F7D5B; --ok-wash:#DCEFE5;
+  --warn:#9A6B12; --warn-wash:#FBF0D6; --err:#B3261E; --err-wash:#FBE3E1;
+  --font:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:var(--page-bg);overflow:hidden}
+body{font-family:var(--font);color:var(--ink);-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}
+
+/* stage: fixed 1600x900 canvas scaled to fit */
+.viewport{position:fixed;inset:0;overflow:hidden}
+.deck{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:center center;transform:translate(-50%,-50%)}
+.slide{position:absolute;inset:0;background:var(--surface);border-radius:40px;padding:88px 110px;display:flex;flex-direction:column;gap:28px;
+  opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .45s ease,transform .45s ease,visibility .45s}
+.slide.active{opacity:1;visibility:visible;transform:none}
+.slide.dark{background:var(--ink);color:var(--surface)}
+@media (prefers-reduced-motion:reduce){.slide{transition:none}}
+
+.label{position:absolute;top:44px;left:110px;font-size:16px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+h1{font-size:76px;font-weight:600;letter-spacing:-.025em;line-height:1.08;max-width:17ch}
+h1,h2{text-wrap:pretty}
+h2{font-size:56px;font-weight:600;letter-spacing:-.02em;line-height:1.12;max-width:22ch}
+.sub{font-size:24px;color:var(--muted);max-width:52ch;line-height:1.5}
+.dark .sub{color:#CFC9C0}
+.fill{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+.fill img,.fill video{max-height:100%;width:auto;object-fit:contain;border-radius:20px}
+.split{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1.35fr;gap:72px;align-items:center}
+.split .txt{display:flex;flex-direction:column;gap:28px}
+.split .media{height:100%;min-height:0;display:flex;align-items:center;justify-content:center}
+.split.users{grid-template-columns:1fr 1.3fr;gap:64px}
+.split.wide{grid-template-columns:1fr 1.6fr;gap:64px}
+.split.wide .media img{width:100%;max-height:100%}
+.split .media img,.split .media video{max-height:100%;border-radius:20px;object-fit:contain}
+
+/* cover */
+.cover{justify-content:center;gap:36px}
+.cover .meta{margin-top:20px}
+.cover .top{display:flex;align-items:center;gap:14px;font-size:20px;color:var(--soft)}
+.cover .top img{height:26px}
+.cover .dot{width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.meta{display:flex;gap:96px}
+.meta .k{font-size:14px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:rgba(12,11,10,.4);margin-bottom:8px}
+.meta .v{font-size:22px;font-weight:600}
+
+/* cards */
+.row{display:grid;gap:20px;flex:1;min-height:0}
+.r2{grid-template-columns:repeat(2,1fr)}.r3{grid-template-columns:repeat(3,1fr)}.r4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--page-bg);border-radius:24px;padding:36px;display:flex;flex-direction:column;gap:14px}
+.card .tag{font-size:15px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+.card h3{font-size:32px;font-weight:600;letter-spacing:-.01em}
+.card p{font-size:21px;color:var(--muted);line-height:1.45}
+.card.focus{background:var(--ink);color:var(--surface)}
+.card.focus p,.card.focus .tag{color:#CFC9C0}
+.card .ico{width:64px;height:64px;border-radius:18px;background:var(--surface);display:grid;place-items:center;margin-bottom:auto}
+.card .ico svg{width:30px;height:30px;stroke:var(--accent);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* options */
+.opt{background:var(--page-bg);border-radius:24px;padding:22px;display:flex;flex-direction:column;gap:14px;border:3px solid transparent;min-height:0}
+.opt img{border-radius:14px;background:var(--surface);flex:1;min-height:0;object-fit:contain;width:100%}
+.opt h3{font-size:26px;font-weight:600}
+.opt .n{font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);display:flex;justify-content:space-between}
+.opt.chosen{border-color:var(--accent);background:var(--surface)}
+.pick{background:var(--accent);color:#fff;border-radius:999px;padding:2px 12px}
+.opt .x{font-size:18px;color:#9A4A2E}
+
+/* flow chips */
+.chain{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.chain .s{background:var(--page-bg);border-radius:999px;padding:12px 24px;font-size:20px;font-weight:500}
+.chain .s.on{background:var(--accent);color:#fff}
+.chain .a{color:var(--soft);font-size:22px}
+
+/* AI folder */
+.ai{flex:1;min-height:0;display:flex;justify-content:center;align-items:center;gap:56px}
+.folder{background:var(--page-bg);border-radius:28px;padding:34px;display:flex;flex-direction:column;gap:14px;width:620px}
+.folder .fh{display:flex;align-items:center;gap:12px;font-size:20px;font-weight:600;margin-bottom:6px}
+.folder .fh svg{width:28px;height:28px;stroke:var(--ink);fill:none;stroke-width:1.8;stroke-linejoin:round}
+.file{background:var(--surface);border-radius:16px;padding:18px 22px;display:flex;align-items:center;gap:16px;font-size:21px;font-weight:500}
+.file .b{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:14px;font-weight:700;color:#fff;flex:none}
+.file small{display:block;font-size:15px;font-weight:400;color:var(--soft)}
+.arrow{font-size:44px;color:var(--accent)}
+.ai-out .chips{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.ai-out .chips span{background:var(--page-bg);border-radius:999px;padding:10px 22px;font-size:20px;font-weight:500}
+/* micro-interaction: files drop into the folder, then outputs appear */
+.ai .file,.ai .arrow,.ai .chips span{opacity:0}
+.slide.active .ai .file{animation:dropIn .6s cubic-bezier(.2,.8,.25,1.15) forwards}
+.slide.active .ai .file:nth-of-type(2){animation-delay:.35s}
+.slide.active .ai .file:nth-of-type(3){animation-delay:.6s}
+.slide.active .ai .file:nth-of-type(4){animation-delay:.85s}
+.slide.active .ai .file:nth-of-type(5){animation-delay:1.1s}
+.slide.active .ai .folder{animation:settle .35s ease 1.6s}
+.slide.active .ai .arrow{animation:fadeR .5s ease 1.8s forwards}
+.slide.active .ai .chips span{animation:fadeR .45s ease forwards}
+.slide.active .ai .chips span:nth-child(1){animation-delay:2.05s}
+.slide.active .ai .chips span:nth-child(2){animation-delay:2.2s}
+.slide.active .ai .chips span:nth-child(3){animation-delay:2.35s}
+.slide.active .ai .chips span:nth-child(4){animation-delay:2.5s}
+@keyframes dropIn{0%{opacity:0;transform:translate(-60px,-120px) rotate(-6deg) scale(.92);box-shadow:0 24px 40px rgba(12,11,10,.14)}
+  70%{opacity:1;box-shadow:0 10px 20px rgba(12,11,10,.08)}100%{opacity:1;transform:none;box-shadow:none}}
+@keyframes settle{50%{transform:scale(1.015)}}
+@keyframes fadeR{from{opacity:0;transform:translateX(-12px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.ai .file,.ai .arrow,.ai .chips span{opacity:1;animation:none!important}}
+
+/* states */
+.states{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;gap:18px}
+.st{background:#fff;border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:16px}
+.st .tag{font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+.st .ui,.st .modal{font-family:'Inter',system-ui,sans-serif;margin:auto 0}
+.ui{background:#fff;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px;font-size:16px;box-shadow:0 2px 10px rgba(12,11,10,.05)}
+.inp{border:1.5px solid #D9DCE3;border-radius:10px;padding:10px 14px;color:#9AA0AC;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.inp.focus{border-color:var(--accent);color:var(--ink)}
+.btn{background:var(--accent);color:#fff;border-radius:8px;padding:6px 14px;font-size:14px;font-weight:600;white-space:nowrap}
+.btn.off{background:#F1C3D5}
+.bn{border-radius:10px;padding:10px 14px;font-weight:600;display:flex;align-items:center;gap:10px}
+.bn.ok{background:var(--ok-wash);color:var(--ok)}.bn.warn{background:var(--warn-wash);color:var(--warn)}.bn.err{background:var(--err-wash);color:var(--err)}
+.bn i{font-style:normal;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:13px;color:#fff;flex:none}
+.ok i{background:var(--ok)}.warn i{background:#D9A23A}.err i{background:var(--err)}
+.spin{width:18px;height:18px;border-radius:50%;border:2.5px solid #F1C3D5;border-top-color:var(--accent);animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.fld{display:flex;gap:8px;align-items:stretch}
+.inp2{flex:1;min-width:0;border:1.5px solid #C9CCD6;border-radius:10px;padding:9px 12px;display:flex;align-items:center;gap:8px;color:#14161C;font-size:15px;white-space:nowrap;overflow:hidden}
+.inp2.ph{color:#9AA0AC}
+.inp2 svg{width:16px;height:16px;stroke:#8A8F9C;fill:none;stroke-width:2;stroke-linecap:round;flex:none}
+.btn2{flex:none;background:#F2648F;color:#fff;border-radius:8px;padding:0 12px;font-size:14px;font-weight:600;display:flex;align-items:center;gap:7px;white-space:nowrap}
+.spin.w{width:14px;height:14px;border:2px solid transparent;border-top-color:#fff;border-left-color:#fff}
+.skel{height:12px;border-radius:6px;background:#EEF0F4}
+.modal{border-radius:14px;padding:16px;background:#fff;box-shadow:0 10px 30px rgba(12,11,10,.14);display:flex;flex-direction:column;gap:10px}
+.modal b{font-size:17px}
+.modal .acts{display:flex;justify-content:flex-end;gap:8px}
+.ghost{border:1.5px solid var(--accent);color:var(--accent);border-radius:8px;padding:5px 12px;font-size:14px;font-weight:600}
+
+
+/* users slide */
+.zoom{position:relative;width:100%;aspect-ratio:1548/876;border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 10px 30px rgba(12,11,10,.08)}
+.zoom .inner{position:absolute;inset:0;transform-origin:61.2% 46.1%;transition:transform 1.4s cubic-bezier(.65,0,.35,1)}
+.zoom img{width:100%;height:100%;object-fit:cover;border-radius:0}
+.zoom .hl{position:absolute;left:46.6%;top:43%;width:29.2%;height:6.4%;border:1.5px solid var(--accent);border-radius:10px;background:rgba(232,106,155,.12);opacity:0;transform:scale(1.25);transition:opacity .4s ease,transform .4s ease}
+.slide.active .zoom .inner{transform:scale(2.1);transition-delay:.7s}
+.slide.active .zoom .hl{opacity:1;transform:none;transition-delay:2s}
+.slide.active .zoom .hl{animation:pulse 1.2s ease 2.4s 2}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(232,106,155,.18)}}
+.pains{display:flex;flex-direction:column;gap:12px}
+.pains .ph{font-size:20px;font-weight:600;color:var(--ink);margin-bottom:2px}
+.pain{display:flex;align-items:center;gap:14px;padding:4px 0;font-size:20px;font-weight:500}
+.pain svg{width:44px;height:44px;padding:10px;border:1px solid var(--accent);border-radius:50%;stroke:var(--accent);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* logo tiles */
+.logo{background:#fff;border-radius:18px;padding:18px 26px;display:flex;align-items:center;justify-content:center;gap:12px;min-height:76px;box-shadow:0 4px 14px rgba(12,11,10,.06);font-size:20px;font-weight:600}
+.logo img{max-height:40px;max-width:180px;width:auto;border-radius:0}
+.logo span{display:none}
+.logo.txt img{display:none}.logo.txt span{display:block}
+.logo.hub{min-height:120px;padding:24px 36px;font-size:26px;border:1px solid var(--accent)}
+.logo.hub img{max-height:56px;max-width:240px}
+.logo.rf{border:1px solid var(--accent)}
+.logo.bare{background:transparent;box-shadow:none;border:1px solid var(--line)}
+.logo.bare img{max-height:26px;max-width:150px}
+.net{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:0}
+.net svg.fan{width:300px;height:444px;flex:none}
+.fan path,.link path{fill:none;stroke:var(--accent);stroke-width:1.2;stroke-dasharray:6 6;animation:flow 1s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-12}}
+.tools{display:flex;flex-direction:column;gap:16px;width:300px}
+.slide.active .tools .logo{animation:fadeR .45s ease backwards}
+.slide.active .tools .logo:nth-child(2){animation-delay:.1s}.slide.active .tools .logo:nth-child(3){animation-delay:.2s}
+.slide.active .tools .logo:nth-child(4){animation-delay:.3s}.slide.active .tools .logo:nth-child(5){animation-delay:.4s}
+
+/* migration slide */
+.mig{display:flex;align-items:center;justify-content:center;gap:0;margin-top:auto}
+.mig .logo{width:320px}
+.link{position:relative;width:260px;height:40px}
+.link svg{width:100%;height:100%}
+.link .pill{position:absolute;left:50%;top:-26px;transform:translateX(-50%);background:var(--accent-wash);color:#B23A6B;border-radius:999px;padding:4px 14px;font-size:14px;font-weight:600;white-space:nowrap}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:40px;margin-bottom:auto}
+.seg .card{gap:12px}
+.seg .card.need{background:var(--accent-wash)}
+.badge{align-self:flex-start;border-radius:999px;padding:6px 14px;font-size:15px;font-weight:600;display:inline-flex;align-items:center;gap:8px}
+.badge.ok{background:var(--ok-wash);color:var(--ok)}
+.badge.act{background:#fff;color:#B23A6B}
+
+
+/* sticky notes */
+.notes{width:1060px;margin:auto;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:210px;gap:28px 40px}
+.note{background:#FFF59A;box-shadow:0 10px 18px rgba(12,11,10,.1);display:grid;place-items:center;text-align:center;padding:22px 30px;font-size:21px;font-weight:500;line-height:1.35;transform:rotate(var(--r))}
+.slide.active .note{animation:stick .45s cubic-bezier(.2,.8,.25,1.2) backwards}
+.slide.active .note:nth-child(2){animation-delay:.08s}.slide.active .note:nth-child(3){animation-delay:.16s}
+.slide.active .note:nth-child(4){animation-delay:.24s}.slide.active .note:nth-child(5){animation-delay:.32s}.slide.active .note:nth-child(6){animation-delay:.4s}
+@keyframes stick{from{opacity:0;transform:rotate(var(--r)) translateY(-16px) scale(.96)}}
+
+/* centered slide */
+.slide.centered .seg{margin:auto;width:820px;grid-template-columns:1fr;gap:30px;text-align:left}
+.slide.centered .seg .card{padding:28px 34px}
+.slide.active .seg .card.need{animation:grow .6s cubic-bezier(.2,.8,.25,1.2) .7s forwards}
+.slide.active .seg .card:not(.need){animation:dim .5s ease .7s forwards}
+@keyframes grow{to{transform:scale(1.08)}}
+
+
+/* rollout: reveal the chosen option */
+.row:not(.mini) .opt.chosen{border-color:transparent;background:var(--page-bg)}
+.row:not(.mini) .opt.chosen .pick{opacity:0;transform:scale(.6)}
+.slide.active .row:not(.mini) .opt.chosen{animation:choose .6s ease 1.8s forwards}
+.slide.active .row:not(.mini) .opt.chosen .pick{animation:pop .45s cubic-bezier(.2,.8,.25,1.4) 2.1s forwards}
+.slide.active .row:not(.mini) .opt:not(.chosen){animation:dimSoft .6s ease 2.1s forwards}
+@keyframes choose{to{border-color:var(--accent);background:var(--surface)}}
+@keyframes pop{to{opacity:1;transform:none}}
+@keyframes dimSoft{to{opacity:.6}}
+
+/* rollout -> live morph */
+.slide.morph{transform:none;transition:none}
+.slide.active.morph{animation:bgIn .5s ease forwards}
+@keyframes bgIn{from{background:transparent}to{background:var(--surface)}}
+.slide.morph h2{opacity:0}
+.slide.active.morph h2{animation:titleIn .7s cubic-bezier(.33,1,.68,1) .4s forwards}
+.mini-wrap{flex:none;height:var(--h0,600px);position:relative}
+.row.mini{backface-visibility:hidden;position:absolute;left:0;right:0;top:0;height:var(--h0,600px);transform-origin:top left;will-change:transform}
+.row.mini .opt:not(.chosen){opacity:.6}
+.slide.active .row.mini{animation:rowShrink 1.5s cubic-bezier(.65,0,.35,1) .25s forwards}
+.slide.active .row.mini .opt:not(.chosen){animation:dim 1.5s cubic-bezier(.65,0,.35,1) .25s forwards}
+.fill.rise{opacity:0}
+.fill.side{position:absolute;top:0;bottom:0;right:0;width:50%}
+.fill.side img{max-width:100%;max-height:100%}
+.slide.active .fill.rise{animation:rise 1.2s cubic-bezier(.16,1,.3,1) 1.35s forwards}
+@keyframes titleIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes rowShrink{to{transform:translateY(calc(var(--h0,600px)*.275)) scale(.45)}}
+@keyframes dim{to{opacity:.45}}
+@keyframes rise{from{opacity:0;transform:translateX(40px) scale(.98);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@media (prefers-reduced-motion:reduce){.row.mini{transform:translateY(calc(var(--h0,600px)*.275)) scale(.45);animation:none!important}.fill.rise{opacity:1;animation:none!important}.slide.morph h2{opacity:1;animation:none!important}.row:not(.mini) .opt.chosen{border-color:var(--accent);background:var(--surface);animation:none!important}.row:not(.mini) .opt.chosen .pick{opacity:1;transform:none;animation:none!important}}
+
+.states-split{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:56px}
+.states-split .states{display:flex;flex-direction:column;justify-content:center;gap:0}
+.states-split .st{background:none;border-radius:0;padding:14px 0;display:grid;grid-template-columns:150px minmax(0,1fr);align-items:center;gap:20px;border-top:1px solid var(--line)}
+.states-split .st:first-child{border-top:0}
+.states-split .st .tag{font-size:13px}
+.states-split .st .ui,.states-split .st .modal{margin:0;font-size:14px;padding:10px 12px}
+.states-split .st .modal{padding:12px 14px;gap:10px;flex-direction:row;align-items:center;justify-content:space-between}
+.states-split .st .modal b{font-size:14px}
+.states-split .inp2{font-size:13px;padding:7px 9px;text-overflow:ellipsis}
+.states-split .inp{white-space:nowrap;overflow:hidden;font-size:13px}
+.states-split .btn2{font-size:12px;padding:0 10px}
+.states-split .bn{padding:8px 12px;font-size:14px}
+.shot{height:100%;min-height:0;display:flex;align-items:center}
+.shot img{width:100%;height:auto;max-height:100%;object-fit:contain;border-radius:16px;box-shadow:0 10px 30px rgba(12,11,10,.08)}
+
+
+/* campaign id animation */
+.cid{background:#F5F3F0;border-radius:33px;width:1157px;max-width:100%;padding:70px 60px;display:grid;grid-template-columns:auto auto 1fr;gap:48px;align-items:start;font-family:'Inter',system-ui,sans-serif;font-size:25px;color:#0C0B0A}
+.cid b{font-weight:700}
+.cid-arrow{width:124px;height:20px;margin-top:9px}
+.cid-arrow path{fill:none;stroke:#0C0B0A;stroke-width:2;stroke-dasharray:160;stroke-dashoffset:160}
+.cid-h{display:flex;align-items:center;gap:10px}
+.cid-ok{width:28px;height:28px;border-radius:50%;background:#E8F5E9;border:1px solid #2E7D32;display:grid;place-items:center;transform:scale(0)}
+.cid-ok svg{width:18px;height:18px;fill:none;stroke:#2E7D32;stroke-width:2}
+.cid ul{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:30px}
+.cid-in,.cid-h,.cid li{opacity:0;transform:translateY(-18px)}
+.slide.active .cid-in{animation:fromL .6s cubic-bezier(.2,.8,.2,1) .3s forwards}
+.slide.active .cid-arrow path{animation:draw .6s ease 1s forwards}
+.slide.active .cid-h{animation:fromL .5s cubic-bezier(.2,.8,.2,1) 1.5s forwards}
+.slide.active .cid li{animation:fromL .5s cubic-bezier(.2,.8,.2,1) calc(1.9s + var(--i)*.28s) forwards}
+.slide.active .cid-ok{animation:popIn .4s cubic-bezier(.2,.8,.25,1.5) 3.4s forwards}
+@keyframes fromL{to{opacity:1;transform:none}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes popIn{to{transform:none}}
+@media (prefers-reduced-motion:reduce){.cid-in,.cid-h,.cid li{opacity:1;transform:none;animation:none!important}.cid-arrow path{stroke-dashoffset:0;animation:none!important}.cid-ok{transform:none;animation:none!important}}
+
+.fixes{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start;margin:auto 0}
+.fix{display:flex;flex-direction:column;gap:6px;min-height:0}
+.fix .n{font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.fix h3{font-size:28px;font-weight:600}
+.fix .pic{min-height:0;margin-top:18px;display:flex;justify-content:flex-start}
+.fix .pic img{max-height:330px;max-width:100%;object-fit:contain}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:auto 0}
+.stat{background:var(--page-bg);border-radius:24px;padding:34px 36px;display:flex;flex-direction:column;gap:18px}
+.stat .n{font-size:88px;color:var(--ink);font-weight:600;letter-spacing:-.04em;line-height:1}
+.stat .n span{color:inherit}
+.stat .l{font-size:22px;color:var(--ink);line-height:1.4}
+
+/* lessons */
+.lessons{display:grid;grid-template-columns:1fr;gap:16px;width:900px;margin:auto 0}
+.lessons .card{flex-direction:row;align-items:center;gap:28px;padding:28px 36px}
+.lessons .card h3{font-size:30px;line-height:1.25}
+.lessons .card .num{min-width:64px;font-variant-numeric:tabular-nums;font-size:48px;font-weight:600;color:var(--accent);line-height:1}
+
+/* end */
+.end{justify-content:center;align-items:flex-start}
+.end h1{max-width:none}
+.end .links{display:flex;gap:16px;margin-top:12px}
+.end .links a{font-size:20px;color:var(--ink);text-decoration:none;border:1.5px solid var(--line);border-radius:999px;padding:12px 26px}
+.end .links a:hover{border-color:var(--accent)}
+
+/* chrome */
+.hud{position:fixed;left:0;right:0;bottom:18px;display:flex;justify-content:center;align-items:center;gap:14px;z-index:5;pointer-events:none}
+.hud>*{pointer-events:auto}
+.hud button{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.75);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  font:500 18px var(--font);color:var(--ink);cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.08)}
+.hud button:disabled{opacity:.35;cursor:default}
+.hud button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.count{font-size:14px;font-variant-numeric:tabular-nums;color:var(--muted);background:rgba(255,255,255,.75);border-radius:999px;padding:10px 16px;backdrop-filter:blur(16px)}
+.progress{position:fixed;top:0;left:0;height:3px;background:var(--accent);transition:width .4s ease;z-index:6}
+.back{position:fixed;top:16px;left:20px;font-size:14px;color:var(--muted);text-decoration:none;z-index:6}
+.back:hover{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<a class="back" href="seller-platform.html">← Case study</a>
+
+<div class="viewport">
+<div class="deck" id="deck">
+
+  <!-- 1 Cover -->
+  <section class="slide cover">
+    <div class="label">Case study</div>
+    <div class="top"><img src="images and videos/blue logo roundforest.svg" alt="Roundforest"><span class="dot"></span><span>B2B SaaS</span></div>
+    <h1>Seller platform</h1>
+    <div class="meta">
+      <div><div class="k">Role</div><div class="v">Sole Product Designer</div></div>
+      <div><div class="k">Team</div><div class="v">Product · Engineering · CS</div></div>
+      <div><div class="k">Duration</div><div class="v">2 months</div></div>
+    </div>
+  </section>
+
+  <!-- 2 Context -->
+  <section class="slide">
+    <div class="label">Context</div>
+    <h2 style="max-width:none">Platform for sellers to manage and optimize their RF performance.</h2>
+    <div class="split wide">
+      <div class="txt">
+        <p class="sub">Sellers offer higher commission, we promote their products. Here they track performance and manage inventory.</p>
+      </div>
+      <div class="media"><img src="images and videos/Overview 2.webp" alt="Seller Platform dashboard overview"></div>
+    </div>
+  </section>
+
+  <!-- 3 Users -->
+  <section class="slide">
+    <div class="label">Users</div>
+    <h2 style="max-width:none">Who are the users?</h2>
+    <div class="split users">
+      <div class="txt">
+        <p class="sub">Amazon sellers (stores) working directly with RF.</p>
+        <div class="pains">
+          <span class="ph">Their day-to-day load</span>
+          <div class="pain"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Multiple performance tools</div>
+          <div class="pain"><svg viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>Stock management</div>
+          <div class="pain"><svg viewBox="0 0 24 24"><path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg>Pricing &amp; commission decisions</div>
+          <div class="pain"><svg viewBox="0 0 24 24"><path d="M3 11v2a1 1 0 0 0 1 1h3l5 4V6L7 10H4a1 1 0 0 0-1 1z"/><path d="M16 9a4 4 0 0 1 0 6"/></svg>Ads &amp; campaigns</div>
+        </div>
+      </div>
+      <div class="media"><div class="zoom"><div class="inner"><img src="images and videos/amazon-store-page-2.webp" alt="Amazon product page with the seller's store name"><div class="hl"></div></div></div></div>
+    </div>
+  </section>
+
+  <!-- 4 Problem: requirement -->
+  <section class="slide">
+    <div class="label">Problem</div>
+    <h2 style="max-width:none">Amazon's new rule: connect through Creators,<br>or lose the data.</h2>
+    <div class="net">
+      <div class="logo hub"><img src="images and videos/logos/amazon-creators.svg" alt="Amazon Creators" onerror="this.parentNode.classList.add('txt')"><span>Amazon Creators</span></div>
+      <svg class="fan" viewBox="0 0 300 444" aria-hidden="true">
+        <path d="M0 222 C150 222 150 38 300 38"/><path d="M0 222 C150 222 150 130 300 130"/><path d="M0 222 L300 222"/>
+        <path d="M0 222 C150 222 150 314 300 314"/><path d="M0 222 C150 222 150 406 300 406"/>
+      </svg>
+      <div class="tools">
+        <div class="logo rf"><img src="images and videos/blue logo roundforest.svg" alt="Roundforest Seller Platform"></div>
+        <div class="logo bare"><img src="images and videos/logos/helium10.png" alt="Helium 10" onerror="this.parentNode.classList.add('txt')"><span>Helium 10</span></div>
+        <div class="logo bare"><img src="images and videos/logos/jungle-scout.png" alt="Jungle Scout" onerror="this.parentNode.classList.add('txt')"><span>Jungle Scout</span></div>
+        <div class="logo bare"><img src="images and videos/logos/perpetua.png" alt="Perpetua" onerror="this.parentNode.classList.add('txt')"><span>Perpetua</span></div>
+        <div class="logo bare"><img src="images and videos/logos/pacvue.png" alt="Pacvue" onerror="this.parentNode.classList.add('txt')"><span>Pacvue</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 Problem: seller types -->
+  <section class="slide centered">
+    <div class="label">Problem</div>
+    <h2 style="max-width:none">The real challenge</h2>
+    <div class="seg">
+      <div class="card"><h3>New sellers</h3><p>Signed with RF after the migration, so they're connected automatically.</p></div>
+      <div class="card need"><h3>Existing sellers</h3><p>Already use the RF platform. The new Amazon policy means they must migrate.</p></div>
+    </div>
+  </section>
+
+  <!-- 4 Discovery -->
+  <section class="slide">
+    <div class="label">Discovery</div>
+    <h2 style="max-width:none">Asking before designing.</h2>
+    <p class="sub" style="max-width:none">What I asked product, CS and engineering.</p>
+    <div class="notes">
+      <div class="note" style="--r:-2deg">How is our platform different from Amazon's dashboards?</div>
+      <div class="note" style="--r:1.5deg">What value do we bring over the other dashboards users rely on in their daily routine?</div>
+      <div class="note" style="--r:-1deg">How often do users actually use the platform?</div>
+      <div class="note" style="--r:2deg">Based on the data, which features are users interacting with the most?</div>
+      <div class="note" style="--r:-1.5deg">What features matter most to our business?</div>
+      <div class="note" style="--r:1deg">How are we measuring success? What are Seller Platform KPIs?</div>
+    </div>
+  </section>
+
+  <!-- 5 Hands-on design with AI -->
+  <section class="slide">
+    <div class="label">Hands-on design with AI</div>
+    <h2 style="max-width:none">I started with context, then prompts.</h2>
+    <div class="ai">
+      <div class="folder">
+        <div class="fh"><svg viewBox="0 0 24 24"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h4.6l2 2.2h8.4A1.5 1.5 0 0 1 21 8.7v9.8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z"/></svg>Project folder</div>
+        <div class="file"><span class="b" style="background:#E86A9B">01</span><div>User persona<small>Who the seller is</small></div></div>
+        <div class="file"><span class="b" style="background:#0C0B0A">02</span><div>Design system<small>Tokens, components</small></div></div>
+        <div class="file"><span class="b" style="background:#2F7D5B">03</span><div>Product requirements<small>What we ship</small></div></div>
+        <div class="file"><span class="b" style="background:#7A736A">04</span><div>UX instructions<small>How it should behave</small></div></div>
+      </div>
+      <div class="arrow">→</div>
+      <div class="ai-out">
+        <div class="chips"><span>Flows</span><span>Screens</span><span>States</span><span>Prototype</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 Insight -->
+  <section class="slide">
+    <div class="label">Insight</div>
+    <h2 style="max-width:none">Turns out, one campaign ID was all we needed.</h2>
+    <p class="sub">A constraints session with backend showed the system could detect every campaign from a single input.</p>
+    <div class="fill"><div class="cid" role="img" aria-label="One campaign ID detects all of the seller's campaign IDs">
+      <div class="cid-in"><b>CAMPAIGN ID</b> - 3RPYUKVMH1K4Q</div>
+      <svg class="cid-arrow" viewBox="0 0 124 20" aria-hidden="true"><path d="M2 10H120M110 1l10 9-10 9"/></svg>
+      <div class="cid-out"><div class="cid-h"><b>All Seller's Campaign IDs</b><span class="cid-ok"><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-8"/></svg></span></div><ul><li style="--i:0">8GNYUKVMH1K4H</li><li style="--i:1">6RPNKKVMHPO9U</li><li style="--i:2">56GHUKVMH1M7L</li><li style="--i:3">9RPYLNDMH1K6G</li><li style="--i:4">2VVYUKVMH1GV5</li></ul></div>
+    </div></div>
+  </section>
+
+  <!-- 7 Solution -->
+  <section class="slide">
+    <div class="label">Solution</div>
+    <h2 style="max-width:none">The seller types once. The system does the rest.</h2>
+    <div class="fill" style="align-items:flex-start;margin-top:-8px"><video src="images and videos/Connection flow — single ID → all campaigns.mov" autoplay muted loop playsinline aria-label="Connection flow: a single ID detects all campaigns"></video></div>
+  </section>
+
+  <!-- 8 States & edge cases: map -->
+  <section class="slide">
+    <div class="label">Design process</div>
+    <h2 style="max-width:none">States and Edge cases</h2>
+    <div class="states-split">
+      <div class="states">
+      <div class="st"><span class="tag">Empty</span>
+        <div class="ui"><div class="fld"><div class="inp2 ph"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>e.g. ENTITY3R0X9LZZY</div><span class="btn2">Detect Campaigns</span></div></div></div>
+      <div class="st"><span class="tag">Loading</span>
+        <div class="ui"><div class="fld"><div class="inp2"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>ENTITY3R45X945</div><span class="btn2"><span class="spin w"></span>Detecting...</span></div></div></div>
+      <div class="st"><span class="tag">Success</span>
+        <div class="ui"><div class="bn ok"><i>✓</i>3 campaigns detected</div></div></div>
+      <div class="st"><span class="tag">Duplicates</span>
+        <div class="ui"><div class="bn warn"><i>!</i>3 already added · skipped duplicates</div></div></div>
+      <div class="st"><span class="tag">Partial failure</span>
+        <div class="ui"><div class="bn err"><i>✕</i>3 failed · needs attention</div></div></div>
+      <div class="st"><span class="tag">Unsaved changes</span>
+        <div class="modal"><b>Continue without saving?</b><div class="acts"><span class="ghost">Cancel</span><span class="btn">Save</span></div></div></div>
+    </div>
+      <div class="shot"><img src="images and videos/Image 4 - Partial sync &amp; error states.svg" alt="Real screen with detected, duplicate and failed campaign groups"></div>
+    </div>
+  </section>
+
+  <!-- 11 Rollout -->
+  <section class="slide">
+    <div class="label">Rollout</div>
+    <h2 style="max-width:none">How do you make a required step feel optional?</h2>
+    <div class="row r3">
+      <div class="opt"><div class="n">Option 1</div><img src="images and videos/Forced Onboarding.svg" alt=""><h3>Forced onboarding</h3><span class="x">High friction</span></div>
+      <div class="opt"><div class="n">Option 2</div><img src="images and videos/Persistent Banners.svg" alt=""><h3>Persistent banners</h3><span class="x">Banner blindness</span></div>
+      <div class="opt chosen"><div class="n">Option 3 <span class="pick">Chosen</span></div><img src="images and videos/Contextual Discovery.svg" alt=""><h3>Contextual discovery</h3><span class="x" style="color:var(--ok)">Workflow intact</span></div>
+    </div>
+  </section>
+
+  <!-- 12 Live -->
+  <section class="slide morph">
+    <div class="label">Rollout</div>
+    <h2 style="max-width:none">Meet sellers where they already work.</h2>
+    <div class="mini-wrap"><div class="row r3 mini" aria-hidden="true">
+      <div class="opt"><div class="n">Option 1</div><img src="images and videos/Forced Onboarding.svg" alt=""><h3>Forced onboarding</h3><span class="x">High friction</span></div>
+      <div class="opt"><div class="n">Option 2</div><img src="images and videos/Persistent Banners.svg" alt=""><h3>Persistent banners</h3><span class="x">Banner blindness</span></div>
+      <div class="opt chosen"><div class="n">Option 3 <span class="pick">Chosen</span></div><img src="images and videos/Contextual Discovery.svg" alt=""><h3>Contextual discovery</h3><span class="x" style="color:var(--ok)">Workflow intact</span></div>
+    </div>
+      <div class="fill rise side"><img src="images and videos/Image 2 - Contextual sidebar tooltip.webp" alt="Sidebar tooltip pointing to Catalog Management"></div>
+    </div>
+  </section>
+
+  <!-- 13 Iteration -->
+  <section class="slide">
+    <div class="label">Iteration</div>
+    <h2>Sellers live in spreadsheets.</h2>
+    <div class="fixes">
+      <div class="fix"><span class="n">Fix 1</span><h3>Bulk paste</h3><div class="pic"><img src="images and videos/bulk.svg" alt="Bulk campaign ID input"></div></div>
+      <div class="fix"><span class="n">Fix 2</span><h3>Explain auto-detection</h3><div class="pic"><img src="images and videos/tooltip for input field.webp" alt="Tooltip on the campaign ID field"></div></div>
+    </div>
+  </section>
+
+  <!-- 14 Outcome -->
+  <section class="slide">
+    <div class="label">Outcome</div>
+    <h2 style="max-width:none">More than we expected.</h2>
+    <div class="stats">
+      <div class="stat"><div class="n">60<span>%</span></div><div class="l">sellers connected in the first week</div></div>
+      <div class="stat"><div class="n">+20<span>%</span></div><div class="l">platform engagement</div></div>
+      <div class="stat"><div class="n">+5<span>%</span></div><div class="l">average extra commission</div></div>
+    </div>
+  </section>
+
+  <!-- 15 Learned -->
+  <section class="slide">
+    <div class="label">Learned</div>
+    <h2>What I learned?</h2>
+    <div class="lessons">
+      <div class="card"><span class="num">01</span><h3>Talk to engineering before sketching.</h3></div>
+      <div class="card"><span class="num">02</span><h3>Launch small. Watch closely. Fix fast.</h3></div>
+    </div>
+  </section>
+
+  <!-- 17 End -->
+  <section class="slide end">
+    <div class="label">Thank you</div>
+    <h1>Questions?</h1>
+    <p class="sub">Adi Mizrahi · Senior Product Designer</p>
+    <div class="links">
+      <a href="index.html">adimiz.com</a>
+      <a href="https://www.linkedin.com/in/adi-mizrahi/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="mailto:adimizrahi66@gmail.com">adimizrahi66@gmail.com</a>
+    </div>
+  </section>
+
+</div>
+</div>
+
+<div class="hud">
+  <button id="prev" aria-label="Previous slide">←</button>
+  <span class="count" id="count" aria-live="polite">1 / 1</span>
+  <button id="next" aria-label="Next slide">→</button>
+  <button id="fs" aria-label="Toggle fullscreen">⤢</button>
+</div>
+
+<script>
+(function(){
+  var deck=document.getElementById('deck'),slides=[].slice.call(deck.querySelectorAll('.slide')),
+      prev=document.getElementById('prev'),next=document.getElementById('next'),
+      count=document.getElementById('count'),bar=document.getElementById('progress'),i=0;
+  function fit(){var s=Math.min(innerWidth/1680,innerHeight/980);deck.style.transform='translate(-50%,-50%) scale('+s+')';}
+  function go(n){
+    i=Math.max(0,Math.min(slides.length-1,n));
+    slides.forEach(function(s,k){
+      var on=k===i;s.classList.toggle('active',on);s.setAttribute('aria-hidden',!on);
+      s.querySelectorAll('video').forEach(function(v){if(on){v.currentTime=0;var p=v.play();if(p&&p.catch)p.catch(function(){});}else v.pause();});
+    });
+    count.textContent=(i+1)+' / '+slides.length;
+    prev.disabled=i===0;next.disabled=i===slides.length-1;
+    bar.style.width=((i+1)/slides.length*100)+'%';
+    try{history.replaceState(null,'','#'+(i+1));}catch(e){}
+  }
+  prev.onclick=function(){go(i-1)};next.onclick=function(){go(i+1)};
+  document.getElementById('fs').onclick=function(){
+    if(document.fullscreenElement)document.exitFullscreen();else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen();
+  };
+  addEventListener('keydown',function(e){
+    if(['ArrowRight','PageDown',' ','Enter'].indexOf(e.key)>-1){e.preventDefault();go(i+1);}
+    else if(['ArrowLeft','PageUp','Backspace'].indexOf(e.key)>-1){e.preventDefault();go(i-1);}
+    else if(e.key==='Home')go(0);else if(e.key==='End')go(slides.length-1);
+    else if(e.key==='f'||e.key==='F')document.getElementById('fs').click();
+  });
+  var x0=null;
+  addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+  addEventListener('touchend',function(e){if(x0===null)return;var d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50)go(i+(d<0?1:-1));x0=null;},{passive:true});
+  addEventListener('resize',fit);fit();
+  var src=slides.filter(function(x){return x.querySelector('.row.r3:not(.mini)')&&x.nextElementSibling&&x.nextElementSibling.classList.contains('morph')})[0];
+  if(src)deck.style.setProperty('--h0',src.querySelector('.row.r3').offsetHeight+'px');
+  var h=parseInt(location.hash.slice(1),10);go(isNaN(h)?0:h-1);
+})();
+</script>
+</body>
+</html>

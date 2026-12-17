@@ -40,6 +40,7 @@ h2{font-size:56px;font-weight:600;letter-spacing:-.02em;line-height:1.12;max-wid
 .split .media{height:100%;min-height:0;display:flex;align-items:center;justify-content:center}
 .split.users{grid-template-columns:1fr 1.3fr;gap:64px}
 .split.wide{grid-template-columns:1fr 1.6fr;gap:64px}
+.split.wide .txt,.split.users .txt{align-self:start}
 .split.wide .media img{width:100%;max-height:100%}
 .split .media img,.split .media video{max-height:100%;border-radius:20px;object-fit:contain}
 
@@ -123,6 +124,7 @@ h2{font-size:56px;font-weight:600;letter-spacing:-.02em;line-height:1.12;max-wid
 .btn.off{background:#F1C3D5}
 .bn{border-radius:10px;padding:10px 14px;font-weight:600;display:flex;align-items:center;gap:10px}
 .bn.ok{background:var(--ok-wash);color:var(--ok)}.bn.warn{background:var(--warn-wash);color:var(--warn)}.bn.err{background:var(--err-wash);color:var(--err)}
+.bn .chev{width:18px;height:18px;margin-left:auto;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .bn i{font-style:normal;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:13px;color:#fff;flex:none}
 .ok i{background:var(--ok)}.warn i{background:#D9A23A}.err i{background:var(--err)}
 .spin{width:18px;height:18px;border-radius:50%;border:2.5px solid #F1C3D5;border-top-color:var(--accent);animation:sp 1s linear infinite}
@@ -173,6 +175,11 @@ h2{font-size:56px;font-weight:600;letter-spacing:-.02em;line-height:1.12;max-wid
 .slide.active .tools .logo:nth-child(2){animation-delay:.1s}.slide.active .tools .logo:nth-child(3){animation-delay:.2s}
 .slide.active .tools .logo:nth-child(4){animation-delay:.3s}.slide.active .tools .logo:nth-child(5){animation-delay:.4s}
 
+.seller{display:flex;flex-direction:column;align-items:center;gap:10px;font-size:18px;font-weight:600;color:var(--muted)}
+.seller img{width:120px;height:auto;border-radius:0}
+.seller span{margin-left:46px}
+.link.short{width:140px;height:40px}
+.slide.active .seller{animation:fadeR .5s ease backwards}
 /* migration slide */
 .mig{display:flex;align-items:center;justify-content:center;gap:0;margin-top:auto}
 .mig .logo{width:320px}
@@ -277,6 +284,22 @@ h2{font-size:56px;font-weight:600;letter-spacing:-.02em;line-height:1.12;max-wid
 .fix .pic{min-height:0;margin-top:18px;display:flex;justify-content:flex-start}
 .fix .pic img{max-height:330px;max-width:100%;object-fit:contain}
 
+
+/* task slide with KPI step */
+.task{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:0;transition:gap .8s cubic-bezier(.65,0,.35,1)}
+.task-img{flex:0 0 76%;height:100%;display:flex;align-items:center;justify-content:center;transition:flex-basis .8s cubic-bezier(.65,0,.35,1)}
+.task-img img{max-width:100%;max-height:100%;border-radius:16px;box-shadow:0 10px 30px rgba(12,11,10,.08)}
+.kpis{flex:0 0 0%;overflow:hidden;opacity:0;display:flex;flex-direction:column;gap:22px;transition:flex-basis .8s cubic-bezier(.65,0,.35,1),opacity .5s ease}
+.kpis .kh{font-size:15px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);white-space:nowrap}
+.kpi{display:flex;gap:18px;align-items:flex-start;border-top:1px solid var(--line);padding-top:20px;min-width:380px;opacity:0;transform:translateY(10px);transition:opacity .5s ease,transform .5s ease}
+.kpi .num{font-size:30px;font-weight:700;color:var(--accent);line-height:1.1}
+.kpi p{font-size:26px;font-weight:600;line-height:1.3}
+.slide.active .task{gap:56px;transition-delay:1.4s}
+.slide.active .task-img{flex-basis:58%;transition-delay:1.4s}
+.slide.active .kpis{flex-basis:36%;opacity:1;transition-delay:1.4s,1.75s}
+.slide.active .kpi{opacity:1;transform:none;transition-delay:2s}
+.slide.active .kpi+.kpi{transition-delay:2.2s}
+
 /* stats */
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:auto 0}
 .stat{background:var(--page-bg);border-radius:24px;padding:34px 36px;display:flex;flex-direction:column;gap:18px}
@@ -293,6 +316,7 @@ h2{font-size:56px;font-weight:600;letter-spacing:-.02em;line-height:1.12;max-wid
 /* end */
 .end{justify-content:center;align-items:flex-start}
 .end h1{max-width:none}
+.end .label{position:static}
 .end .links{display:flex;gap:16px;margin-top:12px}
 .end .links a{font-size:20px;color:var(--ink);text-decoration:none;border:1.5px solid var(--line);border-radius:999px;padding:12px 26px}
 .end .links a:hover{border-color:var(--accent)}
@@ -365,6 +389,8 @@ h2{font-size:56px;font-weight:600;letter-spacing:-.02em;line-height:1.12;max-wid
     <div class="label">Problem</div>
     <h2 style="max-width:none">Amazon's new rule: connect through Creators,<br>or lose the data.</h2>
     <div class="net">
+      <div class="seller"><img src="images and videos/seller-store.png" alt="Amazon seller"><span>Seller</span></div>
+      <div class="link short" aria-hidden="true"><svg viewBox="0 0 140 40" preserveAspectRatio="none"><path d="M0 20 L140 20"/></svg></div>
       <div class="logo hub"><img src="images and videos/logos/amazon-creators.svg" alt="Amazon Creators" onerror="this.parentNode.classList.add('txt')"><span>Amazon Creators</span></div>
       <svg class="fan" viewBox="0 0 300 444" aria-hidden="true">
         <path d="M0 222 C150 222 150 38 300 38"/><path d="M0 222 C150 222 150 130 300 130"/><path d="M0 222 L300 222"/>
@@ -390,6 +416,20 @@ h2{font-size:56px;font-weight:600;letter-spacing:-.02em;line-height:1.12;max-wid
     </div>
   </section>
 
+  <!-- 5b Task -->
+  <section class="slide">
+    <div class="label">The task</div>
+    <h2 style="max-width:none">My task: design a new Catalog Management page from scratch.</h2>
+    <div class="task">
+      <div class="task-img"><img src="images and videos/Overview - catalog managment.svg" alt="The new Catalog Management page"></div>
+      <div class="kpis">
+        <span class="kh">KPIs</span>
+        <div class="kpi"><span class="num">01</span><p>Connect sellers to Amazon Creators.</p></div>
+        <div class="kpi"><span class="num">02</span><p>Let sellers manage their extra commission on their own.</p></div>
+      </div>
+    </div>
+  </section>
+
   <!-- 4 Discovery -->
   <section class="slide">
     <div class="label">Discovery</div>
@@ -402,25 +442,6 @@ h2{font-size:56px;font-weight:600;letter-spacing:-.02em;line-height:1.12;max-wid
       <div class="note" style="--r:2deg">Based on the data, which features are users interacting with the most?</div>
       <div class="note" style="--r:-1.5deg">What features matter most to our business?</div>
       <div class="note" style="--r:1deg">How are we measuring success? What are Seller Platform KPIs?</div>
-    </div>
-  </section>
-
-  <!-- 5 Hands-on design with AI -->
-  <section class="slide">
-    <div class="label">Hands-on design with AI</div>
-    <h2 style="max-width:none">I started with context, then prompts.</h2>
-    <div class="ai">
-      <div class="folder">
-        <div class="fh"><svg viewBox="0 0 24 24"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h4.6l2 2.2h8.4A1.5 1.5 0 0 1 21 8.7v9.8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z"/></svg>Project folder</div>
-        <div class="file"><span class="b" style="background:#E86A9B">01</span><div>User persona<small>Who the seller is</small></div></div>
-        <div class="file"><span class="b" style="background:#0C0B0A">02</span><div>Design system<small>Tokens, components</small></div></div>
-        <div class="file"><span class="b" style="background:#2F7D5B">03</span><div>Product requirements<small>What we ship</small></div></div>
-        <div class="file"><span class="b" style="background:#7A736A">04</span><div>UX instructions<small>How it should behave</small></div></div>
-      </div>
-      <div class="arrow">→</div>
-      <div class="ai-out">
-        <div class="chips"><span>Flows</span><span>Screens</span><span>States</span><span>Prototype</span></div>
-      </div>
     </div>
   </section>
 
@@ -443,6 +464,25 @@ h2{font-size:56px;font-weight:600;letter-spacing:-.02em;line-height:1.12;max-wid
     <div class="fill" style="align-items:flex-start;margin-top:-8px"><video src="images and videos/Connection flow — single ID → all campaigns.mov" autoplay muted loop playsinline aria-label="Connection flow: a single ID detects all campaigns"></video></div>
   </section>
 
+  <!-- 5 Hands-on design with AI -->
+  <section class="slide">
+    <div class="label">Hands-on design with AI</div>
+    <h2 style="max-width:none">I started with context, then prompts.</h2>
+    <div class="ai">
+      <div class="folder">
+        <div class="fh"><svg viewBox="0 0 24 24"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h4.6l2 2.2h8.4A1.5 1.5 0 0 1 21 8.7v9.8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z"/></svg>Project folder</div>
+        <div class="file"><span class="b" style="background:#E86A9B">01</span><div>User persona<small>Who the seller is</small></div></div>
+        <div class="file"><span class="b" style="background:#0C0B0A">02</span><div>Design system<small>Tokens, components</small></div></div>
+        <div class="file"><span class="b" style="background:#2F7D5B">03</span><div>Product requirements<small>What we ship</small></div></div>
+        <div class="file"><span class="b" style="background:#7A736A">04</span><div>UX instructions<small>How it should behave</small></div></div>
+      </div>
+      <div class="arrow">→</div>
+      <div class="ai-out">
+        <div class="chips"><span>Flows</span><span>Screens</span><span>States</span><span>Prototype</span></div>
+      </div>
+    </div>
+  </section>
+
   <!-- 8 States & edge cases: map -->
   <section class="slide">
     <div class="label">Design process</div>
@@ -454,11 +494,11 @@ h2{font-size:56px;font-weight:600;letter-spacing:-.02em;line-height:1.12;max-wid
       <div class="st"><span class="tag">Loading</span>
         <div class="ui"><div class="fld"><div class="inp2"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>ENTITY3R45X945</div><span class="btn2"><span class="spin w"></span>Detecting...</span></div></div></div>
       <div class="st"><span class="tag">Success</span>
-        <div class="ui"><div class="bn ok"><i>✓</i>3 campaigns detected</div></div></div>
+        <div class="ui"><div class="bn ok"><i>✓</i>3 campaigns detected<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div></div></div>
       <div class="st"><span class="tag">Duplicates</span>
-        <div class="ui"><div class="bn warn"><i>!</i>3 already added · skipped duplicates</div></div></div>
+        <div class="ui"><div class="bn warn"><i>!</i>3 already added · skipped duplicates<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div></div></div>
       <div class="st"><span class="tag">Partial failure</span>
-        <div class="ui"><div class="bn err"><i>✕</i>3 failed · needs attention</div></div></div>
+        <div class="ui"><div class="bn err"><i>✕</i>3 failed · needs attention<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div></div></div>
       <div class="st"><span class="tag">Unsaved changes</span>
         <div class="modal"><b>Continue without saving?</b><div class="acts"><span class="ghost">Cancel</span><span class="btn">Save</span></div></div></div>
     </div>
@@ -525,12 +565,7 @@ h2{font-size:56px;font-weight:600;letter-spacing:-.02em;line-height:1.12;max-wid
   <section class="slide end">
     <div class="label">Thank you</div>
     <h1>Questions?</h1>
-    <p class="sub">Adi Mizrahi · Senior Product Designer</p>
-    <div class="links">
-      <a href="index.html">adimiz.com</a>
-      <a href="https://www.linkedin.com/in/adi-mizrahi/" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="mailto:adimizrahi66@gmail.com">adimizrahi66@gmail.com</a>
-    </div>
+    <p class="sub">Adi Mizrahi</p>
   </section>
 
 </div>
@@ -552,27 +587,29 @@ h2{font-size:56px;font-weight:600;letter-spacing:-.02em;line-height:1.12;max-wid
   function go(n){
     i=Math.max(0,Math.min(slides.length-1,n));
     slides.forEach(function(s,k){
-      var on=k===i;s.classList.toggle('active',on);s.setAttribute('aria-hidden',!on);
+      var on=k===i;s.classList.toggle('active',on);s.classList.remove('stepped');s.querySelectorAll('.step').forEach(function(x){x.classList.remove('shown')});s.setAttribute('aria-hidden',!on);
       s.querySelectorAll('video').forEach(function(v){if(on){v.currentTime=0;var p=v.play();if(p&&p.catch)p.catch(function(){});}else v.pause();});
     });
     count.textContent=(i+1)+' / '+slides.length;
-    prev.disabled=i===0;next.disabled=i===slides.length-1;
+    prev.disabled=i===0;next.disabled=i===slides.length-1&&!slides[i].querySelector('.step');
     bar.style.width=((i+1)/slides.length*100)+'%';
     try{history.replaceState(null,'','#'+(i+1));}catch(e){}
   }
-  prev.onclick=function(){go(i-1)};next.onclick=function(){go(i+1)};
+  function fwd(){var st=slides[i].querySelector('.step:not(.shown)');if(st){st.classList.add('shown');slides[i].classList.add('stepped');return;}go(i+1);}
+  function back(){var sh=slides[i].querySelectorAll('.step.shown');if(sh.length){sh[sh.length-1].classList.remove('shown');if(sh.length===1)slides[i].classList.remove('stepped');return;}go(i-1);}
+  prev.onclick=back;next.onclick=fwd;
   document.getElementById('fs').onclick=function(){
     if(document.fullscreenElement)document.exitFullscreen();else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen();
   };
   addEventListener('keydown',function(e){
-    if(['ArrowRight','PageDown',' ','Enter'].indexOf(e.key)>-1){e.preventDefault();go(i+1);}
-    else if(['ArrowLeft','PageUp','Backspace'].indexOf(e.key)>-1){e.preventDefault();go(i-1);}
+    if(['ArrowRight','PageDown',' ','Enter'].indexOf(e.key)>-1){e.preventDefault();fwd();}
+    else if(['ArrowLeft','PageUp','Backspace'].indexOf(e.key)>-1){e.preventDefault();back();}
     else if(e.key==='Home')go(0);else if(e.key==='End')go(slides.length-1);
     else if(e.key==='f'||e.key==='F')document.getElementById('fs').click();
   });
   var x0=null;
   addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
-  addEventListener('touchend',function(e){if(x0===null)return;var d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50)go(i+(d<0?1:-1));x0=null;},{passive:true});
+  addEventListener('touchend',function(e){if(x0===null)return;var d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50){if(d<0)fwd();else back();}x0=null;},{passive:true});
   addEventListener('resize',fit);fit();
   var src=slides.filter(function(x){return x.querySelector('.row.r3:not(.mini)')&&x.nextElementSibling&&x.nextElementSibling.classList.contains('morph')})[0];
   if(src)deck.style.setProperty('--h0',src.querySelector('.row.r3').offsetHeight+'px');

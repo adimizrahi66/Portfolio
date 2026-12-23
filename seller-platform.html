@@ -1,564 +1,812 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Seller Platform – Adi Mizrahi</title>
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
-  <style>
-
-/* Layout: Adi's existing visual system (warm stone page, rounded cream cards, pink accent) carrying the new case-study skeleton: outcome hero → TL;DR table + stat tiles → sticky one-word TOC beside label/claim/proof sections. Single light theme to match adimiz.com. */
-:root{
-  --text:#0C0B0A; --text-muted:#5A544C; --dark:#0C0B0A; --radius-pill:999px;
-  --page-bg:#E2DED6; --surface:#F5F3EF; --ink:#0C0B0A; --muted:#5A544C; --soft:#7A736A; --line:#D3CEC5;
-  --accent:#E86A9B; --accent-wash:#F7DCE6; --ok:#2F7D5B; --ok-wash:#DCEFE5;
-  --font:'Poppins',system-ui,-apple-system,'Segoe UI',sans-serif;
-  --r-hero:40px; --r-card:28px; --r-sm:16px;
-  color-scheme:light;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{background:var(--page-bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.6;margin:0;
-  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 48px}
-img,video{max-width:100%;display:block;height:auto}
-h1,h2,h3,h4{text-wrap:balance;margin:0;line-height:1.2}
-p{margin:0}
-a{color:inherit}
-.wrap{max-width:1180px;margin:0 auto;padding-top:96px}
-@media (max-width:768px){.wrap{padding-top:16px}}
-
-/* hero top */
-.hero-back{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--muted);text-decoration:none;justify-self:start}
-.hero-back:hover{color:var(--ink)}
-.hero-back:focus-visible,.toc a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-/* hero */
-.hero{background:var(--surface);border-radius:var(--r-hero);padding:clamp(28px,6vw,72px);display:grid;gap:22px}
-.eyebrow{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);font-weight:500}
-.hero h1{font-size:clamp(30px,4.6vw,54px);font-weight:600;letter-spacing:-.02em;max-width:18ch}
-.hero h1 em{font-style:normal}
-.eyebrow{display:flex;align-items:center;gap:8px}
-.eyebrow .logo{height:1em;width:auto;display:block}
-.eyebrow .dot{font-size:0;width:8px;height:8px;border-radius:50%;background:var(--accent);margin:0 4px}
-.meta{display:flex;flex-wrap:wrap;gap:20px 56px;margin-top:8px}
-.meta .k{display:block;font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:rgba(12,11,10,.4);margin-bottom:6px}
-.meta .v{font-size:14px;font-weight:600}
-.meta .s{margin-top:3px;font-size:12px;color:rgba(12,11,10,.45)}
-.badge{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;background:var(--ok-wash);color:var(--ok);border-radius:999px;padding:4px 12px}
-.meta .chip{background:var(--page-bg);border-radius:999px;padding:4px 12px}
-
-/* tldr */
-.tldr{margin-top:12px;background:var(--surface);border-radius:var(--r-card);padding:clamp(22px,4vw,48px);display:grid;grid-template-columns:160px 1fr;gap:24px}
-.tldr > h2{font-size:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
-.tldr dl{margin:0;display:grid}
-.tldr .row{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:16px 0;border-top:1px solid var(--line)}
-.tldr .row:first-child{border-top:0;padding-top:0}
-.tldr dt{font-size:14px;color:var(--soft)}
-.tldr dd{margin:0;font-size:17px;min-width:0}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
-.stat{background:var(--surface);border-radius:var(--r-card);padding:24px 26px}
-.stat .n{font-size:clamp(36px,5vw,56px);font-weight:600;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
-.stat .n span{color:inherit}
-.stat .l{margin-top:10px;font-size:14px;color:var(--muted)}
-
-/* body layout */
-.layout{display:grid;grid-template-columns:200px minmax(0,1fr);gap:40px;margin-top:56px}
-.toc{position:sticky;top:96px;align-self:start}
-.toc ol{list-style:none;margin:0;padding:0;display:grid;gap:4px}
-.toc a{display:block;text-decoration:none;font-size:15px;color:var(--soft);padding:4px 0 4px 14px;border-left:2px solid transparent;transition:color .2s,border-color .2s}
-.toc a:hover{color:var(--ink)}
-.toc a.active{color:var(--ink);font-weight:500;border-left-color:var(--accent)}
-
-main{display:grid;gap:12px;min-width:0}
-.sec{background:var(--surface);border-radius:var(--r-card);padding:clamp(24px,4.5vw,56px);display:grid;gap:20px;scroll-margin-top:84px}
-.sec > .label{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
-.sec h2{font-size:clamp(24px,3vw,36px);font-weight:600;letter-spacing:-.015em;max-width:24ch}
-.sec .lead{font-size:17px;color:var(--muted);max-width:62ch}
-.sec .lead strong{color:var(--ink);font-weight:500}
-figure{margin:0;display:grid;gap:10px}
-figure img,figure video{border-radius:var(--r-sm);width:100%;background:var(--page-bg)}
-figcaption{font-size:13px;color:var(--soft)}
-
-.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.card{background:var(--page-bg);border-radius:var(--r-sm);padding:20px;display:grid;gap:8px;align-content:start;min-width:0}
-.card h3{font-size:16px;font-weight:600}
-.card p{font-size:14px;color:var(--muted)}
-.card .tag{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
-.card.focus{background:var(--ink);color:var(--surface)}
-.card.focus p,.card.focus .tag{color:#CFC9C0}
-
-.callout{border-left:3px solid var(--accent);padding:4px 0 4px 18px;font-size:clamp(20px,2.4vw,26px);font-weight:500;line-height:1.35;max-width:30ch}
-
-.chain{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
-.chain .step{background:var(--page-bg);border-radius:999px;padding:8px 16px;font-size:14px;font-weight:500}
-.chain .arr{color:var(--soft)}
-
-.option{background:var(--page-bg);border-radius:var(--r-sm);padding:16px;display:grid;gap:10px;align-content:start;min-width:0;border:2px solid transparent}
-.option img{border-radius:10px;background:var(--surface);width:100%}
-.option .num{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);display:flex;justify-content:space-between;align-items:center;gap:8px}
-.option h3{font-size:16px;font-weight:600}
-.option p{font-size:14px;color:var(--muted)}
-.option .risk{font-size:13px;color:#9A4A2E}
-.option.chosen{border-color:var(--accent);background:var(--surface)}
-.option .pick{background:var(--accent);color:#fff;border-radius:999px;padding:2px 10px;letter-spacing:.04em}
-
-.obs{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;background:var(--page-bg);border-radius:var(--r-sm);padding:20px}
-.obs .k{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);padding-top:3px;white-space:nowrap}
-.obs p{font-size:17px}
-
-.fix{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px;align-items:center}
-
-.outcome{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.outcome .stat{background:var(--page-bg)}
-.gallery{min-width:0}
-.subhead{display:grid;gap:6px;margin-top:16px}
-.subhead h3{font-size:20px;font-weight:600;letter-spacing:-.01em}
-.subhead p{font-size:15px;color:var(--muted);max-width:60ch}
-.gallery-ctrl{display:none}
-.gallery-btns{display:flex;gap:8px}
-.gallery-btns button{width:40px;height:40px;border-radius:50%;border:1px solid var(--ink);background:transparent;color:var(--ink);font:500 16px var(--font);cursor:pointer;display:grid;place-items:center}
-.gallery-btns button:disabled{opacity:.3;cursor:default}
-.gallery-btns button:focus-visible,.gallery-track:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.gallery-count{font-size:13px;color:var(--soft);font-variant-numeric:tabular-nums}
-
-.lessons{display:grid;gap:18px}
-.lessons p{font-size:16px;color:var(--muted);max-width:64ch}
-.lessons strong{color:var(--ink);font-weight:600}
-
-.more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
-.more a{background:var(--surface);border-radius:var(--r-card);padding:26px;text-decoration:none;display:grid;gap:6px;transition:transform .2s}
-.more a:hover{transform:translateY(-2px)}
-.more .dir{font-size:13px;color:var(--soft)}
-.more .t{font-size:20px;font-weight:600}
-.more .c{font-size:14px;color:var(--muted)}
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seller Platform – Adi Mizrahi</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#F5F3EF}
+a{color:#5A544C}a:hover{color:#0C0B0A}
+h1,h2,h3,p{text-wrap:balance}
+@keyframes pbOld{0%{opacity:0}4%,31%{opacity:1}37%,100%{opacity:0}}
+@keyframes pbNew{0%,37%{opacity:0;transform:scale(.92)}43%,97%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+@keyframes pbLine{0%,43%{opacity:0}48%,97%{opacity:1}100%{opacity:0}}
+@keyframes pbDot{0%,48%{opacity:0;transform:none}50%{opacity:1;transform:none}58%{opacity:1;transform:translateX(118px)}61%,100%{opacity:0;transform:translateX(118px)}}
+@keyframes pbFan{0%,58%{opacity:0}65%,97%{opacity:1}100%{opacity:0}}
+@keyframes pbOn{0%,65%{opacity:0}70%,97%{opacity:1}100%{opacity:0}}
+@keyframes pbCoin{0%,70%{opacity:0;transform:scale(.4)}75%,97%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+@keyframes acOld{0%,12%{opacity:1}20%,96%{opacity:.55}100%{opacity:1}}
+@keyframes acCut{0%,9%{opacity:0;transform:scale(.4)}13%,96%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes acNew{0%,18%{opacity:0;transform:scale(.92)}24%,96%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes acTag{0%,24%{opacity:0;transform:translateY(8px)}29%,96%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes acLine{0%,28%{opacity:0}33%,96%{opacity:1}100%{opacity:0}}
+@keyframes acDot{0%,33%{opacity:0;transform:none}35%{opacity:1;transform:none}46%{opacity:1;transform:translateX(118px)}49%,100%{opacity:0;transform:translateX(118px)}}
+@keyframes acSell{0%,46%{opacity:0;transform:translateY(8px)}51%,96%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes acFan{0%,50%{opacity:0}57%,96%{opacity:1}100%{opacity:0}}
+@keyframes acOn{0%,57%{opacity:0}62%,96%{opacity:1}100%{opacity:0}}
+@keyframes acCoin{0%,62%{opacity:0;transform:scale(.4)}67%,96%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes acEarn{0%,66%{opacity:0;transform:translateY(8px)}71%,96%{opacity:1;transform:none}100%{opacity:0}}
+#problem .ac g{animation-duration:12s}
+.ac g{animation-duration:9s;animation-iteration-count:infinite;animation-timing-function:ease-out;transform-box:fill-box;transform-origin:center}
+@media (prefers-reduced-motion:reduce){.ac g{animation:none!important}}
+@media (max-width:700px){.acw{overflow-x:auto!important}.acs{min-width:680px}}
+@keyframes rfPop{0%,3%{opacity:0;transform:scale(.9)}9%,96%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes rfP1{0%,9%{opacity:0;transform:translateY(10px)}14%,96%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes rfDraw{0%,17%{stroke-dashoffset:1;opacity:1}27%,96%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+@keyframes rfHead{0%,26%{opacity:0}28%,96%{opacity:1}100%{opacity:0}}
+@keyframes rfShop{0%,26%{opacity:0;transform:scale(.92)}32%,96%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes rfP2{0%,31%{opacity:0;transform:translateY(10px)}36%,96%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes rfTap{0%,35%{opacity:0;transform:translate(60px,50px)}37%{opacity:1;transform:translate(60px,50px)}43%{opacity:1;transform:none}45%{opacity:1;transform:scale(.88)}47%{opacity:1;transform:none}51%,100%{opacity:0;transform:none}}
+@keyframes rfDone{0%,45%{opacity:0}47%,96%{opacity:1}100%{opacity:0}}
+@keyframes rfBack{0%,50%{opacity:0}54%,96%{opacity:1}100%{opacity:0}}
+@keyframes rfCoin{0%,54%{transform:translate(371px,70px);opacity:0}56.2%{transform:translate(351px,104px);opacity:1}58.4%{transform:translate(300px,122px);opacity:1}60.6%{transform:translate(234px,124px);opacity:1}62.8%{transform:translate(157px,111px);opacity:1}65%{transform:translate(86px,79px);opacity:1}67.2%{transform:translate(34px,32px);opacity:1}69.4%,96%{transform:translate(0,0);opacity:1}100%{transform:translate(0,0);opacity:0}}
+@keyframes rfP3{0%,68%{opacity:0;transform:translateY(10px)}73%,96%{opacity:1;transform:none}100%{opacity:0}}
+.rf g,.rf path{animation-duration:8s;animation-iteration-count:infinite;animation-timing-function:ease-out;transform-box:fill-box;transform-origin:center}
+.rf .coin{animation-timing-function:linear}
+@media (prefers-reduced-motion:reduce){.rf g,.rf path{animation:none!important}}
+@media (max-width:700px){.rf{min-width:680px}.rfw{overflow-x:auto!important}}
 @media (max-width:900px){
-  .layout{grid-template-columns:1fr;gap:12px;margin-top:12px}
-  .toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--tb,60px));z-index:4;background:var(--surface);border-radius:999px;padding:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;transition:box-shadow .2s}
-  .toc::-webkit-scrollbar{display:none}
-  .toc.stuck{box-shadow:0 6px 18px rgba(12,11,10,.08)}
-  .toc ol{display:flex;flex-wrap:nowrap;gap:2px;width:max-content}
-  .toc a{padding:6px 14px;border-left:0;border-radius:999px;white-space:nowrap}
-  .sec{scroll-margin-top:calc(var(--tb,60px) + 64px)}
-  .toc a.active{border-left:0;color:var(--surface);background:var(--ink)}
-  .outcome{grid-template-columns:1fr}
-  .gallery{margin-inline:calc(-1 * clamp(24px,4.5vw,56px))}
-  .gallery-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-inline:clamp(24px,4.5vw,56px);scroll-padding-inline:clamp(24px,4.5vw,56px);gap:12px}
-  .gallery-track::-webkit-scrollbar{display:none}
-  .gallery-track .option{flex:0 0 82%;scroll-snap-align:start}
-  .gallery-ctrl{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-inline:clamp(24px,4.5vw,56px)}
-  .tldr{grid-template-columns:1fr;gap:12px}
+.stack{grid-template-columns:minmax(0,1fr)!important}
+.main{gap:88px!important}.pan{padding:20px!important}
+.h1{font-size:40px!important}.h2{font-size:26px!important}.h2b{font-size:36px!important}
+.rs{height:auto!important;display:flex!important;flex-direction:column;gap:20px}.rs>*{position:static!important;width:auto!important;transform:none!important;text-align:left!important}.dt{grid-template-columns:minmax(0,1fr)!important}.heroP{height:300px!important}.side{display:none!important}.mid{width:92%!important;top:96px!important}.ghost{font-size:7.4vw!important}
 }
-@media (max-width:640px){
-  .grid2,.more,.fix{grid-template-columns:1fr}
-  .stats .stat{padding:16px 14px}.stats .n{font-size:30px}.stats .l{font-size:12px}
-  .tldr .row{grid-template-columns:1fr;gap:4px}
+@keyframes aiIn{0%{opacity:0;transform:translateY(-14px)}6%,90%{opacity:1;transform:none}95%,100%{opacity:0;transform:none}}
+.aiF{animation:aiIn 10s cubic-bezier(.2,.8,.25,1) infinite both}
+@media (prefers-reduced-motion:reduce){.aiF{animation:none!important}}
+.side+.pan{margin-top:20px}.heroP{height:300px!important}.side{display:none!important}.mid{width:92%!important;top:96px!important}.ghost{font-size:7.4vw!important}
+@keyframes mCoin{0%,54%{transform:translate(-15.0px,258.0px);opacity:0}55.9%{transform:translate(-1.5px,242.2px);opacity:1}57.8%{transform:translate(8.3px,212.6px);opacity:1}59.7%{transform:translate(14.6px,173.9px);opacity:1}61.6%{transform:translate(17.6px,130.5px);opacity:1}63.5%{transform:translate(17.5px,86.9px);opacity:1}65.4%{transform:translate(14.4px,47.6px);opacity:1}67.3%{transform:translate(8.5px,17.2px);opacity:1}69.2%,96%{transform:translate(0.0px,0.0px);opacity:1}100%{transform:none;opacity:0}}
+@keyframes mTap{0%,35%{opacity:0;transform:translate(24px,30px)}37%{opacity:1;transform:translate(24px,30px)}43%{opacity:1;transform:none}45%{opacity:1;transform:scale(.88)}47%{opacity:1;transform:none}51%,100%{opacity:0;transform:none}}
+@keyframes mDot{0%,33%{opacity:0;transform:none}35%{opacity:1;transform:none}46%{opacity:1;transform:translateY(24px)}49%,100%{opacity:0;transform:translateY(24px)}}
+@keyframes mDotR{0%,48%{opacity:0;transform:none}50%{opacity:1;transform:none}58%{opacity:1;transform:translateX(18px)}61%,100%{opacity:0;transform:translateX(18px)}}
+@keyframes mS1{0%,14%{opacity:0}18%,97%{opacity:1}100%{opacity:0}}
+@keyframes mS2{0%,26%{opacity:0}30%,97%{opacity:1}100%{opacity:0}}
+@keyframes mS3{0%,38%{opacity:0}42%,97%{opacity:1}100%{opacity:0}}
+@keyframes mS4{0%,50%{opacity:0}54%,97%{opacity:1}100%{opacity:0}}
+/* phones */
+video source{display:none}
+.zoomView,.mob{display:none}
+@media (max-width:700px){
+#top>div:first-child{flex-wrap:nowrap;white-space:nowrap;gap:10px!important;font-size:12px!important;letter-spacing:.03em!important}
+.acw,.rfw{display:none!important}
+.mob{display:block}
+.mob .rf{min-width:0}
+.mob g[transform],.mob path[transform]{transform-box:view-box!important;transform-origin:0 0!important}
+[data-ref=chartRef] text{font-size:25px}
+[data-ref=questionsRef]>div:first-child{text-wrap:balance}
+.flow{aspect-ratio:4/5!important}
+.zoomable{cursor:zoom-in}
+.zoomView.open{display:flex;flex-direction:column;position:fixed;inset:0;z-index:1000;background:#0C0B0A}
+.zoomView button{align-self:flex-end;margin:10px;width:44px;height:44px;flex:none;border:0;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;font:400 26px/1 Poppins,sans-serif}
+.zoomView>div{flex:1;min-height:0;overflow:auto;display:flex;touch-action:pan-x pan-y pinch-zoom}
+.zoomView>div>*{margin:auto 0;flex:none;height:auto;max-width:none;border-radius:8px}
+div:has(>img[alt^="Seller Platform dashboard"]){height:auto!important;padding:0 0 32px!important;overflow:visible!important}
 }
-
-/* ─────────────────────────────────────────
-       GLASS NAV
-    ───────────────────────────────────────── */
-    .glass-nav {
-      position: fixed;
-      top: 24px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 100;
-      background: rgba(255, 255, 255, 0.72);
-      backdrop-filter: blur(24px) saturate(160%);
-      -webkit-backdrop-filter: blur(24px) saturate(160%);
-      border: 1px solid rgba(0,0,0,0.08);
-      border-radius: var(--radius-pill);
-      padding: 10px 16px;
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      white-space: nowrap;
-      box-shadow: 0 16px 40px rgba(0,0,0,0.12), 0 4px 12px rgba(0,0,0,0.08), inset 0 1px 0 rgba(255,255,255,0.6);
-      transition: transform 0.35s ease, opacity 0.35s ease;
-    }
-    .glass-nav.nav-hidden {
-      transform: translate(-50%, calc(-100% - 40px));
-      opacity: 0;
-      pointer-events: none;
-    }
-    .nav-avatar {
-      width: 30px; height: 30px;
-      border-radius: 50%;
-      background: #B8865A;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 11px;
-      font-weight: 700;
-      color: #fff;
-      flex-shrink: 0;
-      margin-right: 6px;
-    }
-    .nav-link {
-      font-size: 13px;
-      font-weight: 500;
-      color: rgba(12,11,10,0.6);
-      text-decoration: none;
-      padding: 6px 14px;
-      border-radius: var(--radius-pill);
-      transition: color 0.12s ease, background 0.12s ease;
-    }
-    .nav-link:hover, .nav-link.active {
-      color: rgba(12,11,10,0.95);
-      background: rgba(12,11,10,0.06);
-    }
-    .nav-divider {
-      width: 1px; height: 16px;
-      background: rgba(12,11,10,0.12);
-      margin: 0 4px;
-    }
-    .nav-cta {
-      font-size: 13px;
-      font-weight: 600;
-      color: #fff;
-      background: var(--dark);
-      text-decoration: none;
-      padding: 7px 18px;
-      border-radius: var(--radius-pill);
-      transition: opacity 0.12s ease;
-      margin-left: 4px;
-    }
-    .nav-cta:hover { opacity: 0.85; }
-    .nav-cta { font-family: inherit; border: none; cursor: pointer; }
-    .nav-contact-wrap { position: relative; display: inline-flex; }
-    .contact-menu {
-      position: absolute;
-      top: calc(100% + 12px);
-      right: 0;
-      min-width: 200px;
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      padding: 6px;
-      background: rgba(255, 255, 255, 0.9);
-      backdrop-filter: blur(24px) saturate(160%);
-      -webkit-backdrop-filter: blur(24px) saturate(160%);
-      border: 1px solid rgba(0, 0, 0, 0.08);
-      border-radius: 16px;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.16);
-      opacity: 0;
-      visibility: hidden;
-      transform: translateY(-6px);
-      transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s;
-    }
-    .contact-menu.open { opacity: 1; visibility: visible; transform: translateY(0); }
-    .contact-item {
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 500;
-      text-align: left;
-      color: rgba(12,11,10,0.85);
-      background: none;
-      border: none;
-      border-radius: 10px;
-      padding: 10px 12px;
-      cursor: pointer;
-      text-decoration: none;
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      transition: background 0.16s ease, color 0.16s ease;
-    }
-    .contact-item:hover { background: rgba(12,11,10,0.06); color: var(--dark); }
-    .contact-hint { font-size: 11px; font-weight: 400; color: rgba(12,11,10,0.45); }
-    .contact-item.copied .contact-hint::after { content: " — copied"; color: #B8865A; }
-
-    
-@media (max-width: 768px) {
-      .glass-nav { top: auto; right: auto; bottom: 12px; left: 50%; transform: translateX(-50%); max-width: calc(100vw - 20px); padding: 8px 12px; gap: 0; }
-      .glass-nav.nav-hidden { transform: translate(-50%, calc(100% + 40px)); }
-      .contact-menu { top: auto; bottom: calc(100% + 12px); transform: translateY(6px); min-width: 220px; }
-      .contact-menu.open { transform: translateY(0); }
-      .nav-link { padding: 6px 10px; font-size: 10px; display: inline-flex; align-items: center; min-height: 44px; }
-      .nav-cta { min-height: 44px; display: inline-flex; align-items: center; }
-      .contact-item { min-height: 44px; }
-      body { padding-bottom: 96px; }
-    }
-    @media (max-width: 400px) { .nav-link { padding: 6px 8px; font-size: 9.5px; } }
 </style>
-  <link rel="stylesheet" href="mobile-polish.css">
-  <script src="analytics-tracker.js" defer></script>
-  <script src="mobile-zoom.js" defer></script>
-  <!-- A/B test: version B visitors get the version B nav (see ab-b-nav.css) -->
-  <script>(function(){var v=null;try{v=localStorage.getItem('abHome')}catch(e){}if(v!=='a'&&v!=='b'){try{var m=document.cookie.match(/(?:^|; )abHome=([ab])/);v=m&&m[1]}catch(e){}}if(v==='b')document.documentElement.classList.add('ab-b');})();</script>
-  <link rel="stylesheet" href="ab-b-nav.css">
+<script src="analytics-tracker.js" defer></script>
 </head>
 <body>
+<div style="box-sizing: border-box; min-height: 100%; background: #F5F3EF; color: #0C0B0A; font-family: Poppins, system-ui, sans-serif; font-size: 16px; line-height: 1.6; padding: 24px 24px 56px; height: 6463px">
+<nav aria-label="Main" style="position: sticky; top: 24px; z-index: 10; width: fit-content; height: 52px; box-sizing: border-box; margin: 0 auto 56px; display: flex; align-items: center; gap: 4px; padding: 6px; background: #FFFFFF; border: 1px solid #D3CEC5; border-radius: 999px; box-shadow: 0 8px 20px -12px rgba(60,45,30,.35); font-size: 14px; white-space: nowrap">
+<a href="index.html#work" style="padding: 8px 16px; border-radius: 999px; background: #E2DED6; color: #1E1E1E; font-weight: 500; text-decoration: none">Work</a>
+<a href="about.html" style="padding: 8px 16px; border-radius: 999px; color: #5A544C; text-decoration: none">About</a>
+<a href="Adi_Mizrahi_Resume.pdf" target="_blank" rel="noopener" style="padding: 8px 16px; border-radius: 999px; color: #5A544C; text-decoration: none">CV</a>
+<button type="button" data-contact aria-expanded="false" style="padding: 8px 16px; border: 0; border-radius: 999px; background: transparent; color: #5A544C; font: inherit; cursor: pointer">Contact +</button>
+<div data-contact-panel hidden>
+<div style="position: absolute; top: 64px; right: 0; min-width: 210px; box-sizing: border-box; display: flex; flex-direction: column; gap: 2px; padding: 6px; background: #FFFFFF; border: 1px solid #D3CEC5; border-radius: 16px; box-shadow: 0 16px 40px rgba(0,0,0,.16); font-size: 13px; font-weight: 500">
+<a href="https://www.linkedin.com/in/adi-mizrahi/" target="_blank" rel="noopener" style="padding: 10px 12px; color: #0C0B0A; text-decoration: none">LinkedIn</a>
+<button type="button" data-copy="adimizrahi66@gmail.com" style="padding: 10px 12px; border: 0; background: transparent; color: #0C0B0A; font: inherit; text-align: left; cursor: pointer">Email<span data-hint style="display: block; font-size: 12px; font-weight: 400; color: #5A544C">adimizrahi66@gmail.com</span></button>
+<button type="button" data-copy="+972 544304626" style="padding: 10px 12px; border: 0; background: transparent; color: #0C0B0A; font: inherit; text-align: left; cursor: pointer">Phone<span data-hint style="display: block; font-size: 12px; font-weight: 400; color: #5A544C">+972 54-430-4626</span></button>
+</div>
+</div>
+</nav>
 
+<div style="max-width: 1160px; margin: 0 auto; display: flex; flex-direction: column; gap: 86px">
 
-<div class="wrap">
-  <section class="hero" id="top">
-    <a href="index.html#card-seller-platform" class="hero-back">← Back to work</a>
-    <div class="eyebrow"><img class="logo" src="images and videos/blue logo roundforest.svg" alt="Roundforest"><span class="dot">·</span><span>B2B SaaS</span></div>
-    <h1>Turning a mandatory migration into a one-step flow for Amazon sellers.</h1>
-    <div class="meta">
-      <div class="cell"><span class="k">My role</span><div class="v">Senior Product Designer</div><div class="s">Research · UX · UI · Prototyping</div></div>
-      <div class="cell"><span class="k">Team</span><div class="v">Product · Engineering · CS</div><div class="s">Cross-functional squad</div></div>
-      <div class="cell"><span class="k">Duration</span><div class="v">2 months</div></div>
-    </div>
-  </section>
+<div style="display: flex; flex-direction: column; gap: 56px">
+<header id="top" style="display: flex; flex-direction: column; align-items: center; gap: 28px; text-align: center">
+<div style="display: flex; align-items: center; gap: 12px; font-size: 13px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: #7A736A">
+<img src="cs-media/blue-logo-roundforest-5119.svg" alt="Roundforest" style="height: 14px; width: auto; display: block">
+<span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #E86A9B"></span>
+<span>B2B SaaS</span>
+</div>
+<h1 class="h1" style="margin: 0; max-width: 15em; font-size: 68px; font-weight: 300; letter-spacing: -.045em; line-height: 1.08">From Business Challenges to <b style="font-weight: 700">UX Impact</b></h1>
+<p style="margin: 0; max-width: 720px; font-size: 18px; line-height: 1.65; color: #5A544C">Amazon changed its rules, and every seller on Roundforest's platform had to reconnect. I designed a flow where one campaign ID connects everything, and rolled it out without blocking anyone's work.</p>
+</header>
+<div class="stack" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px">
+<div style="border-top: 1px solid #D3CEC5; padding-top: 18px; display: flex; flex-direction: column; gap: 6px; text-align: center">
+<div style="font-size: 12px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: #7A736A">Role</div>
+<div style="font-size: 15px; font-weight: 500">Senior Product Designer</div>
+</div>
+<div style="border-top: 1px solid #D3CEC5; padding-top: 18px; display: flex; flex-direction: column; gap: 6px; text-align: center">
+<div style="font-size: 12px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: #7A736A">Team</div>
+<div style="font-size: 15px; font-weight: 500">Product, Engineering, CS</div>
+</div>
+<div style="border-top: 1px solid #D3CEC5; padding-top: 18px; display: flex; flex-direction: column; gap: 6px; text-align: center">
+<div style="font-size: 12px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: #7A736A">Timeline</div>
+<div style="font-size: 15px; font-weight: 500">2 months</div>
+</div>
+<div style="border-top: 1px solid #D3CEC5; padding-top: 18px; display: flex; flex-direction: column; gap: 6px; text-align: center">
+<div style="font-size: 12px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: #7A736A">Scope</div>
+<div style="font-size: 15px; font-weight: 500">Research, UX, UI, prototyping</div>
+</div>
+</div>
+<div class="heroP" style="position: relative; height: 530px; background: #E2DED6; border-radius: 28px; overflow: hidden">
 
-  <section class="tldr" aria-label="TL;DR">
-    <h2>TL;DR</h2>
-    <dl>
-      <div class="row"><dt>Background</dt><dd>Roundforest promotes Amazon sellers who pay above-default commission. The Seller Platform is where they track sales and manage inventory.</dd></div>
-      <div class="row"><dt>Problem</dt><dd>Every seller had to reconnect through Amazon Creator. Existing sellers had no reason to take extra steps in a flow they already knew.</dd></div>
-      <div class="row"><dt>Approach</dt><dd>A backend constraint check showed one campaign ID was enough. I designed a single-input flow that detects every campaign, and rolled it out without blocking anyone.</dd></div>
-      <div class="row"><dt>Outcome</dt><dd>60% of sellers connected in the first week. Average extra commission rose 5% and platform engagement rose 20%.</dd></div>
-    </dl>
-  </section>
-  <div class="stats">
-    <div class="stat"><div class="n">60<span>%</span></div><div class="l">of sellers connected in week one</div></div>
-    <div class="stat"><div class="n">+5<span>%</span></div><div class="l">average extra commission</div></div>
-    <div class="stat"><div class="n">+20<span>%</span></div><div class="l">platform engagement</div></div>
-  </div>
-
-  <div class="layout">
-    <nav class="toc" aria-label="Sections">
-      <ol>
-        <li><a href="#background">Background</a></li>
-        <li><a href="#problem">Problem</a></li>
-        <li><a href="#discovery">Discovery</a></li>
-        <li><a href="#insight">Insight</a></li>
-        <li><a href="#solution">Solution</a></li>
-        <li><a href="#rollout">Rollout</a></li>
-        <li><a href="#iteration">Iteration</a></li>
-        <li><a href="#outcome">Outcome</a></li>
-        <li><a href="#learned">Learned</a></li>
-        <li><a href="#next">Next</a></li>
-      </ol>
-    </nav>
-
-    <main>
-      <section class="sec" id="background">
-        <div class="label">Background</div>
-        <h2>Sellers pay for visibility. This is where they watch it work.</h2>
-        <p class="lead">Roundforest works with Amazon sellers on a performance-based model. When sellers offer higher commission than Amazon's default, we promote their products and drive more sales. The Seller Platform is the management system where they <strong>track performance and manage inventory</strong> for everything we promote.</p>
-        <figure><img src="images and videos/Overview 2.webp" alt="Seller Platform dashboard overview"></figure>
-      </section>
-
-      <section class="sec" id="problem">
-        <div class="label">Problem</div>
-        <h2>Every seller had to reconnect. The hard part was the ones already happy.</h2>
-        <p class="lead">A new requirement meant all sellers had to connect their accounts to the platform through Amazon Creator.</p>
-        <div class="grid2">
-          <div class="card"><span class="tag">Seller type 1</span><h3>New sellers</h3><p>Joining after the migration. Connecting is just part of onboarding.</p></div>
-          <div class="card focus"><span class="tag">Seller type 2 · the real challenge</span><h3>Existing sellers</h3><p>Already using the platform. We were asking them to take extra steps in a flow they already knew.</p></div>
-        </div>
-      </section>
-
-      <section class="sec" id="discovery">
-        <div class="label">Discovery</div>
-        <h2>The platform wasn't a core product, so I learned it from scratch.</h2>
-        <p class="lead">I asked every relevant stakeholder how sellers actually use the platform and what the flow looks like from their side. Their answers became the baseline the team designed against.</p>
-        <figure><img src="images and videos/stickynotes.webp" alt="Sticky notes with stakeholder questions about seller usage"><figcaption>The questions I asked to understand how sellers use the platform</figcaption></figure>
-      </section>
-
-      <section class="sec" id="insight">
-        <div class="label">Insight</div>
-        <h2>We only needed one input from the user.</h2>
-        <p class="lead">Before designing, I mapped our technical constraints with our senior backend engineer. That meeting reshaped the direction: <strong>from a single campaign ID, the system could detect all of a seller's campaigns</strong> and complete the migration on its own.</p>
-        <figure><img src="images and videos/Campaign ID.svg" alt="One campaign ID field that connects all campaigns"></figure>
-      </section>
-
-      <section class="sec" id="solution">
-        <div class="label">Solution</div>
-        <h2>One field. The system finds everything else.</h2>
-        <div class="chain" aria-label="Flow">
-          <span class="step">One input field</span><span class="arr">→</span>
-          <span class="step">Loading micro-interaction</span><span class="arr">→</span>
-          <span class="step">All campaigns detected</span>
-        </div>
-        <figure><video src="images and videos/Connection flow — single ID → all campaigns.mov" autoplay muted loop playsinline aria-label="Connection flow: a single ID detects all campaigns"></video><figcaption>The seller completes the migration with one action</figcaption></figure>
-        <div class="grid2">
-          <div class="card"><h3>Instant feedback</h3><p>A success banner and micro-interaction confirm the detection.</p></div>
-          <div class="card"><h3>Trust and validation</h3><p>The seller's Advertiser ID appears in the banner as proof the system recognised them.</p></div>
-          <div class="card"><h3>Contextual guidance</h3><p>The field's title and helper text explain auto-detection up front.</p></div>
-          <div class="card"><h3>Conditional access</h3><p>"Extra commission" stays disabled until the connection is done, so sellers finish connecting first.</p></div>
-        </div>
-      </section>
-
-      <section class="sec" id="rollout">
-        <div class="label">Rollout</div>
-        <h2>Tell sellers about it without blocking their work.</h2>
-        <p class="lead">I compared three ways to announce the change. The priority was keeping the existing workflow intact.</p>
-        <div class="gallery">
-        <div class="grid3 gallery-track" id="optTrack" tabindex="0" aria-label="Rollout options">
-          <div class="option"><img src="images and videos/Forced Onboarding.svg" alt=""><div class="num">Option 1</div><h3>Forced onboarding</h3><p>Block login until the connection is complete.</p><p class="risk">Risk: high friction and instant frustration.</p></div>
-          <div class="option"><img src="images and videos/Persistent Banners.svg" alt=""><div class="num">Option 2</div><h3>Persistent banners</h3><p>A modal on login, then a global header banner.</p><p class="risk">Risk: banner blindness and clutter.</p></div>
-          <div class="option chosen"><img src="images and videos/Contextual Discovery.svg" alt=""><div class="num">Option 3 <span class="pick">Chosen</span></div><h3>Contextual discovery</h3><p>Leave the workflow alone and add a targeted sidebar tooltip next to the new Catalog Management page, plus an email explaining the value.</p></div>
-        </div>
-        <div class="gallery-ctrl">
-          <span class="gallery-count" id="optCount" aria-live="polite">1 / 3</span>
-          <div class="gallery-btns">
-            <button type="button" id="optPrev" aria-label="Previous option">←</button>
-            <button type="button" id="optNext" aria-label="Next option">→</button>
-          </div>
-        </div>
-        </div>
-        <div class="subhead"><h3>The chosen option, live in the product</h3><p>A tooltip next to Catalog Management invites sellers to connect, without interrupting their work.</p></div>
-        <figure><img src="images and videos/Image 2 - Contextual sidebar tooltip.webp" alt="Sidebar tooltip pointing to Catalog Management"></figure>
-      </section>
-
-      <section class="sec" id="iteration">
-        <div class="label">Iteration</div>
-        <h2>Sellers didn't realise one ID connects everything.</h2>
-        <p class="lead">We launched under time pressure, so we monitored usage and feedback from day one and shipped fixes as soon as friction showed up.</p>
-        <div class="obs"><span class="k">Observation</span><p>Users didn't fully understand that one campaign ID connects all their campaigns. Many also kept their IDs in spreadsheets.</p></div>
-        <div class="fix">
-          <div class="card" style="background:transparent;padding:0"><span class="tag">Fix 1</span><h3>Bulk campaign input</h3><p>Sellers paste IDs straight from their spreadsheets into the field.</p></div>
-          <figure><img src="images and videos/bulk.svg" alt="Bulk campaign ID input"></figure>
-        </div>
-        <div class="fix">
-          <div class="card" style="background:transparent;padding:0"><span class="tag">Fix 2</span><h3>Explanatory tooltip</h3><p>A tooltip on the field explains the behaviour and prevents confusion.</p></div>
-          <figure><img src="images and videos/tooltip for input field.webp" alt="Tooltip on the campaign ID field"></figure>
-        </div>
-      </section>
-
-      <section class="sec" id="outcome">
-        <div class="label">Outcome</div>
-        <h2>Most sellers connected in the first week.</h2>
-        <div class="outcome">
-          <div class="stat"><div class="n">60<span>%</span></div><div class="l">of sellers completed the connection within the first week of launch.</div></div>
-          <div class="stat"><div class="n">+5<span>%</span></div><div class="l">average extra commission, directly boosting company revenue.</div></div>
-          <div class="stat"><div class="n">+20<span>%</span></div><div class="l">platform engagement, with sellers spending more time on their synced campaigns.</div></div>
-        </div>
-      </section>
-
-      <section class="sec" id="learned">
-        <div class="label">Learned</div>
-        <h2>Talk to engineering before sketching. Ship with eyes open.</h2>
-        <div class="lessons">
-          <p><strong>Constraints first.</strong> One meeting with backend changed the whole design from a multi-step form to a single field. If I had started in Figma, I'd have polished the wrong flow.</p>
-          <p><strong>Launch small and watch closely.</strong> We didn't have time to test everything before launch, so we planned for fast fixes instead. Bulk input came straight from seeing how sellers really store their IDs.</p>
-        </div>
-      </section>
-
-      <section class="sec" id="next">
-        <div class="label">Next</div>
-        <h2>Sellers asked to see what their choices earned them.</h2>
-        <p class="lead">With the migration done, I surveyed sellers about how they track performance. They wanted a <strong>before-and-after view</strong> of how configuration choices affected sales. That ROI view gives sellers transparency and nudges better configuration decisions.</p>
-        <figure><img src="images and videos/survey answers.webp" alt="Questions and answers from the seller survey"><figcaption>A sneak peek at the survey</figcaption></figure>
-      </section>
-    </main>
-  </div>
-
-  <nav class="more" aria-label="More case studies">
-    <a href="cs2-funnel.html"><span class="dir">← Previous</span><span class="t">Data-Driven UX Funnel</span><span class="c">UX Design · A/B Testing · eCommerce</span></a>
-    <a href="unit-ep.html"><span class="dir">Next →</span><span class="t">Unit.e.p App</span><span class="c">Product Design · Assessment System · Field Ops</span></a>
-  </nav>
+<div class="side" style="position: absolute; left: 30px; top: 232px; width: 400px; box-sizing: border-box; transform: rotate(-9deg); background: rgba(255,255,255,.55); border: 1px solid #FFFFFF; border-radius: 22px; padding: 12px; box-shadow: 0 24px 60px -20px rgba(60,45,30,.35)">
+<img src="cs-media/image-2-contextual-sidebar-tooltip-4b2a.webp" alt="Sidebar tooltip inviting sellers to connect" style="display: block; width: 100%; height: auto; aspect-ratio: 1768 / 1451; border-radius: 12px; ">
+</div>
+<div class="side" style="position: absolute; right: 26px; top: 270px; width: 460px; box-sizing: border-box; transform: rotate(9deg); background: rgba(255,255,255,.55); border: 1px solid #FFFFFF; border-radius: 22px; padding: 12px; box-shadow: 0 24px 60px -20px rgba(60,45,30,.35)">
+<img src="cs-media/bulk-6483.svg" alt="Bulk campaign ID input" style="display: block; width: 100%; height: auto; aspect-ratio: 675 / 289; border-radius: 12px; background: #F5F3EF">
+</div>
+<div class="mid" style="position: absolute; left: 50%; top: 158px; width: 690px; box-sizing: border-box; transform: translateX(-50%); background: rgba(255,255,255,.55); border: 1px solid #FFFFFF; border-radius: 22px; padding: 12px; box-shadow: 0 24px 60px -20px rgba(60,45,30,.35)">
+<div style="height: 420px; background: #EFF4FE; border-radius: 12px; overflow: hidden">
+<div aria-hidden="true" style="height: 40px; background: #FFFFFF; display: flex; align-items: center; gap: 7px; padding: 0 16px"><span style="width: 10px; height: 10px; border-radius: 50%; background: #D3CEC5"></span><span style="width: 10px; height: 10px; border-radius: 50%; background: #D3CEC5"></span><span style="width: 10px; height: 10px; border-radius: 50%; background: #D3CEC5"></span></div>
+<img src="cs-media/connected-f6dd.png" alt="Connect Your Campaigns screen: one ID entered, 3 campaigns detected" style="display: block; width: 1030px; max-width: none; height: auto">
+</div>
+</div>
+</div>
+<div class="stack" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px">
+<div style="border-top: 1px solid #D3CEC5; padding-top: 24px; display: flex; flex-direction: column; gap: 14px">
+<div style="font-size: 14px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #E86A9B">Problem</div>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #5A544C">Every seller had to reconnect through <strong style="font-weight: 600; color: #0C0B0A">Amazon Creators</strong>: extra work with <strong style="font-weight: 600; color: #0C0B0A">no direct benefit</strong> to them.</p>
+</div>
+<div style="border-top: 1px solid #D3CEC5; padding-top: 24px; display: flex; flex-direction: column; gap: 14px">
+<div style="font-size: 14px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #E86A9B">Solution</div>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #5A544C"><strong style="font-weight: 600; color: #0C0B0A">One input field.</strong> From a single campaign ID, the system finds and connects the rest.</p>
+</div>
+<div style="border-top: 1px solid #D3CEC5; padding-top: 24px; display: flex; flex-direction: column; gap: 14px">
+<div style="font-size: 14px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #E86A9B">Impact</div>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #5A544C"><strong style="font-weight: 600; color: #0C0B0A">58% connected in week one.</strong> Extra commission rose 4.9% and platform engagement rose 21%.</p>
+</div>
+</div>
 </div>
 
-<script>
-(function(){
-  var tr=document.getElementById('optTrack'),pv=document.getElementById('optPrev'),nx=document.getElementById('optNext'),ct=document.getElementById('optCount');
-  var cards=[].slice.call(tr.children);
-  function step(){return cards[1].offsetLeft-cards[0].offsetLeft}
-  function upd(){var i=Math.round(tr.scrollLeft/step());i=Math.max(0,Math.min(cards.length-1,i));
-    if(tr.scrollLeft+tr.clientWidth>=tr.scrollWidth-4)i=cards.length-1;
-    ct.textContent=(i+1)+' / '+cards.length;pv.disabled=tr.scrollLeft<4;nx.disabled=i===cards.length-1;}
-  pv.addEventListener('click',function(){tr.scrollBy({left:-step(),behavior:'smooth'})});
-  nx.addEventListener('click',function(){tr.scrollBy({left:step(),behavior:'smooth'})});
-  tr.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);upd();
-  var toc=document.querySelector('.toc');
-  document.documentElement.style.setProperty('--tb','12px');
-  window.addEventListener('scroll',function(){
-    var stuck=window.innerWidth<=900&&toc.getBoundingClientRect().top<=13&&window.scrollY>200;
-    toc.classList.toggle('stuck',stuck);
-  },{passive:true});
-  var links=[].slice.call(document.querySelectorAll('.toc a'));
-  var map={};links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a});
-  if('IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(es){
-      es.forEach(function(e){
-        if(e.isIntersecting){links.forEach(function(a){a.classList.remove('active')});var a=map[e.target.id];if(a){a.classList.add('active');
-          if(toc.scrollWidth>toc.clientWidth){toc.scrollTo({left:a.offsetLeft-toc.clientWidth/2+a.offsetWidth/2,behavior:'smooth'});}}}
-      });
-    },{rootMargin:'-30% 0px -60% 0px'});
-    document.querySelectorAll('main .sec').forEach(function(s){io.observe(s)});
-  }
-})();
-</script>
+<main class="main" style="display: flex; flex-direction: column; gap: 90px">
+<section id="background" style="scroll-margin-top: 96px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center">
+<div style="background: #E2DED6; border-radius: 999px; padding: 10px 24px; font-size: 16px; font-weight: 500; color: #5A544C">Background</div>
+<h2 class="h2" style="margin: 0; max-width: 28em; font-size: 34px; letter-spacing: -.02em; line-height: 1.28; font-weight: 600">Roundforest earns a commission when shoppers buy on Amazon.</h2>
+<p style="margin: 0; max-width: 640px; font-size: 17px; line-height: 1.7; color: #5A544C">It buys media, drives product sales through its own websites, and earns commissions on the Amazon purchases that follow.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 20px">
+<div class="pan" style="border-radius: 28px; padding: 32px 40px; overflow: hidden; background-color: transparent; background-image: none">
+<div style="max-width: 690px; margin: 0 auto">
+<div class="mob"><svg class="rf" viewBox="0 0 302 596" role="img" aria-label="How Roundforest earns: paid ads bring shoppers to its top 10 website, they buy on Amazon, and a commission comes back to Roundforest" font-family="Poppins, system-ui, sans-serif" style="display: block; width: 100%; height: auto; overflow: visible"><g style="filter: drop-shadow(0 6px 14px rgba(60,45,30,.14))"><rect x="54" y="2" width="194" height="272" rx="34" fill="#0C0B0A" stroke="#A9A59E" stroke-width="2.5"/><rect x="62" y="10" width="178" height="256" rx="27" fill="#FFFFFF"/></g><rect x="123" y="17" width="56" height="16" rx="8" fill="#0C0B0A"/><text x="80" y="30" font-size="10" font-weight="600" fill="#0C0B0A" text-anchor="start">9:41</text><g fill="#0C0B0A"><rect x="194" y="26" width="2" height="4" rx="1"/><rect x="198" y="24" width="2" height="6" rx="1"/><rect x="202" y="22" width="2" height="8" rx="1"/><rect x="209" y="23" width="14" height="7" rx="2"/></g><text x="151" y="58" font-size="18" font-weight="600" fill="#0C0B0A" text-anchor="middle">Google</text><rect x="78" y="68" width="146" height="26" rx="13" fill="#FFFFFF" stroke="#7A736A" stroke-width="1"/><text x="90" y="85" font-size="11" font-weight="400" fill="#5A544C" text-anchor="start">Search terms</text><g fill="none" stroke="#0C0B0A" stroke-width="1.5" stroke-linecap="round"><circle cx="207" cy="80" r="4"/><path d="M210 83l3 3"/></g><text x="78" y="112" font-size="11" font-weight="600" fill="#0C0B0A" text-anchor="start">Competitor #1</text><rect x="78" y="119" width="146" height="6" rx="3" fill="#DADADA"/><rect x="78" y="130" width="100" height="6" rx="3" fill="#DADADA"/><text x="78" y="222" font-size="11" font-weight="600" fill="#0C0B0A" text-anchor="start">Competitor #2</text><rect x="78" y="229" width="146" height="6" rx="3" fill="#DADADA"/><rect x="78" y="240" width="100" height="6" rx="3" fill="#DADADA"/><rect x="120" y="256" width="62" height="3.5" rx="1.75" fill="#0C0B0A"/><g style="animation-name: rfPop; filter: drop-shadow(0 6px 14px rgba(60,45,30,.14))"><rect x="16" y="140" width="270" height="66" rx="24" fill="#E2DED6" fill-opacity=".55" stroke="#D3CEC5" stroke-width="1.5"/><rect x="22" y="146" width="258" height="54" rx="18" fill="#FFFFFF"/><circle cx="42" cy="173" r="6" fill="#E86A9B"/><text x="58" y="165" font-size="11" font-weight="400" fill="#5A544C" text-anchor="start">Sponsored</text><text x="58" y="183" font-size="15" font-weight="600" fill="#0C0B0A" text-anchor="start">Our top 10 website</text></g><g style="animation-name: rfP1; filter: drop-shadow(0 6px 14px rgba(60,45,30,.14))"><rect x="26" y="292" width="250" height="36" rx="18" fill="#FFFFFF"/><circle cx="44" cy="310" r="4.5" fill="#E86A9B"/><text x="56" y="314.5" font-size="13" font-weight="400" fill="#2B3245" text-anchor="start">Paid ads bring shoppers in</text><g transform="translate(242 301) scale(.74)" fill="none" stroke="#2B3245" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 19l7-7 5 5 10-11"/><path d="M17 6h7v7"/></g></g><path pathLength="1" d="M151 334V362" fill="none" stroke="#E86A9B" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="1" style="animation-name: rfDraw"/><path d="M145 357L151 363L157 357" fill="none" stroke="#E86A9B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="animation-name: rfHead"/><g style="animation-name: rfShop; filter: drop-shadow(0 6px 14px rgba(60,45,30,.14))"><rect x="31" y="374" width="240" height="124" rx="20" fill="#FFFFFF"/><text x="49" y="399" font-size="15" font-weight="600" fill="#0C0B0A" text-anchor="start">Amazon</text><rect x="49" y="410" width="70" height="70" rx="12" fill="#E2DED6"/><g transform="translate(84 445) scale(.8) translate(-672 -296)"><path d="M652 302v-6a20 20 0 0 1 40 0v6" fill="none" stroke="#5A544C" stroke-width="5" stroke-linecap="round"/><rect x="646" y="298" width="12" height="22" rx="6" fill="#5A544C"/><rect x="686" y="298" width="12" height="22" rx="6" fill="#5A544C"/></g><rect x="133" y="412" width="120" height="6" rx="3" fill="#DADADA"/><rect x="133" y="424" width="120" height="6" rx="3" fill="#DADADA"/><rect x="133" y="436" width="70" height="6" rx="3" fill="#DADADA"/><rect x="133" y="451" width="120" height="30" rx="15" fill="#0C0B0A"/><text x="193" y="470.5" font-size="12" font-weight="600" fill="#FFFFFF" text-anchor="middle">Buy now</text></g><g style="animation-name: rfDone"><rect x="133" y="451" width="120" height="30" rx="15" fill="#2F7D5B"/><path d="M150 466l4 4 7-8" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="203" y="470.5" font-size="12" font-weight="600" fill="#FFFFFF" text-anchor="middle">Purchased</text></g><g style="animation-name: rfP2; filter: drop-shadow(0 6px 14px rgba(60,45,30,.14))"><rect x="42.0" y="512" width="218" height="36" rx="18" fill="#FFFFFF"/><circle cx="60.0" cy="530" r="4.5" fill="#E86A9B"/><text x="72.0" y="534.5" font-size="13" font-weight="400" fill="#2B3245" text-anchor="start">They buy on Amazon</text><g transform="translate(226.0 521) scale(.74)" fill="none" stroke="#2B3245" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1 3h4l3 13h12l3-9H6"/><circle cx="10" cy="21" r="1.4"/><circle cx="18" cy="21" r="1.4"/></g></g><g style="animation-name: mTap"><path transform="translate(224 462) scale(.85)" d="M0 0l0 26 7-6 5 11 6-3-5-10 9-1z" fill="#FFFFFF" stroke="#0C0B0A" stroke-width="1.8" stroke-linejoin="round"/></g><g style="animation-name: rfBack"><g fill="none" stroke="#E86A9B" stroke-width="2.4" stroke-linecap="round"><path d="M275 430C312 410 312 196 292 186" stroke-dasharray="1 7"/></g></g><g class="coin" style="animation-name: mCoin; filter: drop-shadow(0 6px 14px rgba(60,45,30,.14))"><circle cx="286" cy="172" r="15" fill="#E86A9B" stroke="#FFFFFF" stroke-width="2.5"/><text x="286" y="177.5" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">$</text></g><g style="animation-name: rfP3; filter: drop-shadow(0 6px 14px rgba(60,45,30,.14))"><rect x="7.0" y="558" width="288" height="36" rx="18" fill="#FFFFFF"/><circle cx="25.0" cy="576" r="4.5" fill="#E86A9B"/><text x="37.0" y="580.5" font-size="13" font-weight="400" fill="#2B3245" text-anchor="start">Roundforest earns a commission</text><g transform="translate(261.0 567) scale(.74)" fill="none" stroke="#2B3245" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M15.5 8.5c-1-1.2-6.5-1.5-6.5 1 0 3 6.5 1.8 6.5 4.8 0 2.5-5.5 2.5-7 .7M12 5.5v13"/></g></g></svg></div><div class="rfw" style="margin: 0; background: transparent; overflow: visible">
+<svg class="rf" viewBox="0 0 968 604" role="img" aria-label="How Roundforest earns: paid ads bring shoppers to its top 10 website, they buy on Amazon, and a commission comes back to Roundforest" font-family="Poppins, system-ui, sans-serif" style="display: block; width: 100%; height: auto; overflow: visible; stroke-dasharray: none">
+<g style="filter: drop-shadow(0 8px 18px rgba(60,45,30,.16))">
+<rect x="71" y="32" width="258" height="540" rx="46" fill="#0C0B0A" stroke="#A9A59E" stroke-width="3"></rect>
+<rect x="82" y="43" width="236" height="518" rx="36" fill="#FFFFFF"></rect>
+<rect x="67" y="150" width="3" height="26" rx="1.5" fill="#A9A59E"></rect><rect x="67" y="192" width="3" height="42" rx="1.5" fill="#A9A59E"></rect><rect x="330" y="196" width="3" height="60" rx="1.5" fill="#A9A59E"></rect>
+</g>
+<rect x="163" y="53" width="74" height="22" rx="11" fill="#0C0B0A"></rect>
+<text x="106" y="69" font-size="12" font-weight="600" fill="#0C0B0A">9:41</text>
+<g fill="#0C0B0A"><rect x="256" y="64" width="2.5" height="4" rx="1"></rect><rect x="260" y="62" width="2.5" height="6" rx="1"></rect><rect x="264" y="60" width="2.5" height="8" rx="1"></rect><rect x="268" y="58" width="2.5" height="10" rx="1"></rect><rect x="276" y="59" width="18" height="9" rx="2.5"></rect></g>
+<text x="200" y="107" font-size="22" font-weight="600" fill="#0C0B0A" text-anchor="middle">Google</text>
+<rect x="106" y="120" width="188" height="32" rx="16" fill="#FFFFFF" stroke="#7A736A"></rect>
+<text x="120" y="140.5" font-size="12" fill="#5A544C">Search terms</text>
+<g fill="none" stroke="#0C0B0A" stroke-width="1.8" stroke-linecap="round"><circle cx="274" cy="135" r="5.5"></circle><line x1="278" y1="139" x2="282" y2="143"></line></g>
+<text x="106" y="180" font-size="12" font-weight="600" fill="#0C0B0A">Competitor #1</text>
+<g fill="#DADADA"><rect x="106" y="190" width="188" height="9" rx="4.5"></rect><rect x="106" y="206" width="188" height="9" rx="4.5"></rect><rect x="106" y="222" width="96" height="9" rx="4.5"></rect></g>
+<text x="106" y="424" font-size="12" font-weight="600" fill="#0C0B0A">Competitor #2</text>
+<g fill="#DADADA"><rect x="106" y="436" width="188" height="9" rx="4.5"></rect><rect x="106" y="452" width="188" height="9" rx="4.5"></rect><rect x="106" y="468" width="96" height="9" rx="4.5"></rect></g>
+<rect x="158" y="547" width="84" height="4" rx="2" fill="#0C0B0A"></rect>
+<g style="animation-name: rfPop; filter: drop-shadow(0 8px 18px rgba(60,45,30,.16))">
+<rect x="16" y="244" width="368" height="142" rx="34" fill="#E2DED6" fill-opacity=".55" stroke="#D3CEC5" stroke-width="2"></rect>
+<rect x="26" y="254" width="348" height="122" rx="26" fill="#FFFFFF"></rect>
+<text x="76" y="286" font-size="12" fill="#5A544C">Sponsored</text>
+<circle cx="56" cy="306" r="9" fill="#E86A9B"></circle>
+<text x="76" y="312" font-size="18" font-weight="600" fill="#0C0B0A">Our top 10 website</text>
+<rect x="76" y="328" width="256" height="10" rx="5" fill="#DADADA"></rect><rect x="76" y="347" width="140" height="10" rx="5" fill="#DADADA"></rect>
+</g>
+<path pathLength="1" d="M396 300C470 300 500 266 588 266" fill="none" stroke="#E86A9B" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="1" style="animation-name: rfDraw"></path>
+<path d="M579 275L590 266L579 257" fill="none" stroke="#E86A9B" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" style="animation-name: rfHead"></path>
+<g style="animation-name: rfP1; filter: drop-shadow(0 8px 18px rgba(60,45,30,.16))">
+<rect x="404" y="48" width="330" height="50" rx="25" fill="#FFFFFF"></rect>
+<circle cx="430" cy="73" r="6" fill="#E86A9B"></circle>
+<text x="448" y="79" font-size="17" fill="#2B3245">Paid ads bring shoppers in</text>
+<g transform="translate(686 61)" fill="none" stroke="#2B3245" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 19l7-7 5 5 10-11"></path><path d="M17 6h7v7"></path></g>
+</g>
+<g style="animation-name: rfShop; filter: drop-shadow(0 8px 18px rgba(60,45,30,.16))">
+<rect x="604" y="196" width="296" height="196" rx="26" fill="#FFFFFF"></rect>
+<text x="628" y="232" font-size="18" font-weight="600" fill="#0C0B0A">Amazon</text>
+<rect x="628" y="250" width="88" height="88" rx="14" fill="#E2DED6"></rect>
+<path d="M652 302v-6a20 20 0 0 1 40 0v6" fill="none" stroke="#5A544C" stroke-width="5" stroke-linecap="round"></path><rect x="646" y="298" width="12" height="22" rx="6" fill="#5A544C"></rect><rect x="686" y="298" width="12" height="22" rx="6" fill="#5A544C"></rect>
+<g fill="#DADADA"><rect x="732" y="256" width="142" height="10" rx="5"></rect><rect x="732" y="275" width="142" height="10" rx="5"></rect><rect x="732" y="294" width="82" height="10" rx="5"></rect></g>
+<rect x="732" y="318" width="142" height="40" rx="20" fill="#0C0B0A"></rect>
+<text x="803" y="343" font-size="14" font-weight="600" fill="#FFFFFF" text-anchor="middle">Buy now</text>
+</g>
+<g style="animation-name: rfDone">
+<rect x="732" y="318" width="142" height="40" rx="20" fill="#2F7D5B"></rect>
+<path d="M752 338l5 5 9-10" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path>
+<text x="817" y="343" font-size="14" font-weight="600" fill="#FFFFFF" text-anchor="middle">Purchased</text>
+</g>
+<g style="animation-name: rfP2; filter: drop-shadow(0 8px 18px rgba(60,45,30,.16))">
+<rect x="608" y="120" width="292" height="50" rx="25" fill="#FFFFFF"></rect>
+<circle cx="634" cy="145" r="6" fill="#E86A9B"></circle>
+<text x="652" y="151" font-size="17" fill="#2B3245">They buy on Amazon</text>
+<g transform="translate(852 133)" fill="none" stroke="#2B3245" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M1 3h4l3 13h12l3-9H6"></path><circle cx="10" cy="21" r="1.4"></circle><circle cx="18" cy="21" r="1.4"></circle></g>
+</g>
+<g style="animation-name: rfTap; opacity: 0"><path d="M838 340l0 26 7-6 5 11 6-3-5-10 9-1z" fill="#FFFFFF" stroke="#0C0B0A" stroke-width="1.8" stroke-linejoin="round"></path></g>
+<g style="animation-name: rfBack" fill="none" stroke="#E86A9B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M745 406C745 486 492 484 408 368" stroke-dasharray="1 9"></path><path d="M422 371L408 368L407 382"></path></g>
+<g class="coin" style="animation-name: rfCoin; filter: drop-shadow(0 8px 18px rgba(60,45,30,.16))"><circle cx="374" cy="336" r="21" fill="#E86A9B" stroke="#FFFFFF" stroke-width="3"></circle><text x="374" y="343" font-size="20" font-weight="700" fill="#FFFFFF" text-anchor="middle">$</text></g>
+<g style="animation-name: rfP3; filter: drop-shadow(0 8px 18px rgba(60,45,30,.16))">
+<rect x="500" y="508" width="400" height="50" rx="25" fill="#FFFFFF"></rect>
+<circle cx="526" cy="533" r="6" fill="#E86A9B"></circle>
+<text x="544" y="539" font-size="17" fill="#2B3245">Roundforest earns a commission</text>
+<g transform="translate(852 521)" fill="none" stroke="#2B3245" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M15.5 8.5c-1-1.2-6.5-1.5-6.5 1 0 3 6.5 1.8 6.5 4.8 0 2.5-5.5 2.5-7 .7M12 5.5v13"></path></g>
+</g>
+</svg>
+</div>
+</div>
+</div>
+<div class="stack" style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 20px">
+<div style="border-radius: 28px; padding: 36px; display: flex; flex-direction: column; justify-content: center; gap: 14px; background-color: transparent; background-image: none">
+<h3 style="margin: 0; font-size: 26px; font-weight: 600; letter-spacing: -.02em; line-height: 1.25">The Seller Platform</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.65; color: #5A544C">Roundforest earns extra by promoting Amazon sellers directly. This is the SaaS tool where they manage campaigns and track performance.</p>
 
-<!-- ──────────────────────────────────────
-     GLASS NAV
-─────────────────────────────────────────── -->
-<nav class="glass-nav">
-  <a href="index.html" class="nav-link">Home</a>
-  <a href="index.html#work" class="nav-link active">Work</a>
-  <a href="about.html" class="nav-link">About</a>
-  <a href="Adi_Mizrahi_Resume.pdf" target="_blank" rel="noopener" class="nav-link">CV</a>
-  <div class="nav-divider"></div>
-  <div class="nav-contact-wrap">
-    <button class="nav-cta" id="contactBtn" aria-haspopup="true" aria-expanded="false">Contact +</button>
-    <div class="contact-menu" id="contactMenu" role="menu" aria-hidden="true">
-      <a class="contact-item" href="https://www.linkedin.com/in/adi-mizrahi/" target="_blank" rel="noopener" role="menuitem">LinkedIn</a>
-      <button class="contact-item" type="button" role="menuitem" data-copy="adimizrahi66@gmail.com">Email<span class="contact-hint">adimizrahi66@gmail.com</span></button>
-      <button class="contact-item" type="button" role="menuitem" data-copy="+972 544304626">Phone<span class="contact-hint">+972 54-430-4626</span></button>
-    </div>
-  </div>
+</div>
+<div style="border-radius: 28px; height: 389px; box-sizing: border-box; padding: 32px 32px 0; overflow: hidden; background-color: transparent; background-image: none"><img src="cs-media/dash-28e8.png" alt="Seller Platform dashboard with performance overview" style="display: block; width: 100%; height: auto; border-radius: 12px 12px 0 0; box-shadow: 0 24px 60px -20px rgba(60,45,30,.35)"></div>
+</div>
+</div>
+</section>
+
+<section id="problem" style="scroll-margin-top: 96px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center">
+<div style="background: #E2DED6; border-radius: 999px; padding: 10px 24px; font-size: 16px; font-weight: 500; color: #5A544C">The problem</div>
+<h2 class="h2" style="margin: 0; max-width: 28em; font-size: 34px; letter-spacing: -.02em; line-height: 1.28; font-weight: 600">Amazon changed its policy, putting Roundforest's extra commissions at risk.</h2>
+<p style="margin: 0; max-width: 640px; font-size: 17px; line-height: 1.7; color: #5A544C">Every seller had to reconnect through Amazon Creators. It was extra work for them, but Roundforest had the most to lose.</p>
+</div>
+<div class="pan" style="background: #E2DED6; border-radius: 28px; padding: 0 120px; overflow: hidden; ">
+<div class="mob"><svg class="ac" viewBox="0 0 302 262" role="img" aria-label="Before the policy change, sellers connected directly to each external publisher. After it, Amazon Creators is a required step between sellers and external publishers." font-family="Poppins, system-ui, sans-serif" style="display: block; width: 100%; height: auto; overflow: visible"><image href="cs-media/store2-1cd5.png" x="0" y="112" width="46" height="46" preserveAspectRatio="xMidYMid meet"/><text x="23" y="174" font-size="12" font-weight="500" fill="#5A544C" text-anchor="middle">Seller</text><g style="animation-name: pbOld"><g fill="none" stroke="#8F8880" stroke-width="1.75" stroke-linecap="round" stroke-dasharray="5 6"><path d="M52 137C120 137 108 53 168 53"/><path d="M52 137C120 137 108 99 168 99"/><path d="M52 137C120 137 108 145 168 145"/><path d="M52 137C120 137 108 191 168 191"/><path d="M52 137C120 137 108 237 168 237"/></g></g><g style="animation-name: pbOld"><text x="0" y="16" font-size="12" font-weight="500" fill="#5A544C" text-anchor="start">Before the change</text></g><g style="animation-name: pbLine"><g fill="none" stroke="#E86A9B" stroke-width="1.75" stroke-linecap="round" stroke-dasharray="5 6"><path d="M52 137H72"/></g></g><g style="animation-name: pbFan"><g fill="none" stroke="#E86A9B" stroke-width="1.75" stroke-linecap="round" stroke-dasharray="5 6"><path d="M150 137C164 137 156 53 169 53"/><path d="M150 137C164 137 156 99 169 99"/><path d="M150 137C164 137 156 145 169 145"/><path d="M150 137C164 137 156 191 169 191"/><path d="M150 137C164 137 156 237 169 237"/></g></g><rect x="172" y="34" width="130" height="38" rx="12" fill="#F5F3EF" stroke="#D3CEC5" stroke-width="1.5"/><rect x="172" y="80" width="130" height="38" rx="12" fill="#F5F3EF" stroke="#D3CEC5" stroke-width="1.5"/><rect x="172" y="126" width="130" height="38" rx="12" fill="#F5F3EF" stroke="#D3CEC5" stroke-width="1.5"/><rect x="172" y="172" width="130" height="38" rx="12" fill="#F5F3EF" stroke="#D3CEC5" stroke-width="1.5"/><rect x="172" y="218" width="130" height="38" rx="12" fill="#F5F3EF" stroke="#D3CEC5" stroke-width="1.5"/><g style="animation-name: pbOn; filter: drop-shadow(0 6px 14px rgba(60,45,30,.14))"><rect x="172" y="34" width="130" height="38" rx="12" fill="#FFFFFF" stroke="#E86A9B" stroke-width="2"/></g><image href="cs-media/blue-logo-roundforest-5119.svg" x="193.0" y="46.4" width="88" height="13.2"/><image href="cs-media/logo-partnerboost-3b25.png" x="192.0" y="91.2" width="90" height="15.7"/><image href="cs-media/logo-levanta-64c7.png" x="201.0" y="136.9" width="72" height="16.3"/><image href="cs-media/logo-impact-com-fbf9.png" x="195.0" y="184.7" width="84" height="12.6"/><image href="cs-media/logo-archer-affiliates-6f57.png" x="194.0" y="226.6" width="86" height="20.8"/><g style="animation-name: pbNew; filter: drop-shadow(0 6px 14px rgba(60,45,30,.14))"><rect x="74" y="106" width="76" height="62" rx="14" fill="#FFFFFF" stroke="#E86A9B" stroke-width="2"/><text x="112" y="133" font-size="13" font-weight="600" fill="#0C0B0A" text-anchor="middle">Amazon</text><text x="112" y="150" font-size="13" font-weight="600" fill="#0C0B0A" text-anchor="middle">Creators</text></g><g style="animation-name: pbNew"><text x="0" y="16" font-size="12" font-weight="500" fill="#5A544C" text-anchor="start">After the change</text></g><g style="animation-name: mDotR"><circle cx="53" cy="137" r="5" fill="#E86A9B"/></g><g style="animation-name: pbCoin; filter: drop-shadow(0 6px 14px rgba(60,45,30,.14))"><circle cx="298" cy="38" r="13" fill="#E86A9B" stroke="#FFFFFF" stroke-width="2.5"/><text x="298" y="43" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">$</text></g></svg></div><div class="acw" style="margin: 0; overflow: visible; transform: translateY(-8%)">
+<div class="acs" style="position: relative">
+<svg class="ac" viewBox="0 0 968 440" role="img" aria-label="Before the policy change, sellers connected directly to each external publisher. After it, Amazon Creators is a required step between sellers and external publishers. The seller gets no direct benefit, while Roundforest's extra commission depends on it." font-family="Poppins, system-ui, sans-serif" style="display: block; width: 100%; height: auto; overflow: visible">
+<text x="110" y="322" font-size="16" font-weight="500" fill="#5A544C" text-anchor="middle">Seller</text>
+<g style="animation-name: pbOld; opacity: 0" fill="none" stroke="#8F8880" stroke-width="2" stroke-linecap="round" stroke-dasharray="7 7"><path d="M162 262C430 262 400 121 664 121"></path><path d="M162 262C430 262 400 193 664 193"></path><path d="M162 262C430 262 400 259 664 259"></path><path d="M162 262C430 262 400 325 664 325"></path><path d="M162 262C430 262 400 391 664 391"></path></g>
+<g style="animation-name: pbOld; opacity: 0"><text x="318" y="146" font-size="14" fill="#5A544C" text-anchor="middle">Before the change</text></g>
+<g style="animation-name: pbLine" fill="none" stroke="#E86A9B" stroke-width="2" stroke-linecap="round" stroke-dasharray="7 7"><path d="M162 262H290"></path></g>
+<g style="animation-name: pbFan" fill="none" stroke="#E86A9B" stroke-width="2" stroke-linecap="round" stroke-dasharray="7 7"><path d="M502 262C586 262 584 126 664 126"></path><path d="M502 262C586 262 584 193 664 193"></path><path d="M502 262C586 262 584 259 664 259"></path><path d="M502 262C586 262 584 325 664 325"></path><path d="M502 262C586 262 584 391 664 391"></path></g>
+<g fill="#F5F3EF" stroke="#D3CEC5" stroke-width="1.5"><rect x="668" y="94" width="232" height="54" rx="15"></rect><rect x="668" y="166" width="232" height="54" rx="15"></rect><rect x="668" y="232" width="232" height="54" rx="15"></rect><rect x="668" y="298" width="232" height="54" rx="15"></rect><rect x="668" y="364" width="232" height="54" rx="15"></rect></g>
+<g style="animation-name: pbOn; filter: drop-shadow(0 8px 18px rgba(60,45,30,.16))"><rect x="668" y="94" width="232" height="54" rx="15" fill="#FFFFFF" stroke="#E86A9B" stroke-width="2"></rect></g>
+<g style="animation-name: pbNew; filter: drop-shadow(0 8px 18px rgba(60,45,30,.16))"><rect x="290" y="216" width="212" height="92" rx="18" fill="#FFFFFF" stroke="#E86A9B" stroke-width="2"></rect><text x="396" y="269" font-size="20" font-weight="600" fill="#0C0B0A" text-anchor="middle">Amazon Creators</text></g>
+<g style="animation-name: pbNew"><text x="396" y="200" font-size="14" fill="#7A736A" text-anchor="middle">After the change</text></g>
+<g style="animation-name: pbDot; opacity: 0"><circle cx="166" cy="262" r="7" fill="#E86A9B"></circle></g>
+
+
+
+<g style="animation-name: pbCoin; filter: drop-shadow(0 8px 18px rgba(60,45,30,.16))"><circle cx="900" cy="121" r="18" fill="#E86A9B" stroke="#FFFFFF" stroke-width="3"></circle><text x="900" y="127" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">$</text></g>
+</svg>
+<img src="cs-media/store2-1cd5.png" alt="Amazon seller storefront" style="position: absolute; left: 6.82%; top: 47.05%; width: 8.79%; height: auto; filter: drop-shadow(0 4px 8px rgba(60,45,30,.12))">
+<img src="cs-media/blue-logo-roundforest-5119.svg" alt="Roundforest" style="position: absolute; left: 74.59%; top: 25.93%; width: 12.81%; height: auto">
+<img src="cs-media/logo-partnerboost-3b25.png" alt="PartnerBoost" style="position: absolute; left: 74.59%; top: 41.41%; width: 12.81%; height: auto">
+<img src="cs-media/logo-levanta-64c7.png" alt="Levanta" style="position: absolute; left: 75.62%; top: 56.19%; width: 10.74%; height: auto">
+<img src="cs-media/logo-impact-com-fbf9.png" alt="impact.com" style="position: absolute; left: 74.9%; top: 71.85%; width: 12.19%; height: auto">
+<img src="cs-media/logo-archer-affiliates-6f57.png" alt="Archer Affiliates" style="position: absolute; left: 74.38%; top: 85.34%; width: 13.22%; height: auto">
+</div>
+</div>
+</div>
+</section>
+
+<section id="challenge" style="scroll-margin-top: 96px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center">
+<div style="background: #E2DED6; border-radius: 999px; padding: 10px 24px; font-size: 16px; font-weight: 500; color: #5A544C">The challenge</div>
+<h2 class="h2" style="margin: 0; max-width: 28em; font-size: 34px; letter-spacing: -.02em; line-height: 1.28; font-weight: 600">How do we motivate sellers to finish a task that gives them nothing back?</h2>
+<p style="margin: 0; max-width: 640px; font-size: 17px; line-height: 1.7; color: #5A544C">They were already overloaded and had no clear reason to act now. So the design had one job: make it almost effortless.</p>
+</div>
+<div class="pan stack" style="background: #E2DED6; border-radius: 28px; padding: 20px 20px 20px 44px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 44px; align-items: center">
+<div style="display: flex; flex-direction: column; align-items: flex-start; gap: 14px">
+<div style="background: #E86A9B; border-radius: 999px; padding: 6px 16px; font-size: 14px; font-weight: 600; color: #ffffff">Main KPI</div>
+<div style="text-wrap: balance; font-size: 30px; font-weight: 600; letter-spacing: -.02em; line-height: 1.25; color: #0C0B0A">At least 20% of sellers complete the migration in the first week</div>
+</div>
+<div style="background: #F5F3EF; border-radius: 20px; padding: 16px 16px 14px">
+<div data-ref="kpiRef" style="position: relative">
+<svg viewBox="0 0 560 176" fill="none" role="img" aria-label="A path climbing from day 1 to a 20% goal flag on day 7" style="display: block; width: 100%; height: auto">
+<path d="M40 162V172" stroke="#D3CEC5" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 7"></path><path d="M120 156V172" stroke="#D3CEC5" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 7"></path><path d="M200 145V172" stroke="#D3CEC5" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 7"></path><path d="M280 131V172" stroke="#D3CEC5" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 7"></path><path d="M360 114V172" stroke="#D3CEC5" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 7"></path><path d="M440 95V172" stroke="#D3CEC5" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 7"></path><path d="M520 74V172" stroke="#D3CEC5" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 7"></path>
+<path d="M40 150 C53 149 93 147 120 144 C147 141 173 137 200 133 C227 129 253 124 280 119 C307 114 333 108 360 102 C387 96 413 90 440 83 C467 76 507 66 520 62 V172 H40 Z" fill="#E86A9B" fill-opacity=".12"></path>
+<path d="M40 150 C53 149 93 147 120 144 C147 141 173 137 200 133 C227 129 253 124 280 119 C307 114 333 108 360 102 C387 96 413 90 440 83 C467 76 507 66 520 62" stroke="#E86A9B" stroke-width="4" stroke-linecap="round"></path>
+<circle cx="40" cy="150" r="6" fill="#FFFFFF" stroke="#E86A9B" stroke-width="3"></circle><circle cx="120" cy="144" r="6" fill="#FFFFFF" stroke="#E86A9B" stroke-width="3"></circle><circle cx="200" cy="133" r="6" fill="#FFFFFF" stroke="#E86A9B" stroke-width="3"></circle><circle cx="280" cy="119" r="6" fill="#FFFFFF" stroke="#E86A9B" stroke-width="3"></circle><circle cx="360" cy="102" r="6" fill="#FFFFFF" stroke="#E86A9B" stroke-width="3"></circle><circle cx="440" cy="83" r="6" fill="#FFFFFF" stroke="#E86A9B" stroke-width="3"></circle>
+<path d="M520 62V6" stroke="#0C0B0A" stroke-width="4" stroke-linecap="round"></path>
+<path d="M518 6H408l12 19-12 19h110z" fill="#E86A9B" stroke="#E86A9B" stroke-width="4" stroke-linejoin="round"></path>
+<circle cx="520" cy="62" r="9" fill="#0C0B0A"></circle>
+</svg>
+<div style="position: absolute; left: 74.5%; top: 2%; width: 18%; height: 24%; display: flex; align-items: center; justify-content: center; font-size: clamp(9.5px, 1.4vw, 19px); font-weight: 700; color: #ffffff; white-space: nowrap">20% goal</div>
+</div>
+<div style="margin-top: 8px; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); text-align: center; font-size: clamp(9.5px, 2.4vw, 13px); font-weight: 500; color: #5A544C; white-space: nowrap">
+<div>Day 1</div>
+<div>Day 2</div>
+<div>Day 3</div>
+<div>Day 4</div>
+<div>Day 5</div>
+<div>Day 6</div>
+<div style="color: #B83A6E; font-weight: 600">Day 7</div>
+</div>
+</div>
+</div>
+</section>
+
+<div data-ref="questionsRef" style="background: transparent; display: flex; flex-direction: column; gap: 12px">
+<div style="text-align: center; font-size: 16px; font-weight: 600; letter-spacing: -.01em; color: #B83A6E; padding-top: 24px"><span style="font-weight: normal">The challenge came down to two questions</span></div>
+<svg class="side" viewBox="0 0 1160 48" fill="none" aria-hidden="true" style="display: block; width: 100%; height: auto; margin-bottom: -12px"><g stroke="#E86A9B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M580 4V22"></path><path d="M284 48V36Q284 22 298 22H862Q876 22 876 36V48"></path></g></svg>
+<div class="stack" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 20px; padding: 0 12px; text-align: center">
+
+<div style="max-width: 400px; text-wrap: balance; font-size: 28px; font-weight: 300; letter-spacing: -.025em; line-height: 1.3; padding-top: 12px">How do we <strong style="font-weight: 600">minimise the seller's effort?</strong></div>
+</div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 20px; padding: 0 12px; text-align: center">
+
+<div style="max-width: 400px; text-wrap: balance; font-size: 28px; font-weight: 300; letter-spacing: -.025em; line-height: 1.3; padding-top: 12px">How do we <strong style="font-weight: 600">ask them to act urgently?</strong></div>
+</div>
+</div>
+</div><section id="research" style="scroll-margin-top: 96px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center">
+<div style="background: #E2DED6; border-radius: 999px; padding: 10px 24px; font-size: 16px; font-weight: 500; color: #5A544C">Research</div>
+<h2 class="h2" style="margin: 0; max-width: 28em; font-size: 34px; letter-spacing: -.02em; line-height: 1.28; font-weight: 600">Defining user needs and product value before shaping the experience</h2>
+<p style="margin: 0; max-width: 640px; font-size: 17px; line-height: 1.7; color: #5A544C">The research covered how sellers use the platform, what frustrates them, and what the system really needs from them.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 40px">
+<div class="rs" style="position: relative; height: 680px">
+<div style="position: absolute; left: 260px; top: 0; width: 640px; box-sizing: border-box; background: #FFFFFF; border-radius: 24px; padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 12px; line-height: 1.5; box-shadow: 0 24px 48px -20px rgba(60,45,30,.32), 0 2px 8px rgba(60,45,30,.06)">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<div style="display: flex; align-items: center; gap: 10px"><span style="font-size: 16px; font-weight: 600; letter-spacing: -.01em">Platform usage</span><span style="background: #E2DED6; border-radius: 999px; padding: 2px 10px; font-size: 11px; font-weight: 500; color: #5A544C">Sample data</span></div>
+<span style="border: 1px solid #D3CEC5; border-radius: 999px; padding: 4px 12px; font-size: 11px; font-weight: 500; color: #5A544C; white-space: nowrap">Last 12 months ▾</span>
+</div>
+<div class="dt" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+<div style="background: #F5F3EF; border-radius: 12px; padding: 10px 14px">
+<div style="font-size: 11px; color: #5A544C">Active sellers</div>
+<div style="display: flex; align-items: baseline; gap: 8px"><span style="font-size: 21px; font-weight: 600; letter-spacing: -.02em">1,240</span><span style="font-size: 11px; font-weight: 500; color: #2F7D5B">↑ 8%</span></div>
+</div>
+<div style="background: #F5F3EF; border-radius: 12px; padding: 10px 14px">
+<div style="font-size: 11px; color: #5A544C">Visits per week</div>
+<div style="display: flex; align-items: baseline; gap: 8px"><span style="font-size: 21px; font-weight: 600; letter-spacing: -.02em">3.2</span><span style="font-size: 11px; font-weight: 500; color: #2F7D5B">↑ 4%</span></div>
+</div>
+<div style="background: #F5F3EF; border-radius: 12px; padding: 10px 14px">
+<div style="font-size: 11px; color: #5A544C">Time per visit</div>
+<div style="display: flex; align-items: baseline; gap: 8px"><span style="font-size: 21px; font-weight: 600; letter-spacing: -.02em">6m 40s</span><span style="font-size: 11px; font-weight: 500; color: #2F7D5B">↑ 2%</span></div>
+</div>
+</div>
+<div style="border: 1px solid #E2DED6; border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 9px">
+<div style="display: flex; justify-content: space-between; gap: 12px; font-size: 12px; font-weight: 600"><span>Usage over time</span><span style="display: flex; gap: 12px; font-size: 11px; font-weight: 400; color: #5A544C"><span><span style="color: #E86A9B">●</span> Sessions</span><span><span style="color: #A9A59E">●</span> Active sellers</span></span></div>
+<svg viewBox="0 0 580 92" fill="none" aria-hidden="true" style="display: block; width: 100%; height: auto"><path d="M0 8H580" stroke="#E2DED6"></path><path d="M0 34H580" stroke="#E2DED6"></path><path d="M0 60H580" stroke="#E2DED6"></path><path d="M0 86H580" stroke="#E2DED6"></path><path d="M4 74 L56 70 L108 72 L160 60 L212 63 L264 50 L316 54 L368 42 L420 45 L472 31 L524 34 L576 20 L576 92 L4 92 Z" fill="#E86A9B" fill-opacity=".1"></path><path d="M4 82 L56 80 L108 83 L160 76 L212 78 L264 72 L316 74 L368 66 L420 69 L472 60 L524 62 L576 56" stroke="#A9A59E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path><path d="M4 74 L56 70 L108 72 L160 60 L212 63 L264 50 L316 54 L368 42 L420 45 L472 31 L524 34 L576 20" stroke="#E86A9B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="576" cy="20" r="4" fill="#E86A9B"></circle></svg>
+</div>
+<div class="dt" style="display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 10px">
+<div style="border: 1px solid #E2DED6; border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 9px">
+<div style="display: flex; justify-content: space-between; gap: 12px; font-size: 12px; font-weight: 600"><span>Most used features</span></div>
+<div style="display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: 10px; align-items: center; font-size: 11px; color: #5A544C"><span>Performance</span><span style="display: block; height: 9px; border-radius: 5px; background: #E2DED6"><span style="display: block; width: 88%; height: 9px; border-radius: 5px; background: #E86A9B"></span></span></div>
+<div style="display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: 10px; align-items: center; font-size: 11px; color: #5A544C"><span>Product catalog</span><span style="display: block; height: 9px; border-radius: 5px; background: #E2DED6"><span style="display: block; width: 62%; height: 9px; border-radius: 5px; background: #A9A59E"></span></span></div>
+<div style="display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: 10px; align-items: center; font-size: 11px; color: #5A544C"><span>Campaigns</span><span style="display: block; height: 9px; border-radius: 5px; background: #E2DED6"><span style="display: block; width: 45%; height: 9px; border-radius: 5px; background: #A9A59E"></span></span></div>
+<div style="display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: 10px; align-items: center; font-size: 11px; color: #5A544C"><span>Coupons</span><span style="display: block; height: 9px; border-radius: 5px; background: #E2DED6"><span style="display: block; width: 24%; height: 9px; border-radius: 5px; background: #A9A59E"></span></span></div>
+</div>
+<div style="border: 1px solid #E2DED6; border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 9px">
+<div style="display: flex; justify-content: space-between; gap: 12px; font-size: 12px; font-weight: 600"><span>Activity by day</span></div>
+<svg viewBox="0 0 227 64" fill="none" aria-hidden="true" style="display: block; width: 100%; height: auto"><rect x="0" y="0" width="29" height="13" rx="4" fill="#E86A9B" fill-opacity="0.12"></rect><rect x="33" y="0" width="29" height="13" rx="4" fill="#E86A9B" fill-opacity="0.28"></rect><rect x="66" y="0" width="29" height="13" rx="4" fill="#E86A9B" fill-opacity="0.12"></rect><rect x="99" y="0" width="29" height="13" rx="4" fill="#E86A9B" fill-opacity="0.5"></rect><rect x="132" y="0" width="29" height="13" rx="4" fill="#E86A9B" fill-opacity="0.28"></rect><rect x="165" y="0" width="29" height="13" rx="4" fill="#E86A9B" fill-opacity="0.12"></rect><rect x="198" y="0" width="29" height="13" rx="4" fill="#E86A9B" fill-opacity="0.12"></rect><rect x="0" y="17" width="29" height="13" rx="4" fill="#E86A9B" fill-opacity="0.12"></rect><rect x="33" y="17" width="29" height="13" rx="4" fill="#E86A9B" fill-opacity="0.28"></rect><rect x="66" y="17" width="29" height="13" rx="4" fill="#E86A9B" fill-opacity="0.28"></rect><rect x="99" y="17" width="29" height="13" rx="4" fill="#E86A9B" fill-opacity="0.5"></rect><rect x="132" y="17" width="29" height="13" rx="4" fill="#E86A9B" fill-opacity="0.5"></rect><rect x="165" y="17" width="29" height="13" rx="4" fill="#E86A9B" fill-opacity="0.12"></rect><rect x="198" y="17" width="29" height="13" rx="4" fill="#E86A9B" fill-opacity="0.12"></rect><rect x="0" y="34" width="29" height="13" rx="4" fill="#E86A9B" fill-opacity="0.12"></rect><rect x="33" y="34" width="29" height="13" rx="4" fill="#E86A9B" fill-opacity="0.8"></rect><rect x="66" y="34" width="29" height="13" rx="4" fill="#E86A9B" fill-opacity="0.8"></rect><rect x="99" y="34" width="29" height="13" rx="4" fill="#E86A9B" fill-opacity="0.5"></rect><rect x="132" y="34" width="29" height="13" rx="4" fill="#E86A9B" fill-opacity="0.28"></rect><rect x="165" y="34" width="29" height="13" rx="4" fill="#E86A9B" fill-opacity="0.12"></rect><rect x="198" y="34" width="29" height="13" rx="4" fill="#E86A9B" fill-opacity="0.12"></rect><rect x="0" y="51" width="29" height="13" rx="4" fill="#E86A9B" fill-opacity="0.28"></rect><rect x="33" y="51" width="29" height="13" rx="4" fill="#E86A9B" fill-opacity="0.12"></rect><rect x="66" y="51" width="29" height="13" rx="4" fill="#E86A9B" fill-opacity="0.12"></rect><rect x="99" y="51" width="29" height="13" rx="4" fill="#E86A9B" fill-opacity="0.5"></rect><rect x="132" y="51" width="29" height="13" rx="4" fill="#E86A9B" fill-opacity="0.28"></rect><rect x="165" y="51" width="29" height="13" rx="4" fill="#E86A9B" fill-opacity="0.12"></rect><rect x="198" y="51" width="29" height="13" rx="4" fill="#E86A9B" fill-opacity="0.12"></rect></svg><div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); text-align: center; font-size: 10px; color: #7A736A"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+</div>
+</div>
+</div>
+<svg class="side" viewBox="0 0 1160 680" fill="none" aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 1160px; height: 680px; pointer-events: none"><g stroke="#E86A9B" stroke-width="2" stroke-linecap="round"><path d="M208 183H282"></path><circle cx="282" cy="183" r="4.5" fill="#E86A9B" stroke="#FFFFFF" stroke-width="2"></circle><path d="M208 343H282"></path><circle cx="282" cy="343" r="4.5" fill="#E86A9B" stroke="#FFFFFF" stroke-width="2"></circle><path d="M952 91H878"></path><circle cx="878" cy="91" r="4.5" fill="#E86A9B" stroke="#FFFFFF" stroke-width="2"></circle><path d="M952 343H878"></path><circle cx="878" cy="343" r="4.5" fill="#E86A9B" stroke="#FFFFFF" stroke-width="2"></circle></g></svg>
+<div style="position: absolute; left: 0; text-align: right; top: 170px; width: 196px">
+<div style="font-size: 16px; font-weight: 600; letter-spacing: -.01em; color: #B83A6E">Historical usage</div>
+<div style="text-wrap: balance; font-size: 15px; line-height: 1.5; color: #5A544C">How has the use of the platform changed over time?</div>
+</div>
+<div style="position: absolute; left: 0; text-align: right; top: 330px; width: 196px">
+<div style="font-size: 16px; font-weight: 600; letter-spacing: -.01em; color: #B83A6E">Popular features</div>
+<div style="text-wrap: balance; font-size: 15px; line-height: 1.5; color: #5A544C">Which features do sellers use the most?</div>
+</div>
+<div style="position: absolute; right: 0; top: 78px; width: 196px">
+<div style="font-size: 16px; font-weight: 600; letter-spacing: -.01em; color: #B83A6E">Engagement</div>
+<div style="text-wrap: balance; font-size: 15px; line-height: 1.5; color: #5A544C">How many sellers are active, and how often do they return?</div>
+</div>
+<div style="position: absolute; right: 0; top: 330px; width: 196px">
+<div style="font-size: 16px; font-weight: 600; letter-spacing: -.01em; color: #B83A6E">User behaviour</div>
+<div style="text-wrap: balance; font-size: 15px; line-height: 1.5; color: #5A544C">When do sellers visit, and what do they come to do?</div>
+</div>
+<div style="position: absolute; left: 24px; top: 478px; width: 316px; box-sizing: border-box; transform: rotate(-4deg); background: #FFFFFF; border-radius: 20px; padding: 20px 22px 22px; box-shadow: 0 24px 48px -20px rgba(60,45,30,.32), 0 2px 8px rgba(60,45,30,.06)">
+<div style="display: flex; align-items: center; gap: 12px">
+<div style="flex: none; width: 42px; height: 42px; border-radius: 50%; background: #2F7D5B; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H11l-5 4v-4H4z"></path></svg></div>
+<div style="line-height: 1.35"><div style="font-size: 16px; font-weight: 600">Seller feedback</div><div style="font-size: 13px; color: #7A736A">On daily use, paraphrased</div></div>
+</div>
+<p style="margin: 12px 0 0; font-size: 16px; line-height: 1.5; color: #0C0B0A">It's a secondary tool. It would help to get <strong style="font-weight: 600; color: #B83A6E">more insights about performance and sales</strong>.</p>
+</div>
+<div style="position: absolute; left: 422px; top: 496px; width: 316px; box-sizing: border-box; transform: rotate(1.5deg); background: #FFFFFF; border-radius: 20px; padding: 20px 22px 22px; box-shadow: 0 24px 48px -20px rgba(60,45,30,.32), 0 2px 8px rgba(60,45,30,.06)">
+<div style="display: flex; align-items: center; gap: 12px">
+<div style="flex: none; width: 42px; height: 42px; border-radius: 50%; background: #0C0B0A; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="7.5" cy="12" r="4"></circle><path d="M11.5 12H21M18 12v4"></path></svg></div>
+<div style="line-height: 1.35"><div style="font-size: 16px; font-weight: 600">Technical constraints</div><div style="font-size: 13px; color: #7A736A">After the policy change</div></div>
+</div>
+<p style="margin: 12px 0 0; font-size: 16px; line-height: 1.5; color: #0C0B0A">What is the <strong style="font-weight: 600; color: #B83A6E">minimum the system needs</strong> to recognise a seller after the migration?</p>
+</div>
+<div style="position: absolute; right: 24px; top: 478px; width: 316px; box-sizing: border-box; transform: rotate(4deg); background: #FFFFFF; border-radius: 20px; padding: 20px 22px 22px; box-shadow: 0 24px 48px -20px rgba(60,45,30,.32), 0 2px 8px rgba(60,45,30,.06)">
+<div style="display: flex; align-items: center; gap: 12px">
+<div style="flex: none; width: 42px; height: 42px; border-radius: 50%; background: #6B5B95; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H11l-5 4v-4H4z"></path></svg></div>
+<div style="line-height: 1.35"><div style="font-size: 16px; font-weight: 600">Seller feedback</div><div style="font-size: 13px; color: #7A736A">On campaigns, paraphrased</div></div>
+</div>
+<p style="margin: 12px 0 0; font-size: 16px; line-height: 1.5; color: #0C0B0A">Adding new campaigns feels <strong style="font-weight: 600; color: #B83A6E">very clunky</strong>, so it gets delayed each time.</p>
+</div>
+</div>
+
+</div>
+</section>
+
+<section id="insight" style="scroll-margin-top: 96px; display: flex; flex-direction: column; gap: 40px; padding-top: 32px">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center">
+<div style="background: #E2DED6; border-radius: 999px; padding: 10px 24px; font-size: 16px; font-weight: 500; color: #5A544C">Key insight</div>
+<h2 class="h2b" style="margin: 0; max-width: 15em; font-size: 60px; letter-spacing: -.035em; line-height: 1.1; font-weight: 600">We only needed one input from the seller.</h2>
+<p style="margin: 0; max-width: 640px; font-size: 17px; line-height: 1.7; color: #5A544C">After consulting with a backend engeneer, we discovered that the system only needed one Campaign ID to automatically identify the seller and complete the Amazon Creator connection.</p>
+</div>
+<div class="pan" style="background: #E2DED6; border-radius: 28px; padding: 40px; margin-bottom: -20px; overflow: hidden">
+<div class="mob"><svg class="ac" viewBox="0 0 302 290" role="img" aria-label="The seller enters one Campaign ID. The system then identifies the seller and completes the Amazon Creators connection automatically." font-family="Poppins, system-ui, sans-serif" style="display: block; width: 100%; height: auto; overflow: visible"><g style="filter: drop-shadow(0 6px 14px rgba(60,45,30,.14))"><rect x="1" y="1" width="300" height="72" rx="18" fill="#FFFFFF" stroke="#E86A9B" stroke-width="2"/><rect x="17" y="19" width="50" height="36" rx="10" fill="#E86A9B"/><text x="42" y="42.5" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">ID</text><text x="82" y="34" font-size="16" font-weight="600" fill="#0C0B0A" text-anchor="start">One Campaign ID</text><text x="82" y="53" font-size="12" font-weight="400" fill="#5A544C" text-anchor="start">The only input needed</text></g><g style="animation-name: acLine"><g fill="none" stroke="#E86A9B" stroke-width="1.75" stroke-linecap="round" stroke-dasharray="5 6"><path d="M151 78V100"/></g><path d="M146 98L151 103L156 98" fill="none" stroke="#E86A9B" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></g><g style="animation-name: mDot"><circle cx="151" cy="79" r="5" fill="#E86A9B"/></g><g style="animation-name: acSell"><rect x="1" y="109" width="300" height="72" rx="18" fill="#FFFFFF" stroke="#D3CEC5" stroke-width="1.5"/><circle cx="42" cy="145" r="22" fill="#0C0B0A"/><g transform="translate(42 145) scale(.74) translate(-520 -122)"><path d="M507 119V135H533V119M504 116L508 107H532L536 116Q532 122 528 116Q524 122 520 116Q516 122 512 116Q508 122 504 116ZM516 135V126H524V135" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g><text x="82" y="142" font-size="16" font-weight="600" fill="#0C0B0A" text-anchor="start">Seller identified</text><text x="82" y="161" font-size="12" font-weight="400" fill="#5A544C" text-anchor="start">Recognised automatically</text></g><g style="animation-name: acFan"><g fill="none" stroke="#E86A9B" stroke-width="1.75" stroke-linecap="round" stroke-dasharray="5 6"><path d="M151 186V208"/></g><path d="M146 206L151 211L156 206" fill="none" stroke="#E86A9B" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></g><g style="animation-name: acOn"><rect x="1" y="217" width="300" height="72" rx="18" fill="#FFFFFF" stroke="#D3CEC5" stroke-width="1.5"/><text x="82" y="250" font-size="16" font-weight="600" fill="#0C0B0A" text-anchor="start">Migration completed</text><text x="82" y="269" font-size="12" font-weight="400" fill="#5A544C" text-anchor="start">Connection complete</text></g><g style="animation-name: acCoin"><circle cx="42" cy="253" r="22" fill="#2F7D5B"/><path d="M33 253l6 6 12-13" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g></svg></div><div class="acw" style="margin: 0; overflow: visible">
+<div class="acs">
+<svg class="ac" viewBox="0 62 1040 176" role="img" aria-label="The seller enters one Campaign ID. The system then identifies the seller and completes the Amazon Creators connection automatically." font-family="Poppins, system-ui, sans-serif" style="display: block; height: auto; overflow: visible">
+
+<g style="filter: drop-shadow(0 8px 18px rgba(60,45,30,.16))"><rect x="1" y="64" width="258" height="172" rx="20" fill="#FFFFFF" stroke="#E86A9B" stroke-width="2"></rect></g>
+<rect x="28" y="98" width="204" height="50" rx="12" fill="#F5F3EF" stroke="#D3CEC5" stroke-width="1.5"></rect>
+<rect x="38" y="108" width="40" height="30" rx="8" fill="#E86A9B"></rect>
+<text x="58" y="128.5" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">ID</text>
+<g fill="#0C0B0A"><circle cx="96" cy="123" r="4"></circle><circle cx="111" cy="123" r="4"></circle><circle cx="126" cy="123" r="4"></circle><circle cx="141" cy="123" r="4"></circle><circle cx="156" cy="123" r="4"></circle><circle cx="171" cy="123" r="4"></circle></g>
+<path d="M186 112V134" stroke="#E86A9B" stroke-width="2" stroke-linecap="round"></path>
+<text x="130" y="186" font-size="19" font-weight="600" fill="#0C0B0A" text-anchor="middle">One Campaign ID</text>
+<text x="130" y="210" font-size="14" fill="#5A544C" text-anchor="middle">The only input needed</text>
+<g style="animation-name: acLine" fill="none" stroke="#E86A9B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M270 150H376" stroke-dasharray="7 7"></path><path d="M370 143L378 150L370 157"></path></g>
+<g style="animation-name: acDot; opacity: 0"><circle cx="264" cy="150" r="7" fill="#E86A9B"></circle></g>
+<g style="animation-name: acSell">
+<rect x="391" y="64" width="258" height="172" rx="20" fill="#FFFFFF" stroke="#D3CEC5" stroke-width="1.5"></rect>
+<circle cx="520" cy="122" r="30" fill="#0C0B0A"></circle>
+<path d="M507 119V135H533V119M504 116L508 107H532L536 116Q532 122 528 116Q524 122 520 116Q516 122 512 116Q508 122 504 116ZM516 135V126H524V135" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+<text x="520" y="186" font-size="19" font-weight="600" fill="#0C0B0A" text-anchor="middle">Seller identified</text>
+<text x="520" y="210" font-size="14" fill="#5A544C" text-anchor="middle">Recognised automatically</text>
+</g>
+<g style="animation-name: acFan" fill="none" stroke="#E86A9B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M660 150H766" stroke-dasharray="7 7"></path><path d="M760 143L768 150L760 157"></path></g>
+<g style="animation-name: acOn">
+<rect x="781" y="64" width="258" height="172" rx="20" fill="#FFFFFF" stroke="#D3CEC5" stroke-width="1.5"></rect>
+<text x="910" y="186" font-size="19" font-weight="600" fill="#0C0B0A" text-anchor="middle">Migration completed</text>
+<text x="910" y="210" font-size="14" fill="#5A544C" text-anchor="middle">Connection complete</text>
+</g>
+<g style="animation-name: acCoin"><circle cx="910" cy="122" r="30" fill="#2F7D5B"></circle><path d="M897 122L906 131L923 113" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"></path></g>
+</svg>
+</div>
+</div>
+</div>
+
+</section>
+
+<section id="solution" style="scroll-margin-top: 96px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center">
+<div style="background: #E2DED6; border-radius: 999px; padding: 10px 24px; font-size: 16px; font-weight: 500; color: #5A544C">The solution</div>
+<h2 class="h2" style="margin: 0; max-width: 28em; font-size: 34px; letter-spacing: -.02em; line-height: 1.28; font-weight: 600">One field. The system finds everything else.</h2>
+<p style="margin: 0; max-width: 640px; font-size: 17px; line-height: 1.7; color: #5A544C">The seller pastes one ID, and every campaign connects.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 20px">
+<div class="pan" style="border-radius: 28px; padding: 0 0 32px; overflow: visible; background-color: transparent; background-image: none">
+<div style="max-width: none; margin: 0 auto; background: rgba(255,255,255,.55); border: 1px solid #FFFFFF; border-radius: 22px; padding: 12px; box-shadow: 0 24px 60px -20px rgba(60,45,30,.35)">
+<video data-ref="loopVideo" src="cs-media/flow-2e92.mp4" poster="cs-media/connected-f6dd.png" autoplay muted loop playsinline aria-label="Connection flow: a single ID detects all campaigns" style="display: block; width: 100%; height: auto; aspect-ratio: 2560 / 892; border-radius: 12px; background: #EFF4FE"></video>
+</div>
+</div><div class="stack" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px">
+<div style="background: #E2DED6; border-radius: 28px; padding: 32px 28px; display: flex; flex-direction: column; gap: 12px">
+<div style="margin-bottom: 14px; font-size: 14px; font-weight: 500; color: #E86A9B">01</div>
+<h3 style="margin: 0; font-size: 21px; font-weight: 600; letter-spacing: -.015em; line-height: 1.25">Guidance up front</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.65; color: #5A544C">The field title and helper text explain auto-detection before sellers start.</p>
+</div>
+<div style="background: #E2DED6; border-radius: 28px; padding: 32px 28px; display: flex; flex-direction: column; gap: 12px">
+<div style="margin-bottom: 14px; font-size: 14px; font-weight: 500; color: #E86A9B">02</div>
+<h3 style="margin: 0; font-size: 21px; font-weight: 600; letter-spacing: -.015em; line-height: 1.25">Instant feedback</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.65; color: #5A544C">A micro-interaction and a success banner confirm what was found.</p>
+</div>
+<div style="background: #E2DED6; border-radius: 28px; padding: 32px 28px; display: flex; flex-direction: column; gap: 12px">
+<div style="margin-bottom: 14px; font-size: 14px; font-weight: 500; color: #E86A9B">03</div>
+<h3 style="margin: 0; font-size: 21px; font-weight: 600; letter-spacing: -.015em; line-height: 1.25">Proof it worked</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.65; color: #5A544C">The seller's own Advertiser ID appears in the banner.</p>
+</div>
+<div style="background: #E2DED6; border-radius: 28px; padding: 32px 28px; display: flex; flex-direction: column; gap: 12px">
+<div style="margin-bottom: 14px; font-size: 14px; font-weight: 500; color: #E86A9B">04</div>
+<h3 style="margin: 0; font-size: 21px; font-weight: 600; letter-spacing: -.015em; line-height: 1.25">Connect first</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.65; color: #5A544C">"Extra commission" stays disabled until the connection is done.</p>
+</div>
+</div>
+
+</div>
+</section>
+
+<section id="rollout" style="scroll-margin-top: 96px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center">
+
+<h2 class="h2" style="margin: 0; max-width: 28em; font-size: 34px; letter-spacing: -.02em; line-height: 1.28; font-weight: 600">Reducing friction by bringing the solution into sellers’ existing workflows.</h2>
+<p style="margin: 0; max-width: 640px; font-size: 17px; line-height: 1.7; color: #5A544C">By comparing three communication approaches, I chose the one that fit naturally into sellers’ existing workflow. This reduced friction, avoided disrupting their daily tasks, and made it easier for them to take action.</p>
+</div>
+<div class="stack" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px">
+<div style="background: #E2DED6; border: 2px solid transparent; border-radius: 28px; padding: 20px 20px 28px; display: flex; flex-direction: column; gap: 12px">
+<img src="cs-media/forced-onboarding-2dd3.svg" alt="" style="display: block; width: 100%; height: 180px; object-fit: cover; object-position: center; border-radius: 16px; background: #F5F3EF">
+<div style="margin-top: 8px; min-height: 27px; display: flex; justify-content: space-between; align-items: center"><span style="font-size: 14px; font-weight: 500; color: #7A736A">Option 1</span></div>
+<h3 style="margin: 0; font-size: 21px; font-weight: 600; letter-spacing: -.015em; line-height: 1.25">Feature-Boosting Pop-Up</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.65; color: #5A544C; margin-bottom: 24px">A pop-up forces sellers to click through to the new page and connect there.</p><div style="margin-top: 4px; border-top: 1px solid #C9C3B8; padding-top: 16px; display: flex; align-items: flex-start; gap: 8px; font-size: 13px; line-height: 1.6; color: #9A4A2E"><svg role="img" aria-label="Risk" width="18" height="18" viewBox="0 0 22 22" fill="none" stroke="#9A4A2E" stroke-width="1.8" stroke-linecap="round" style="flex: none; margin-top: 1px"><circle cx="11" cy="11" r="9.5" stroke="#da0f00"></circle><path d="M7.8 7.8l6.4 6.4M14.2 7.8l-6.4 6.4" stroke="#da0f00"></path></svg><p style="margin: 0; min-width: 0; color: #DA0F00">High friction and instant frustration.</p></div>
+</div>
+<div style="background: #E2DED6; border: 2px solid transparent; border-radius: 28px; padding: 20px 20px 28px; display: flex; flex-direction: column; gap: 12px">
+<img src="cs-media/persistent-banners-74f4.svg" alt="" style="display: block; width: 100%; height: 180px; object-fit: cover; object-position: bottom; border-radius: 16px; background: #F5F3EF">
+<div style="margin-top: 8px; min-height: 27px; display: flex; justify-content: space-between; align-items: center"><span style="font-size: 14px; font-weight: 500; color: #7A736A">Option 2</span></div>
+<h3 style="margin: 0; font-size: 21px; font-weight: 600; letter-spacing: -.015em; line-height: 1.25">Persistent banners</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.65; color: #5A544C">A banner asks sellers to open the Catalog Management page and enter a campaign ID.</p><div style="margin-top: 4px; border-top: 1px solid #C9C3B8; padding-top: 16px; display: flex; align-items: flex-start; gap: 8px; font-size: 13px; line-height: 1.6; color: #9A4A2E"><svg role="img" aria-label="Risk" width="18" height="18" viewBox="0 0 22 22" fill="none" stroke="#9A4A2E" stroke-width="1.8" stroke-linecap="round" style="flex: none; margin-top: 1px"><circle cx="11" cy="11" r="9.5" stroke="#da0f00"></circle><path d="M7.8 7.8l6.4 6.4M14.2 7.8l-6.4 6.4" stroke="#da0f00"></path></svg><p style="margin: 0; min-width: 0; color: #DA0F00">Banner blindness and clutter.</p></div>
+</div>
+<div style="border: 2px solid #E86A9B; border-radius: 28px; padding: 20px 20px 28px; display: flex; flex-direction: column; gap: 12px; background-color: #E2DED6; background-image: none">
+<img src="cs-media/contextual-discovery-12da.svg" alt="" style="display: block; width: 100%; height: 180px; object-fit: cover; object-position: top; border-radius: 16px; background: #F5F3EF">
+<div style="margin-top: 8px; min-height: 27px; display: flex; justify-content: space-between; align-items: center"><span style="font-size: 14px; font-weight: 500; color: #7A736A">Option 3</span><span style="background: #E86A9B; color: #FFFFFF; border-radius: 999px; padding: 2px 12px; font-size: 13px; font-weight: 600">Chosen</span></div>
+<h3 style="margin: 0; font-size: 21px; font-weight: 600; letter-spacing: -.015em; line-height: 1.25">In-Context Guidance</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.65; color: #5A544C">A lightweight prompt that sparks curiosity and creates urgency without overwhelming the user.</p><div style="margin-top: 4px; border-top: 1px solid #C9C3B8; padding-top: 16px; display: flex; align-items: flex-start; gap: 8px; font-size: 13px; line-height: 1.6; color: #20664A"><svg role="img" aria-label="Benefit" width="18" height="18" viewBox="0 0 22 22" fill="none" stroke="#20664A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex: none; margin-top: 1px"><circle cx="11" cy="11" r="9.5"></circle><path d="M7 11.4l2.8 2.8 5.4-6"></path></svg><p style="margin: 0; min-width: 0; color: #20664A">Drives engagement with minimal friction.</p></div>
+</div>
+</div>
+</section>
+
+<section id="happy-path" style="scroll-margin-top: 96px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center">
+<div style="background: #E2DED6; border-radius: 999px; padding: 10px 24px; font-size: 16px; font-weight: 500; color: #5A544C">The happy path</div>
+<h2 class="h2" style="margin: 0; max-width: 28em; font-size: 34px; letter-spacing: -.02em; line-height: 1.28; font-weight: 600">From login to connected, in one short flow.</h2>
+<p style="margin: 0; max-width: 640px; font-size: 17px; line-height: 1.7; color: #5A544C">The tooltip leads sellers to the right page, and one ID does the rest.</p>
+</div>
+<div style="background: rgba(255,255,255,.55); border: 1px solid #FFFFFF; border-radius: 22px; padding: 12px; box-shadow: 0 24px 60px -20px rgba(60,45,30,.35)">
+<video data-ref="loopVideo" src="cs-media/happy-b5a4.mp4" poster="cs-media/happy-e5e9.jpg" autoplay muted loop playsinline aria-label="The full flow: a seller logs in, follows the tooltip to Catalog Management, enters one ID, and sets extra commission" style="display: block; width: 100%; height: auto; aspect-ratio: 1920 / 910; border-radius: 12px; background: #EFF4FE"></video>
+</div>
+<div class="stack" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px">
+<div style="border-top: 1px solid #D3CEC5; padding-top: 20px; display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 14px; font-weight: 500; color: #E86A9B">1</div>
+<h3 style="margin: 0; font-size: 19px; font-weight: 600; letter-spacing: -.015em; line-height: 1.3">Log in</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #5A544C">Sellers start their day as usual.</p>
+</div>
+<div style="border-top: 1px solid #D3CEC5; padding-top: 20px; display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 14px; font-weight: 500; color: #E86A9B">2</div>
+<h3 style="margin: 0; font-size: 19px; font-weight: 600; letter-spacing: -.015em; line-height: 1.3">Notice the tooltip</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #5A544C">It points to the new Catalog Management page.</p>
+</div>
+<div style="border-top: 1px solid #D3CEC5; padding-top: 20px; display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 14px; font-weight: 500; color: #E86A9B">3</div>
+<h3 style="margin: 0; font-size: 19px; font-weight: 600; letter-spacing: -.015em; line-height: 1.3">Enter one ID</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #5A544C">The system detects and connects every campaign.</p>
+</div>
+<div style="border-top: 1px solid #D3CEC5; padding-top: 20px; display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 14px; font-weight: 500; color: #E86A9B">4</div>
+<h3 style="margin: 0; font-size: 19px; font-weight: 600; letter-spacing: -.015em; line-height: 1.3">Set extra commission</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #5A544C">The next step opens on the same page.</p>
+</div>
+</div>
+</section>
+
+<section id="iteration" style="scroll-margin-top: 96px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center">
+<div style="background: #E2DED6; border-radius: 999px; padding: 10px 24px; font-size: 16px; font-weight: 500; color: #5A544C">After launch</div>
+<h2 class="h2" style="margin: 0; max-width: 28em; font-size: 34px; letter-spacing: -.02em; line-height: 1.28; font-weight: 600">Sellers didn't realise one ID connects everything, so we fixed it fast.</h2>
+<p style="margin: 0; max-width: 640px; font-size: 17px; line-height: 1.7; color: #5A544C">After launching under time pressure, we monitored user behavior and found a key friction point: sellers were trying to copy and paste multiple IDs from spreadsheets, which wasn't supported.</p>
+</div>
+<div class="stack" style="display: block; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px">
+<div class="stack" style="display: grid; grid-template-columns: minmax(0, 1fr) 270px; gap: 30px; align-items: center">
+<div style="min-width: 0; border-radius: 28px; height: auto; box-sizing: border-box; padding: 32px 0; display: flex; align-items: center; justify-content: center; background-color: transparent; background-image: none; position: relative"><div style="position: relative; width: 100%; aspect-ratio: 633 / 247; border-radius: 32px; overflow: hidden; background: #FFFFFF; box-shadow: 0 24px 60px -20px rgba(60,45,30,.35)"><img src="cs-media/bulk-6483.svg" alt="Bulk campaign ID input" style="position: absolute; left: -3.318%; top: -8.097%; display: block; width: 106.635%; max-width: none; height: auto; aspect-ratio: 675 / 289"></div></div>
+<div style="min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<svg class="side" viewBox="0 0 270 126" fill="none" aria-hidden="true" style="display: block; width: 270px; height: 126px; margin-left: -24px"><g stroke="#E86A9B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M168 120C180 58 122 12 8 36"></path><path d="M25 19L8 36L30 46"></path></g></svg>
+<div style="box-sizing: border-box; transform: rotate(2deg); background: #FFFFFF; border-radius: 20px; padding: 22px 24px 24px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 24px 48px -20px rgba(60,45,30,.32), 0 2px 8px rgba(60,45,30,.06)">
+<h3 style="margin: 0; font-size: 21px; font-weight: 600; letter-spacing: -.015em; line-height: 1.25">Bulk input</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #5A544C">Sellers often stored IDs in spreadsheets, so we enabled bulk pasting.</p>
+</div>
+</div>
+</div>
+<div class="stack" style="display: grid; grid-template-columns: minmax(0, 1fr) 270px; gap: 30px; align-items: center; position: relative">
+<div style="min-width: 0; border-radius: 28px; height: auto; box-sizing: border-box; padding: 32px 0; display: flex; align-items: center; justify-content: center; background-color: transparent; background-image: none"><div style="position: relative; width: 100%; aspect-ratio: 1587 / 834; border-radius: 32px; overflow: hidden; background: #FFFFFF; box-shadow: 0 24px 60px -20px rgba(60,45,30,.35)"><img src="cs-media/tooltip-for-input-field-92a2.webp" alt="Tooltip on the campaign ID field" style="position: absolute; left: -3.907%; top: -6.715%; display: block; width: 107.94%; max-width: none; height: auto; aspect-ratio: 1713 / 960"></div></div>
+<div style="min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<svg class="side" viewBox="0 0 270 126" fill="none" aria-hidden="true" style="display: block; width: 270px; height: 126px; margin-left: -24px"><g stroke="#E86A9B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M168 120C180 58 122 12 8 36"></path><path d="M25 19L8 36L30 46"></path></g></svg>
+<div style="box-sizing: border-box; transform: rotate(2deg); background: #FFFFFF; border-radius: 20px; padding: 22px 24px 24px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 24px 48px -20px rgba(60,45,30,.32), 0 2px 8px rgba(60,45,30,.06)">
+<h3 style="margin: 0; font-size: 21px; font-weight: 600; letter-spacing: -.015em; line-height: 1.25">A clearer tooltip</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #5A544C">It explains, right on the field, that one ID is enough.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="designing-with-ai" style="scroll-margin-top: 96px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center">
+<div style="background: #E2DED6; border-radius: 999px; padding: 10px 24px; font-size: 16px; font-weight: 500; color: #5A544C">Designing with AI</div>
+<h2 class="h2" style="margin: 0; max-width: 28em; font-size: 34px; letter-spacing: -.02em; line-height: 1.28; font-weight: 600">From Figma sketches to prototypes the team could react to.</h2>
+<p style="margin: 0; max-width: 680px; font-size: 17px; line-height: 1.7; color: #5A544C">I sketched in Figma first. With our design system connected to Claude, I shared the sketches and had it craft prototypes from them. That let me brainstorm with stakeholders and validate ideas before handoff.</p>
+</div>
+<div class="pan" style="border-radius: 28px; padding: 48px 56px 56px; display: flex; flex-direction: column; gap: 36px; background-color: transparent; background-image: none; padding-top: 20px">
+<h3 style="margin: 0; text-align: center; font-size: 26px; font-weight: 600; letter-spacing: -.02em; line-height: 1.3; margin-top: 0px">I started with context, then prompts.</h3>
+<div class="stack" style="display: grid; grid-template-columns: minmax(0, 440px); gap: 48px; align-items: center; justify-content: center">
+<div style="min-width: 0; background: #E2DED6; border-radius: 24px; padding: 22px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: center; gap: 12px; padding: 0 4px 8px; font-size: 18px; font-weight: 600"><svg viewBox="0 0 24 24" width="26" height="26" fill="#E86A9B" aria-hidden="true" style="flex: none"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h4.6l2 2.2h8.4A1.5 1.5 0 0 1 21 8.7v9.8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z"></path></svg><span>Project folder</span></div>
+<div class="aiF" style="animation-delay: 0.00s; display: flex; align-items: center; gap: 16px; background: #FFFFFF; border-radius: 16px; padding: 12px 18px 12px 12px; box-shadow: 0 6px 18px -10px rgba(60,45,30,.3)">
+<div style="flex: none; width: 44px; height: 44px; border-radius: 12px; background: #E86A9B; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600">01</div>
+<div style="line-height: 1.4"><div style="font-size: 17px; font-weight: 600">User persona</div><div style="font-size: 14px; color: #5A544C">Who the seller is</div></div>
+</div>
+<div class="aiF" style="animation-delay: 0.35s; display: flex; align-items: center; gap: 16px; background: #FFFFFF; border-radius: 16px; padding: 12px 18px 12px 12px; box-shadow: 0 6px 18px -10px rgba(60,45,30,.3)">
+<div style="flex: none; width: 44px; height: 44px; border-radius: 12px; background: #0C0B0A; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600">02</div>
+<div style="line-height: 1.4"><div style="font-size: 17px; font-weight: 600">Design system</div><div style="font-size: 14px; color: #5A544C">Tokens, components</div></div>
+</div>
+<div class="aiF" style="animation-delay: 0.70s; display: flex; align-items: center; gap: 16px; background: #FFFFFF; border-radius: 16px; padding: 12px 18px 12px 12px; box-shadow: 0 6px 18px -10px rgba(60,45,30,.3)">
+<div style="flex: none; width: 44px; height: 44px; border-radius: 12px; background: #2F7D5B; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600">03</div>
+<div style="line-height: 1.4"><div style="font-size: 17px; font-weight: 600">Product requirements</div><div style="font-size: 14px; color: #5A544C">What we ship</div></div>
+</div>
+<div class="aiF" style="animation-delay: 1.05s; display: flex; align-items: center; gap: 16px; background: #FFFFFF; border-radius: 16px; padding: 12px 18px 12px 12px; box-shadow: 0 6px 18px -10px rgba(60,45,30,.3)">
+<div style="flex: none; width: 44px; height: 44px; border-radius: 12px; background: #7A736A; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600">04</div>
+<div style="line-height: 1.4"><div style="font-size: 17px; font-weight: 600">UX instructions</div><div style="font-size: 14px; color: #5A544C">How it should behave</div></div>
+</div>
+</div>
+</div>
+<div style="margin-top: -24px; display: flex; flex-direction: column; align-items: center; gap: 12px">
+<svg viewBox="0 0 100 72" width="100" height="72" fill="none" aria-hidden="true" style="display: block"><g stroke="#E86A9B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M34 4C74 2 80 34 50 66"></path><path d="M54 45L50 66L70 61"></path></g></svg>
+<div class="stack" style="box-sizing: border-box; width: 100%; max-width: 660px; display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 28px; align-items: center; background: #FFFFFF; border-radius: 24px; padding: 24px; box-shadow: 0 24px 48px -20px rgba(60,45,30,.32), 0 2px 8px rgba(60,45,30,.06)">
+<svg viewBox="0 0 240 150" fill="none" role="img" aria-label="A clickable prototype screen with one input field and a success check" style="display: block; width: 100%; max-width: 240px; height: auto">
+<rect width="240" height="150" rx="16" fill="#E2DED6"></rect>
+<rect x="20" y="20" width="200" height="130" fill="#FFFFFF"></rect>
+<rect x="20" y="20" width="200" height="20" fill="#F5F3EF"></rect>
+<g fill="#A9A59E"><circle cx="32" cy="30" r="3"></circle><circle cx="42" cy="30" r="3"></circle><circle cx="52" cy="30" r="3"></circle></g>
+<rect x="36" y="54" width="92" height="8" rx="4" fill="#0C0B0A"></rect>
+<rect x="36.75" y="72.75" width="104" height="24" rx="7" fill="#F5F3EF" stroke="#D3CEC5" stroke-width="1.5"></rect>
+<g fill="#5A544C"><circle cx="50" cy="85" r="2.5"></circle><circle cx="60" cy="85" r="2.5"></circle><circle cx="70" cy="85" r="2.5"></circle><circle cx="80" cy="85" r="2.5"></circle></g>
+<rect x="148" y="72" width="56" height="25.5" rx="7" fill="#E86A9B"></rect>
+<circle cx="46" cy="120" r="10" fill="#2F7D5B"></circle><path d="M41.5 120l3.2 3.2 6-6.4" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+<rect x="64" y="116" width="84" height="8" rx="4" fill="#D3CEC5"></rect>
+<path d="M182 86l0 26 7-6 5 11 6-3-5-10 9-1z" fill="#FFFFFF" stroke="#0C0B0A" stroke-width="1.8" stroke-linejoin="round"></path>
+</svg>
+<div style="min-width: 0; display: flex; flex-direction: column; gap: 10px">
+<h3 style="margin: 0; font-size: 21px; font-weight: 600; letter-spacing: -.015em; line-height: 1.25">The result: a clickable prototype</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #5A544C">Stakeholders could try the flow themselves, which helped us validate the design before handoff.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="impact" style="scroll-margin-top: 96px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center">
+<div style="background: #E2DED6; border-radius: 999px; padding: 10px 24px; font-size: 16px; font-weight: 500; color: #5A544C">Impact</div>
+<h2 class="h2b" style="margin: 0; max-width: 15em; font-size: 60px; letter-spacing: -.035em; line-height: 1.1; font-weight: 600">Most sellers connected in the first week.</h2>
+
+</div>
+<div class="stack" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px">
+<div style="border-top: 1px solid #D3CEC5; padding-top: 28px; text-align: center">
+<div style="font-size: 88px; font-weight: 600; letter-spacing: -.05em; line-height: 1">58%</div>
+<div style="margin-top: 14px; font-size: 16px; color: #5A544C">of 400 sellers connected in week one</div>
+</div>
+<div style="border-top: 1px solid #D3CEC5; padding-top: 28px; text-align: center">
+<div style="font-size: 88px; font-weight: 600; letter-spacing: -.05em; line-height: 1">+4.9%</div>
+<div style="margin-top: 14px; font-size: 16px; color: #5A544C">average extra commission</div>
+</div>
+<div style="border-top: 1px solid #D3CEC5; padding-top: 28px; text-align: center">
+<div style="font-size: 88px; font-weight: 600; letter-spacing: -.05em; line-height: 1">+21%</div>
+<div style="margin-top: 14px; font-size: 16px; color: #5A544C">platform engagement</div>
+</div>
+</div>
+</section>
+
+<section id="reflection" style="scroll-margin-top: 96px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center">
+
+
+
+</div>
+</section>
+</main>
+
+<div style="height: 86px"></div>
+<nav class="stack" aria-label="More case studies" style="margin-top: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<a href="cs2-funnel.html" style="background: #E2DED6; border-radius: 28px; padding: 26px; display: flex; flex-direction: column; gap: 6px; text-decoration: none">
+<span style="font-size: 13px; color: #7A736A">← Previous</span>
+<span style="font-size: 20px; font-weight: 600; color: #0C0B0A">Data-Driven UX Funnel</span>
+<span style="font-size: 14px; color: #5A544C">UX Design · A/B Testing · eCommerce</span>
+</a>
+<a href="unit-ep.html" style="background: #E2DED6; border-radius: 28px; padding: 26px; display: flex; flex-direction: column; gap: 6px; text-decoration: none">
+<span style="font-size: 13px; color: #7A736A">Next →</span>
+<span style="font-size: 20px; font-weight: 600; color: #0C0B0A">Unit.e.p App</span>
+<span style="font-size: 14px; color: #5A544C">Product Design · Assessment System · Field Ops</span>
+</a>
 </nav>
+</div>
+</div>
 <script>
-  (function () {
-    const btn = document.getElementById('contactBtn');
-    const menu = document.getElementById('contactMenu');
-    if (!btn || !menu) return;
-    const close = () => {
-      menu.classList.remove('open');
-      btn.setAttribute('aria-expanded', 'false');
-      menu.setAttribute('aria-hidden', 'true');
+class DCLogic { setState(s) { Object.assign(this.state, typeof s === 'function' ? s(this.state) : s); } }
+class Component extends DCLogic {
+  state = { contactOpen: false };
+  // Plays an entrance each time the element scrolls into view. Without motion the finished state shows.
+  onScroll(build, ratio) {
+    let io = null, anims = [];
+    return (el) => {
+      if (io) { io.disconnect(); io = null; anims.forEach((a) => a.cancel()); anims = []; }
+      if (!el || !el.animate || !window.IntersectionObserver) return;
+      if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      let played = false;
+      const reset = () => {
+        anims.forEach((a) => a.cancel());
+        anims = build(el);
+        anims.forEach((a) => { a.pause(); a.currentTime = 0; });
+        played = false;
+      };
+      io = new IntersectionObserver((list) => {
+        const e = list[list.length - 1];
+        if (!e.isIntersecting) { reset(); return; }
+        if (!anims.length) reset();
+        if (!played && e.intersectionRatio >= ratio) { played = true; anims.forEach((a) => a.play()); }
+      }, { threshold: [0, ratio] });
+      io.observe(el);
     };
-    btn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const open = menu.classList.toggle('open');
-      btn.setAttribute('aria-expanded', String(open));
-      menu.setAttribute('aria-hidden', String(!open));
+  }
+  draw(path, duration, delay, easing) {
+    const L = path.getTotalLength();
+    return path.animate([{ strokeDasharray: L + ' ' + L, strokeDashoffset: L }, { strokeDasharray: L + ' ' + L, strokeDashoffset: 0 }], { duration, delay, easing, fill: 'backwards' });
+  }
+  kpiRef = this.onScroll((el) => {
+    const svg = el.querySelector('svg');
+    const line = svg.querySelector('path[stroke-width="4"]:not([fill])');
+    const area = svg.querySelector('path[fill-opacity]');
+    const dots = [...svg.querySelectorAll('circle')];
+    const marks = [...svg.querySelectorAll('path[stroke-width="4"]')].filter((p) => p !== line);
+    const label = el.lastElementChild;
+    const T = 2400, start = 250, ease = 'cubic-bezier(.37,0,.63,1)';
+    const out = [this.draw(line, T, start, ease)];
+    out.push(area.animate([{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)' }], { duration: T, delay: start, easing: ease, fill: 'backwards' }));
+    dots.forEach((d, i) => {
+      const at = Math.acos(1 - 2 * (i / (dots.length - 1))) / Math.PI;
+      d.style.transformBox = 'fill-box';
+      d.style.transformOrigin = 'center';
+      out.push(d.animate([{ transform: 'scale(0)' }, { transform: 'scale(1.25)', offset: 0.6 }, { transform: 'scale(1)' }], { duration: 380, delay: start + at * T - 60, easing: 'ease-out', fill: 'backwards' }));
     });
-    menu.querySelectorAll('[data-copy]').forEach((el) => {
-      el.addEventListener('click', async (e) => {
-        e.stopPropagation();
-        const val = el.getAttribute('data-copy');
-        try { await navigator.clipboard.writeText(val); }
-        catch (err) {
-          const t = document.createElement('textarea');
-          t.value = val; document.body.appendChild(t); t.select();
-          document.execCommand('copy'); document.body.removeChild(t);
-        }
-        el.classList.add('copied');
-        setTimeout(() => el.classList.remove('copied'), 1400);
-      });
-    });
-    document.addEventListener('click', (e) => {
-      if (!menu.contains(e.target) && e.target !== btn) close();
-    });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
-    window.addEventListener('scroll', () => { if (menu.classList.contains('open')) close(); }, { passive: true });
-  })();
-</script>
+    const end = start + T + 100;
+    out.push(this.draw(marks[0], 320, end, 'ease-out'));
+    marks[1].style.transformBox = 'fill-box';
+    marks[1].style.transformOrigin = 'right center';
+    out.push(marks[1].animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1.06)', offset: 0.7 }, { transform: 'scaleX(1)' }], { duration: 480, delay: end + 260, easing: 'ease-out', fill: 'backwards' }));
+    out.push(label.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: end + 560, easing: 'ease-out', fill: 'backwards' }));
+    return out;
+  }, 0.5);
+  questionsRef = this.onScroll((el) => {
+    const [title, bracket, grid] = el.children;
+    const rise = (n, delay) => n.animate([{ opacity: 0, transform: 'translateY(28px)' }, { opacity: 1, transform: 'none' }], { duration: 800, delay, easing: 'cubic-bezier(.22,.8,.3,1)', fill: 'backwards' });
+    const out = [rise(title, 0)];
+    bracket.querySelectorAll('path').forEach((p, i) => out.push(this.draw(p, i ? 700 : 250, i ? 600 : 350, 'ease-in-out')));
+    [...grid.children].forEach((q, i) => out.push(rise(q, 900 + i * 350)));
+    return out;
+  }, 0.97);
+  renderVals() {
+    return {
+      contactOpen: this.state.contactOpen,
+      kpiRef: this.kpiRef,
+      questionsRef: this.questionsRef,
+      toggleContact: () => this.setState({ contactOpen: !this.state.contactOpen })
+    };
+  }
+}
+const page = new Component();
+const vals = page.renderVals();
+document.querySelectorAll('[data-ref]').forEach((el) => { const f = vals[el.dataset.ref]; if (typeof f === 'function') f(el); });
+const btn = document.querySelector('[data-contact]'), panel = document.querySelector('[data-contact-panel]');
+if (btn && panel) btn.addEventListener('click', () => { panel.hidden = !panel.hidden; btn.setAttribute('aria-expanded', String(!panel.hidden)); });
+if (btn && panel) {
+  const close = () => { panel.hidden = true; btn.setAttribute('aria-expanded', 'false'); };
+  document.addEventListener('click', (e) => { if (!panel.contains(e.target) && !btn.contains(e.target)) close(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+  panel.querySelectorAll('[data-copy]').forEach((el) => el.addEventListener('click', () => {
+    const hint = el.querySelector('[data-hint]'), text = hint.textContent;
+    navigator.clipboard.writeText(el.dataset.copy).then(() => { hint.textContent = 'Copied'; setTimeout(() => { hint.textContent = text; }, 1400); }).catch(() => {});
+  }));
+}
+const phone = matchMedia('(max-width: 700px)');
 
-<script>
-  (function () {
-    var nav = document.querySelector('.glass-nav');
-    if (!nav) return;
-    var lastY = window.pageYOffset;
-    window.addEventListener('scroll', function () {
-      var y = window.pageYOffset;
-      if (y > lastY && y > 120) {
-        nav.classList.add('nav-hidden');
-      } else {
-        nav.classList.remove('nav-hidden');
-      }
-      lastY = y;
-    }, { passive: true });
-  })();
+// Phones: tap a screen to see it large, then drag to look around
+const view = document.createElement('div');
+view.className = 'zoomView';
+view.innerHTML = '<button type="button" aria-label="Close">&times;</button><div></div>';
+document.body.append(view);
+const closeView = () => { view.classList.remove('open'); view.lastChild.textContent = ''; document.documentElement.style.overflow = ''; };
+view.firstChild.addEventListener('click', closeView);
+addEventListener('keydown', (e) => { if (e.key === 'Escape') closeView(); });
+const wide = (el) => { const w = el.naturalWidth || el.videoWidth, h = el.naturalHeight || el.videoHeight; return w > 700 && w / h > 1.15 && el.getBoundingClientRect().width > 240; };
+document.querySelectorAll('main img, main video').forEach((el) => {
+  el.addEventListener('click', () => {
+    if (!phone.matches || !wide(el)) return;
+    const big = el.cloneNode(true), box = view.lastChild;
+    big.removeAttribute('data-ref'); big.removeAttribute('class');
+    const ratio = (el.naturalWidth || el.videoWidth) / (el.naturalHeight || el.videoHeight);
+    big.style.cssText = `width:${Math.round(Math.min((innerHeight - 90) * ratio, innerWidth * 2.6))}px`;
+    box.replaceChildren(big); view.classList.add('open'); document.documentElement.style.overflow = 'hidden';
+    if (big.play) { big.muted = true; big.currentTime = el.currentTime; big.play().catch(() => {}); }
+    box.scrollLeft = (box.scrollWidth - box.clientWidth) / 2;
+  });
+});
+
 </script>
 </body>
 </html>

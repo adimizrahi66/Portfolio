@@ -1,727 +1,590 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Data-Driven UX Funnel – Adi Mizrahi</title>
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
-  <style>
-
-/* Layout: Adi's existing visual system (warm stone page, rounded cream cards, pink accent) carrying the new case-study skeleton: outcome hero → TL;DR table + stat tiles → sticky one-word TOC beside label/claim/proof sections. Single light theme to match adimiz.com. */
-:root{
-  --text:#0C0B0A; --text-muted:#5A544C; --text-soft:#7A736A; --dark:#0C0B0A; --radius-pill:999px;
-  --page-bg:#E2DED6; --surface:#F5F3EF; --ink:#0C0B0A; --muted:#5A544C; --soft:#7A736A; --line:#D3CEC5;
-  --accent:#5A7EDC; --accent-wash:#E3EAFB; --ok:#2F7D5B; --ok-wash:#DCEFE5;
-  --font:'Poppins',system-ui,-apple-system,'Segoe UI',sans-serif;
-  --r-hero:40px; --r-card:28px; --r-sm:16px;
-  color-scheme:light;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{background:var(--page-bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.6;margin:0;
-  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 48px}
-img,video{max-width:100%;display:block;height:auto}
-h1,h2,h3,h4{text-wrap:balance;margin:0;line-height:1.2}
-p{margin:0}
-a{color:inherit}
-.wrap{max-width:1180px;margin:0 auto;padding-top:96px}
-@media (max-width:768px){.wrap{padding-top:16px}}
-
-/* hero top */
-.hero-back{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--muted);text-decoration:none;justify-self:start}
-.hero-back:hover{color:var(--ink)}
-.hero-back:focus-visible,.toc a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-/* hero */
-.hero{background:var(--surface);border-radius:var(--r-hero);padding:clamp(28px,6vw,72px);display:grid;gap:22px}
-.eyebrow{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);font-weight:500}
-.hero h1{font-size:clamp(30px,4.6vw,54px);font-weight:600;letter-spacing:-.02em;max-width:18ch}
-.hero h1 em{font-style:normal}
-.eyebrow{display:flex;align-items:center;gap:8px}
-.eyebrow .logo{height:1em;width:auto;display:block}
-.eyebrow .dot{font-size:0;width:8px;height:8px;border-radius:50%;background:var(--accent);margin:0 4px}
-.meta{display:flex;flex-wrap:wrap;gap:20px 56px;margin-top:8px}
-.meta .k{display:block;font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:rgba(12,11,10,.4);margin-bottom:6px}
-.meta .v{font-size:14px;font-weight:600}
-.meta .s{margin-top:3px;font-size:12px;color:rgba(12,11,10,.45)}
-.badge{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;background:var(--ok-wash);color:var(--ok);border-radius:999px;padding:4px 12px}
-.meta .chip{background:var(--page-bg);border-radius:999px;padding:4px 12px}
-
-/* tldr */
-.tldr{margin-top:12px;background:var(--surface);border-radius:var(--r-card);padding:clamp(22px,4vw,48px);display:grid;grid-template-columns:160px 1fr;gap:24px}
-.tldr > h2{font-size:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
-.tldr dl{margin:0;display:grid}
-.tldr .row{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:16px 0;border-top:1px solid var(--line)}
-.tldr .row:first-child{border-top:0;padding-top:0}
-.tldr dt{font-size:14px;color:var(--soft)}
-.tldr dd{margin:0;font-size:17px;min-width:0}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
-.stat{background:var(--surface);border-radius:var(--r-card);padding:24px 26px}
-.stat .n{font-size:clamp(36px,5vw,56px);font-weight:600;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
-.stat .n span{color:inherit}
-.stat .l{margin-top:10px;font-size:14px;color:var(--muted)}
-
-/* body layout */
-.layout{display:grid;grid-template-columns:200px minmax(0,1fr);gap:40px;margin-top:56px}
-.toc{position:sticky;top:96px;align-self:start}
-.toc ol{list-style:none;margin:0;padding:0;display:grid;gap:4px}
-.toc a{display:block;text-decoration:none;font-size:15px;color:var(--soft);padding:4px 0 4px 14px;border-left:2px solid transparent;transition:color .2s,border-color .2s}
-.toc a:hover{color:var(--ink)}
-.toc a.active{color:var(--ink);font-weight:500;border-left-color:var(--accent)}
-
-main{display:grid;gap:12px;min-width:0}
-.sec{background:var(--surface);border-radius:var(--r-card);padding:clamp(24px,4.5vw,56px);display:grid;gap:20px;scroll-margin-top:84px}
-.sec > .label{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
-.sec h2{font-size:clamp(24px,3vw,36px);font-weight:600;letter-spacing:-.015em;max-width:24ch}
-.sec .lead{font-size:17px;color:var(--muted);max-width:62ch}
-.sec .lead strong{color:var(--ink);font-weight:500}
-figure{margin:0;display:grid;gap:10px}
-figure img,figure video{border-radius:var(--r-sm);width:100%;background:var(--page-bg)}
-figcaption{font-size:13px;color:var(--soft)}
-
-.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.card{background:var(--page-bg);border-radius:var(--r-sm);padding:20px;display:grid;gap:8px;align-content:start;min-width:0}
-.card h3{font-size:16px;font-weight:600}
-.card p{font-size:14px;color:var(--muted)}
-.card .tag{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
-.card.focus{background:var(--ink);color:var(--surface)}
-.card.focus p,.card.focus .tag{color:#CFC9C0}
-
-.callout{border-left:3px solid var(--accent);padding:4px 0 4px 18px;font-size:clamp(20px,2.4vw,26px);font-weight:500;line-height:1.35;max-width:30ch}
-
-.chain{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
-.chain .step{background:var(--page-bg);border-radius:999px;padding:8px 16px;font-size:14px;font-weight:500}
-.chain .arr{color:var(--soft)}
-
-.option{background:var(--page-bg);border-radius:var(--r-sm);padding:16px;display:grid;gap:10px;align-content:start;min-width:0;border:2px solid transparent}
-.option img{border-radius:10px;background:var(--surface);width:100%}
-.option .num{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);display:flex;justify-content:space-between;align-items:center;gap:8px}
-.option h3{font-size:16px;font-weight:600}
-.option p{font-size:14px;color:var(--muted)}
-.option .risk{font-size:13px;color:#9A4A2E}
-.option.chosen{border-color:var(--accent);background:var(--surface)}
-.option .pick{background:var(--accent);color:#fff;border-radius:999px;padding:2px 10px;letter-spacing:.04em}
-
-.obs{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;background:var(--page-bg);border-radius:var(--r-sm);padding:20px}
-.obs .k{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);padding-top:3px;white-space:nowrap}
-.obs p{font-size:17px}
-
-.fix{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px;align-items:center}
-
-.outcome{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.outcome .stat{background:var(--page-bg)}
-.gallery{min-width:0}
-.subhead{display:grid;gap:6px;margin-top:16px}
-.subhead h3{font-size:20px;font-weight:600;letter-spacing:-.01em}
-.subhead p{font-size:15px;color:var(--muted);max-width:60ch}
-.gallery-ctrl{display:none}
-.gallery-btns{display:flex;gap:8px}
-.gallery-btns button{width:40px;height:40px;border-radius:50%;border:1px solid var(--ink);background:transparent;color:var(--ink);font:500 16px var(--font);cursor:pointer;display:grid;place-items:center}
-.gallery-btns button:disabled{opacity:.3;cursor:default}
-.gallery-btns button:focus-visible,.gallery-track:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.gallery-count{font-size:13px;color:var(--soft);font-variant-numeric:tabular-nums}
-
-.lessons{display:grid;gap:18px}
-.lessons p{font-size:16px;color:var(--muted);max-width:64ch}
-.lessons strong{color:var(--ink);font-weight:600}
-
-.more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
-.more a{background:var(--surface);border-radius:var(--r-card);padding:26px;text-decoration:none;display:grid;gap:6px;transition:transform .2s}
-.more a:hover{transform:translateY(-2px)}
-.more .dir{font-size:13px;color:var(--soft)}
-.more .t{font-size:20px;font-weight:600}
-.more .c{font-size:14px;color:var(--muted)}
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data-Driven UX Funnel – Adi Mizrahi</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#F5F3EF}
+a{color:#5A544C}a:hover{color:#0C0B0A}
+h1,h2,h3,p{text-wrap:balance}
+@keyframes loOld{0%{opacity:0}4%,33%{opacity:1}39%,100%{opacity:0}}
+@keyframes loA{0%,39%{opacity:0;transform:scale(.92)}45%,97%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+@keyframes loB{0%,46%{opacity:0}52%,97%{opacity:1}100%{opacity:0}}
+@keyframes loC{0%,56%{opacity:0;transform:scale(.92)}62%,97%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+@keyframes loD{0%,64%{opacity:0;transform:scale(.4)}70%,97%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+.ac g[style*="animation-name"]{animation-duration:12s;animation-iteration-count:infinite;animation-timing-function:ease-out;transform-box:fill-box;transform-origin:center}
+@media (prefers-reduced-motion:reduce){.ac g[style*="animation-name"]{animation:none!important}}
+@media (max-width:700px){.acw{overflow-x:auto!important}.acs{min-width:680px}}
 @media (max-width:900px){
-  .layout{grid-template-columns:1fr;gap:12px;margin-top:12px}
-  .toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--tb,60px));z-index:4;background:var(--surface);border-radius:999px;padding:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;transition:box-shadow .2s}
-  .toc::-webkit-scrollbar{display:none}
-  .toc.stuck{box-shadow:0 6px 18px rgba(12,11,10,.08)}
-  .toc ol{display:flex;flex-wrap:nowrap;gap:2px;width:max-content}
-  .toc a{padding:6px 14px;border-left:0;border-radius:999px;white-space:nowrap}
-  .sec{scroll-margin-top:calc(var(--tb,60px) + 64px)}
-  .toc a.active{border-left:0;color:var(--surface);background:var(--ink)}
-  .outcome{grid-template-columns:1fr}
-  .gallery{margin-inline:calc(-1 * clamp(24px,4.5vw,56px))}
-  .gallery-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-inline:clamp(24px,4.5vw,56px);scroll-padding-inline:clamp(24px,4.5vw,56px);gap:12px}
-  .gallery-track::-webkit-scrollbar{display:none}
-  .gallery-track .option{flex:0 0 82%;scroll-snap-align:start}
-  .gallery-ctrl{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-inline:clamp(24px,4.5vw,56px)}
-  .tldr{grid-template-columns:1fr;gap:12px}
+.stack{grid-template-columns:minmax(0,1fr)!important}
+.main{gap:88px!important}.pan{padding:20px!important}
+.h1{font-size:40px!important}.h2{font-size:26px!important}.h2b{font-size:36px!important}
+.rs{height:auto!important;display:flex!important;flex-direction:column;gap:20px}.rs>*{position:static!important;width:auto!important;transform:none!important;text-align:left!important}
+.heroP{height:300px!important}.side{display:none!important}.mid{width:92%!important;top:96px!important}.ghost{font-size:7.4vw!important}
 }
-@media (max-width:640px){
-  .grid2,.more,.fix{grid-template-columns:1fr}
-  .stats .stat{padding:16px 14px}.stats .n{font-size:30px}.stats .l{font-size:12px}
-  .tldr .row{grid-template-columns:1fr;gap:4px}
+@keyframes rfPop{0%,3%{opacity:0;transform:scale(.9)}9%,96%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes rfP1{0%,9%{opacity:0;transform:translateY(10px)}14%,96%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes rfDraw{0%,17%{stroke-dashoffset:1;opacity:1}27%,96%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+@keyframes rfHead{0%,26%{opacity:0}28%,96%{opacity:1}100%{opacity:0}}
+@keyframes rfShop{0%,26%{opacity:0;transform:scale(.92)}32%,96%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes rfP2{0%,31%{opacity:0;transform:translateY(10px)}36%,96%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes rfTap{0%,35%{opacity:0;transform:translate(60px,50px)}37%{opacity:1;transform:translate(60px,50px)}43%{opacity:1;transform:none}45%{opacity:1;transform:scale(.88)}47%{opacity:1;transform:none}51%,100%{opacity:0;transform:none}}
+@keyframes rfDone{0%,45%{opacity:0}47%,96%{opacity:1}100%{opacity:0}}
+@keyframes rfBack{0%,50%{opacity:0}54%,96%{opacity:1}100%{opacity:0}}
+@keyframes rfCoin{0%,54%{transform:translate(371px,70px);opacity:0}56.2%{transform:translate(351px,104px);opacity:1}58.4%{transform:translate(300px,122px);opacity:1}60.6%{transform:translate(234px,124px);opacity:1}62.8%{transform:translate(157px,111px);opacity:1}65%{transform:translate(86px,79px);opacity:1}67.2%{transform:translate(34px,32px);opacity:1}69.4%,96%{transform:translate(0,0);opacity:1}100%{transform:translate(0,0);opacity:0}}
+@keyframes rfP3{0%,68%{opacity:0;transform:translateY(10px)}73%,96%{opacity:1;transform:none}100%{opacity:0}}
+.rf g,.rf path{animation-duration:8s;animation-iteration-count:infinite;animation-timing-function:ease-out;transform-box:fill-box;transform-origin:center}
+.rf .coin{animation-timing-function:linear}
+@media (prefers-reduced-motion:reduce){.rf g,.rf path{animation:none!important}}
+@media (max-width:700px){.rf{min-width:680px}.rfw{overflow-x:auto!important}}
+@keyframes phScroll{0.00%{transform:translateY(-0.000%);animation-timing-function:linear}8.82%{transform:translateY(-0.000%);animation-timing-function:cubic-bezier(.3,.05,.2,1)}13.24%{transform:translateY(-11.914%);animation-timing-function:linear}19.12%{transform:translateY(-11.914%);animation-timing-function:cubic-bezier(.3,.05,.2,1)}23.53%{transform:translateY(-23.829%);animation-timing-function:linear}29.41%{transform:translateY(-23.829%);animation-timing-function:cubic-bezier(.3,.05,.2,1)}33.82%{transform:translateY(-35.743%);animation-timing-function:linear}39.71%{transform:translateY(-35.743%);animation-timing-function:cubic-bezier(.3,.05,.2,1)}44.12%{transform:translateY(-47.658%);animation-timing-function:linear}50.00%{transform:translateY(-47.658%);animation-timing-function:cubic-bezier(.3,.05,.2,1)}54.41%{transform:translateY(-59.572%);animation-timing-function:linear}60.29%{transform:translateY(-59.572%);animation-timing-function:cubic-bezier(.3,.05,.2,1)}64.71%{transform:translateY(-71.486%);animation-timing-function:linear}70.59%{transform:translateY(-71.486%);animation-timing-function:cubic-bezier(.3,.05,.2,1)}75.00%{transform:translateY(-83.401%);animation-timing-function:linear}80.88%{transform:translateY(-83.401%);animation-timing-function:cubic-bezier(.3,.05,.2,1)}85.29%{transform:translateY(-85.622%);animation-timing-function:linear}91.18%{transform:translateY(-85.622%);animation-timing-function:cubic-bezier(.3,.05,.2,1)}100.00%,100%{transform:none}}
+.phs{animation:phScroll 17s infinite}
+@media (prefers-reduced-motion:reduce){.phs{animation:none}}
+@keyframes ppgScroll{0.00%{transform:translateY(-0.000%);animation-timing-function:linear}13.57%{transform:translateY(-0.000%);animation-timing-function:cubic-bezier(.3,.05,.2,1)}18.93%{transform:translateY(-17.694%);animation-timing-function:linear}27.50%{transform:translateY(-17.694%);animation-timing-function:cubic-bezier(.3,.05,.2,1)}32.86%{transform:translateY(-35.387%);animation-timing-function:linear}41.43%{transform:translateY(-35.387%);animation-timing-function:cubic-bezier(.3,.05,.2,1)}46.79%{transform:translateY(-53.081%);animation-timing-function:linear}55.36%{transform:translateY(-53.081%);animation-timing-function:cubic-bezier(.3,.05,.2,1)}60.71%{transform:translateY(-70.774%);animation-timing-function:linear}69.29%{transform:translateY(-70.774%);animation-timing-function:cubic-bezier(.3,.05,.2,1)}74.64%{transform:translateY(-75.924%);animation-timing-function:linear}83.21%{transform:translateY(-75.924%);animation-timing-function:cubic-bezier(.3,.05,.2,1)}92.86%,100%{transform:none}}
+.ppg{animation:ppgScroll 14s infinite}
+@media (prefers-reduced-motion:reduce){.ppg{animation:none}}
+@keyframes mCoin{0%,54%{transform:translate(-15.0px,258.0px);opacity:0}55.9%{transform:translate(-1.5px,242.2px);opacity:1}57.8%{transform:translate(8.3px,212.6px);opacity:1}59.7%{transform:translate(14.6px,173.9px);opacity:1}61.6%{transform:translate(17.6px,130.5px);opacity:1}63.5%{transform:translate(17.5px,86.9px);opacity:1}65.4%{transform:translate(14.4px,47.6px);opacity:1}67.3%{transform:translate(8.5px,17.2px);opacity:1}69.2%,96%{transform:translate(0.0px,0.0px);opacity:1}100%{transform:none;opacity:0}}
+@keyframes mTap{0%,35%{opacity:0;transform:translate(24px,30px)}37%{opacity:1;transform:translate(24px,30px)}43%{opacity:1;transform:none}45%{opacity:1;transform:scale(.88)}47%{opacity:1;transform:none}51%,100%{opacity:0;transform:none}}
+@keyframes mDot{0%,33%{opacity:0;transform:none}35%{opacity:1;transform:none}46%{opacity:1;transform:translateY(24px)}49%,100%{opacity:0;transform:translateY(24px)}}
+@keyframes mDotR{0%,48%{opacity:0;transform:none}50%{opacity:1;transform:none}58%{opacity:1;transform:translateX(18px)}61%,100%{opacity:0;transform:translateX(18px)}}
+@keyframes mS1{0%,14%{opacity:0}18%,97%{opacity:1}100%{opacity:0}}
+@keyframes mS2{0%,26%{opacity:0}30%,97%{opacity:1}100%{opacity:0}}
+@keyframes mS3{0%,38%{opacity:0}42%,97%{opacity:1}100%{opacity:0}}
+@keyframes mS4{0%,50%{opacity:0}54%,97%{opacity:1}100%{opacity:0}}
+/* phones */
+video source{display:none}
+.zoomView,.mob{display:none}
+@media (max-width:700px){
+#top>div:first-child{flex-wrap:nowrap;white-space:nowrap;gap:10px!important;font-size:12px!important;letter-spacing:.03em!important}
+.acw,.rfw{display:none!important}
+.mob{display:block}
+.mob .rf{min-width:0}
+.mob g[transform],.mob path[transform]{transform-box:view-box!important;transform-origin:0 0!important}
+[data-ref=chartRef] text{font-size:25px}
+[data-ref=questionsRef]>div:first-child{text-wrap:balance}
+.flow{aspect-ratio:4/5!important}
+.zoomable{cursor:zoom-in}
+.zoomView.open{display:flex;flex-direction:column;position:fixed;inset:0;z-index:1000;background:#0C0B0A}
+.zoomView button{align-self:flex-end;margin:10px;width:44px;height:44px;flex:none;border:0;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;font:400 26px/1 Poppins,sans-serif}
+.zoomView>div{flex:1;min-height:0;overflow:auto;display:flex;touch-action:pan-x pan-y pinch-zoom}
+.zoomView>div>*{margin:auto 0;flex:none;height:auto;max-width:none;border-radius:8px}
+div:has(>img[alt^="Seller Platform dashboard"]){height:auto!important;padding:0 0 32px!important;overflow:visible!important}
 }
-
-/* CopyCat additions */
-.gallery-ctrl.always{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
-.steps{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:12px}
-.steps::-webkit-scrollbar{display:none}
-.steps figure{flex:0 0 78%;scroll-snap-align:start}
-.steps{align-items:flex-start}
-.steps img{aspect-ratio:16/10;object-fit:cover;object-position:top left;border:1px solid var(--line)}
-.steps figcaption b{color:var(--ink);font-weight:600}
-.scale{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--line);padding-top:14px;gap:12px}
-.scale .tick{display:grid;gap:2px;position:relative}
-.scale .tick::before{content:"";position:absolute;top:-21px;left:0;width:12px;height:12px;border-radius:50%;background:var(--line)}
-.scale .tick.goal::before{background:var(--ink)}
-.scale .v{font-size:clamp(22px,3vw,32px);font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.scale .k{font-size:13px;color:var(--soft)}
-.tools{display:grid;gap:10px}
-.tools-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.tools-k{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);width:64px}
-.tools .t{background:var(--page-bg);border-radius:999px;padding:5px 12px;font-size:13px;color:var(--muted);text-decoration:line-through;text-decoration-color:rgba(12,11,10,.3)}
-.tools .t.one{background:var(--ink);color:var(--surface);text-decoration:none;font-weight:500}
-.rules{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
-.rules > div{background:var(--page-bg);border-radius:var(--r-sm);padding:16px;display:grid;gap:6px;align-content:start;min-width:0}
-.rules h3{font-size:14px;font-weight:600}
-.rules p{font-size:13px;color:var(--muted)}
-.state{display:grid;gap:10px;align-content:start;min-width:0}
-.state-h{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:600;gap:8px}
-.pill{font-size:11px;font-weight:600;letter-spacing:.04em;border-radius:999px;padding:2px 10px;background:var(--page-bg);color:var(--muted)}
-.pill.err{background:#F6DCD3;color:#9A3B1E}
-.pill.next{background:var(--accent-wash);color:#2F4FA8}
-.mock{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:8px;font-size:13px;color:var(--ink);min-height:118px;align-content:start}
-.mock.err{border-color:#E5B4A3;background:#FDF5F2}
-.mock.warn mark{background:#FBE7A8;padding:0 2px;border-radius:3px}
-.sk{height:9px;border-radius:5px;background:linear-gradient(90deg,#ECE8E2,#F6F3EF,#ECE8E2);background-size:200% 100%;animation:sk 1.4s linear infinite}
-@keyframes sk{to{background-position:-200% 0}}
-@media (prefers-reduced-motion:reduce){.sk{animation:none}}
-.mock-foot{font-size:12px;color:var(--soft)}
-.mock-btns{display:flex;gap:6px;flex-wrap:wrap}
-.mb{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:3px 10px}
-.mb.pri{background:var(--ink);color:#fff;border-color:var(--ink)}
-.state p{font-size:13px;color:var(--muted)}
-.deep{display:grid;gap:36px;margin-top:12px;padding-top:28px;border-top:1px solid var(--line)}
-.deep-k{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
-.deep-item{display:grid;gap:14px}
-.deep-item .subhead{margin-top:0}
-.fine{font-size:13px;color:var(--soft);max-width:70ch}
-.outcome.four{grid-template-columns:repeat(4,minmax(0,1fr))}
-.try{position:relative}
-.try-tag{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:var(--surface);font-size:13px;font-weight:500;border-radius:999px;padding:8px 16px;white-space:nowrap}
-@media (max-width:900px){
-  .grid3{grid-template-columns:1fr}
-  .rules{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .outcome.four{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .steps figure{flex-basis:86%}
-}
-@media (max-width:640px){
-  .rules{grid-template-columns:1fr}
-  .try-tag{font-size:11px;padding:6px 12px}
-}
-
-/* Funnel additions */
-.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.flows{display:grid;gap:10px}
-.flows .tools-k{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);width:64px}
-.chain .step.bad{background:#F6DCD3;color:#9A3B1E}
-.chain .step.good{background:var(--accent-wash);color:#2F4FA8}
-.iter{display:grid;gap:14px;padding-top:28px;margin-top:8px;border-top:1px solid var(--line)}
-.iter-head{display:grid;gap:4px}
-.iter-n{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
-.iter h3{font-size:20px;font-weight:600;letter-spacing:-.01em}
-.iter > p{font-size:16px;color:var(--muted);max-width:62ch}
-.iter > p strong{color:var(--ink);font-weight:500}
-.result{display:flex;flex-wrap:wrap;gap:8px}
-.res{font-size:13px;font-weight:500;border-radius:999px;padding:6px 14px;background:var(--page-bg);color:var(--muted)}
-.res.good{background:var(--accent-wash);color:#2F4FA8}
-.res.good::before{content:"↑ "}
-.res.bad{background:#F6DCD3;color:#9A3B1E}
-.res.bad::before{content:"↓ "}
-.take{font-size:15px!important;color:var(--ink)!important;font-weight:500}
-figure.phone-pair img{max-width:420px;margin-inline:auto;background:transparent}
-.pp{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:20px;align-items:start;justify-items:center}
-.pp figure{max-width:320px;width:100%}
-.pp-arr{font-size:28px;color:var(--soft);align-self:center}
-.iphone{position:relative;aspect-ratio:314/648;width:98%;margin-inline:auto;padding:2.6%;border-radius:15% / 7.4%;background:#0b0b0c;box-shadow:0 0 0 2px #d4d4d8,0 0 0 3.5px #9a9aa0,0 18px 40px -18px rgba(12,11,10,.4)}
-.iphone::before{content:"";position:absolute;right:-5px;top:24%;width:3px;height:11%;border-radius:0 2px 2px 0;background:#a9a9ae}
-.iphone::after{content:"";position:absolute;left:-5px;top:18%;width:3px;height:16%;border-radius:2px 0 0 2px;background:#a9a9ae;box-shadow:0 -9% 0 #a9a9ae}
-.iphone-screen{height:100%;border-radius:12% / 5.6%;overflow:hidden;background:#fff;display:grid;grid-template-rows:auto minmax(0,1fr)}
-.iphone-status{position:relative;display:flex;justify-content:space-between;align-items:center;padding:14px 22px 8px 28px;background:#fff;color:#000}
-.iphone-time{font:600 15px -apple-system,'SF Pro Text',system-ui,sans-serif;letter-spacing:-.01em}
-.iphone-island{position:absolute;left:50%;top:9px;transform:translateX(-50%);width:38%;height:26px;border-radius:999px;background:#000}
-.iphone-icons{fill:currentColor;color:#000}
-.pp-scroll{overflow-y:auto;background:#fff;scrollbar-width:thin;min-height:0}
-.pp-scroll img{border-radius:0;background:#fff}
-.pp-scroll:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.pp-list img{max-height:656px;object-fit:contain;background:transparent}
-
-.inits{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.inits a{display:grid;gap:8px;align-content:start;height:100%;text-decoration:none;background:var(--page-bg);border-radius:var(--r-sm);padding:20px;border:2px solid transparent;transition:border-color .2s}
-.inits a:hover{border-color:var(--accent)}
-.inits a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.init-n{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
-.init-t{font-size:18px;font-weight:600;line-height:1.25}
-.init-stage{font-size:12px;color:var(--soft)}
-.init-h{font-size:14px;color:var(--muted);margin-bottom:4px}
-.inits .res{justify-self:start;margin-top:auto}
-.inits .res:not(.good):not(.bad){background:var(--surface)}
-.hyp{display:grid;gap:6px;background:transparent;border-radius:var(--r-sm);padding:18px 20px;border:1px solid var(--accent)}
-.hyp-k,.verdict-k{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
-.hyp p{font-size:clamp(17px,2vw,20px);font-weight:500;line-height:1.4;max-width:52ch}
-.verdict{display:grid;gap:6px;border-radius:var(--r-sm);padding:18px 20px;background:var(--page-bg);margin-top:8px}
-.verdict p{font-size:16px;font-weight:500}
-.verdict ul{margin:0;padding-left:20px;display:grid;gap:8px}
-.verdict li{font-size:16px;line-height:1.5;color:var(--muted)}
-.verdict li::marker{color:var(--accent)}
-.verdict .verdict-k{color:var(--accent)}
-.verdict li b{color:var(--ink);font-weight:600}
-.verdict em{font-style:normal;color:var(--soft);font-weight:400}
-
-/* strokes so tinted chips/boxes separate from the section background */
-.res.good{box-shadow:inset 0 0 0 1px #A9BCEE}
-.res.bad{box-shadow:inset 0 0 0 1px #E3AE9C}
-.insight{display:grid;gap:6px;padding:4px 20px 0}
-.insight-k{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
-.insight .callout{border:0;padding:0;margin:0;font-size:17px;font-weight:500;line-height:1.5;color:var(--ink);max-width:60ch}
-@media (max-width:900px){.inits{grid-template-columns:1fr}}
-@media (max-width:900px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:640px){.pp figure{max-width:290px}.pp{grid-template-columns:1fr}.pp-arr{transform:rotate(90deg)}.pp-list{display:none}.pp+.note{} .pp-arr{display:none}}
-
-/* ─────────────────────────────────────────
-       GLASS NAV
-    ───────────────────────────────────────── */
-    .glass-nav {
-      position: fixed;
-      top: 24px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 100;
-      background: rgba(255, 255, 255, 0.72);
-      backdrop-filter: blur(24px) saturate(160%);
-      -webkit-backdrop-filter: blur(24px) saturate(160%);
-      border: 1px solid rgba(0,0,0,0.08);
-      border-radius: var(--radius-pill);
-      padding: 10px 16px;
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      white-space: nowrap;
-      box-shadow: 0 16px 40px rgba(0,0,0,0.12), 0 4px 12px rgba(0,0,0,0.08), inset 0 1px 0 rgba(255,255,255,0.6);
-      transition: transform 0.35s ease, opacity 0.35s ease;
-    }
-    .glass-nav.nav-hidden {
-      transform: translate(-50%, calc(-100% - 40px));
-      opacity: 0;
-      pointer-events: none;
-    }
-    .nav-avatar {
-      width: 30px; height: 30px;
-      border-radius: 50%;
-      background: #B8865A;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 11px;
-      font-weight: 700;
-      color: #fff;
-      flex-shrink: 0;
-      margin-right: 6px;
-    }
-    .nav-link {
-      font-size: 13px;
-      font-weight: 500;
-      color: rgba(12,11,10,0.6);
-      text-decoration: none;
-      padding: 6px 14px;
-      border-radius: var(--radius-pill);
-      transition: color 0.12s ease, background 0.12s ease;
-    }
-    .nav-link:hover, .nav-link.active {
-      color: rgba(12,11,10,0.95);
-      background: rgba(12,11,10,0.06);
-    }
-    .nav-divider {
-      width: 1px; height: 16px;
-      background: rgba(12,11,10,0.12);
-      margin: 0 4px;
-    }
-    .nav-cta {
-      font-size: 13px;
-      font-weight: 600;
-      color: #fff;
-      background: var(--dark);
-      text-decoration: none;
-      padding: 7px 18px;
-      border-radius: var(--radius-pill);
-      transition: opacity 0.12s ease;
-      margin-left: 4px;
-    }
-    .nav-cta:hover { opacity: 0.85; }
-    .nav-cta { font-family: inherit; border: none; cursor: pointer; }
-    .nav-contact-wrap { position: relative; display: inline-flex; }
-    .contact-menu {
-      position: absolute;
-      top: calc(100% + 12px);
-      right: 0;
-      min-width: 200px;
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      padding: 6px;
-      background: rgba(255, 255, 255, 0.9);
-      backdrop-filter: blur(24px) saturate(160%);
-      -webkit-backdrop-filter: blur(24px) saturate(160%);
-      border: 1px solid rgba(0, 0, 0, 0.08);
-      border-radius: 16px;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.16);
-      opacity: 0;
-      visibility: hidden;
-      transform: translateY(-6px);
-      transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s;
-    }
-    .contact-menu.open { opacity: 1; visibility: visible; transform: translateY(0); }
-    .contact-item {
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 500;
-      text-align: left;
-      color: rgba(12,11,10,0.85);
-      background: none;
-      border: none;
-      border-radius: 10px;
-      padding: 10px 12px;
-      cursor: pointer;
-      text-decoration: none;
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      transition: background 0.16s ease, color 0.16s ease;
-    }
-    .contact-item:hover { background: rgba(12,11,10,0.06); color: var(--dark); }
-    .contact-hint { font-size: 11px; font-weight: 400; color: rgba(12,11,10,0.45); }
-    .contact-item.copied .contact-hint::after { content: " — copied"; color: #B8865A; }
-
-    
-@media (max-width: 768px) {
-      .glass-nav { top: auto; right: auto; bottom: 12px; left: 50%; transform: translateX(-50%); max-width: calc(100vw - 20px); padding: 8px 12px; gap: 0; }
-      .glass-nav.nav-hidden { transform: translate(-50%, calc(100% + 40px)); }
-      .contact-menu { top: auto; bottom: calc(100% + 12px); transform: translateY(6px); min-width: 220px; }
-      .contact-menu.open { transform: translateY(0); }
-      .nav-link { padding: 6px 10px; font-size: 10px; display: inline-flex; align-items: center; min-height: 44px; }
-      .nav-cta { min-height: 44px; display: inline-flex; align-items: center; }
-      .contact-item { min-height: 44px; }
-      body { padding-bottom: 96px; }
-    }
-    @media (max-width: 400px) { .nav-link { padding: 6px 8px; font-size: 9.5px; } }
-.map-btn{justify-self:start;display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:999px;border:0;background:var(--accent);color:#fff;font:600 14px var(--font);cursor:pointer}
-.map-btn:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-.proto-embed{border-radius:var(--r-sm);overflow:hidden;border:1px solid var(--line);background:#fff}
-.proto-frame{display:block;width:100%;height:760px;border:0}
-.proto-mobile{display:none}
-@media (max-width:768px){.proto-embed{display:none}.proto-mobile{display:grid;gap:10px}.proto-mobile p{font-size:13px;color:var(--soft)}}
 </style>
-  <link rel="stylesheet" href="mobile-polish.css">
-  <script src="analytics-tracker.js" defer></script>
-  <script src="mobile-zoom.js" defer></script>
-  <!-- A/B test: version B visitors get the version B nav (see ab-b-nav.css) -->
-  <script>(function(){var v=null;try{v=localStorage.getItem('abHome')}catch(e){}if(v!=='a'&&v!=='b'){try{var m=document.cookie.match(/(?:^|; )abHome=([ab])/);v=m&&m[1]}catch(e){}}if(v==='b')document.documentElement.classList.add('ab-b');})();</script>
-  <link rel="stylesheet" href="ab-b-nav.css">
+<script src="analytics-tracker.js" defer></script>
 </head>
 <body>
+<div style="box-sizing: border-box; min-height: 100%; background: #F5F3EF; color: #0C0B0A; font-family: Poppins, system-ui, sans-serif; font-size: 16px; line-height: 1.6; padding: 24px 24px 56px">
+<nav aria-label="Main" style="position: sticky; top: 24px; z-index: 10; width: fit-content; height: 52px; box-sizing: border-box; margin: 0 auto 56px; display: flex; align-items: center; gap: 4px; padding: 6px; background: #FFFFFF; border: 1px solid #D3CEC5; border-radius: 999px; box-shadow: 0 8px 20px -12px rgba(60,45,30,.35); font-size: 14px; white-space: nowrap">
+<a href="index.html#work" style="padding: 8px 16px; border-radius: 999px; background: #E2DED6; color: #1E1E1E; font-weight: 500; text-decoration: none">Work</a>
+<a href="about.html" style="padding: 8px 16px; border-radius: 999px; color: #5A544C; text-decoration: none">About</a>
+<a href="Adi_Mizrahi_Resume.pdf" target="_blank" rel="noopener" style="padding: 8px 16px; border-radius: 999px; color: #5A544C; text-decoration: none">CV</a>
+<button type="button" data-contact aria-expanded="false" style="padding: 8px 16px; border: 0; border-radius: 999px; background: transparent; color: #5A544C; font: inherit; cursor: pointer">Contact +</button>
+<div data-contact-panel hidden>
+<div style="position: absolute; top: 64px; right: 0; min-width: 210px; box-sizing: border-box; display: flex; flex-direction: column; gap: 2px; padding: 6px; background: #FFFFFF; border: 1px solid #D3CEC5; border-radius: 16px; box-shadow: 0 16px 40px rgba(0,0,0,.16); font-size: 13px; font-weight: 500">
+<a href="https://www.linkedin.com/in/adi-mizrahi/" target="_blank" rel="noopener" style="padding: 10px 12px; color: #0C0B0A; text-decoration: none">LinkedIn</a>
+<button type="button" data-copy="adimizrahi66@gmail.com" style="padding: 10px 12px; border: 0; background: transparent; color: #0C0B0A; font: inherit; text-align: left; cursor: pointer">Email<span data-hint style="display: block; font-size: 12px; font-weight: 400; color: #5A544C">adimizrahi66@gmail.com</span></button>
+<button type="button" data-copy="+972 544304626" style="padding: 10px 12px; border: 0; background: transparent; color: #0C0B0A; font: inherit; text-align: left; cursor: pointer">Phone<span data-hint style="display: block; font-size: 12px; font-weight: 400; color: #5A544C">+972 54-430-4626</span></button>
+</div>
+</div>
+</nav>
 
+<div style="max-width: 1160px; margin: 0 auto; display: flex; flex-direction: column; gap: 86px">
 
-<div class="wrap">
-  <section class="hero" id="top">
-    <a href="index.html#card-cs2-funnel" class="hero-back">← Back to work</a>
-    <div class="eyebrow"><img class="logo" src="images and videos/blue logo roundforest.svg" alt="Roundforest"><span class="dot">·</span><span>eCommerce · A/B testing</span></div>
-    <h1>Raising engagement on a high-traffic review funnel, one A/B test at a time.</h1>
-    <div class="meta">
-      <div class="cell"><span class="k">My role</span><div class="v">Senior Product Designer</div><div class="s">UX · Experimentation · Mobile</div></div>
-      <div class="cell"><span class="k">Team</span><div class="v">1 PM · 2 Data Analysts · 1 Engineer</div><div class="s">Web · Mobile-first</div></div>
-      <div class="cell"><span class="k">Timeline</span><div class="v">4 months</div><div class="s">Ongoing optimization</div></div>
-    </div>
-  </section>
-
-  <section class="tldr" aria-label="TL;DR">
-    <h2>TL;DR</h2>
-    <dl>
-      <div class="row"><dt>Background</dt><dd>Roundforest sends millions of Google shoppers to "Top 10" review lists on BestReviews.Guide, and earns a commission on every Amazon purchase they trigger.</dd></div>
-      <div class="row"><dt>Problem</dt><dd>On-site engagement was too low for our Google ranking. We had to raise it without hurting click-out and conversion.</dd></div>
-      <div class="row"><dt>Approach</dt><dd>Three initiatives, each with its own hypothesis and live A/B tests: "narrow down" filters, a mobile product page, and a product card redesign.</dd></div>
-      <div class="row"><dt>Outcome</dt><dd>+5% engagement (statistically significant) and a 2–5% uplift in conversion metrics, across millions of users.</dd></div>
-    </dl>
-  </section>
-  <div class="stats">
-    <div class="stat"><div class="n">+5%</div><div class="l">engagement, statistically significant</div></div>
-    <div class="stat"><div class="n">2–5%</div><div class="l">conversion uplift across iterations</div></div>
-    <div class="stat"><div class="n">3</div><div class="l">initiatives, each with its own hypothesis</div></div>
-  </div>
-
-  <div class="layout">
-    <nav class="toc" aria-label="Sections">
-      <ol>
-        <li><a href="#background">Background</a></li>
-        <li><a href="#problem">Problem</a></li>
-        <li><a href="#approach">Approach</a></li>
-        <li><a href="#filters">1 · Filters</a></li>
-        <li><a href="#product-page">2 · Product page</a></li>
-        <li><a href="#product-cards">3 · Product cards</a></li>
-        <li><a href="#outcome">Outcome</a></li>
-        <li><a href="#learned">Learned</a></li>
-      </ol>
-    </nav>
-
-    <main>
-      <section class="sec" id="background">
-        <div class="label">Background</div>
-        <h2>Shoppers arrive ready to buy, with little patience.</h2>
-        <p class="lead">Roundforest runs high-volume Google campaigns that send shoppers, mostly in the US, to data-driven "Top 10" lists on <strong>BestReviews.Guide</strong>. Every purchase triggered by a click-out earns an Amazon commission, so even tiny friction costs real revenue.</p>
-        <figure class="phone-pair"><img src="images and videos/list page1.webp" alt="Top 10 list page on mobile"></figure>
-      </section>
-
-      <section class="sec" id="problem">
-        <div class="label">Problem</div>
-        <h2>High traffic, low engagement, and a ranking to protect.</h2>
-        <p class="lead">Data showed engagement was too low for our Google ranking. To rank higher we needed more engagement, <strong>without harming click-out rate and conversion</strong>, the metrics that pay.</p>
-        <figure><img src="images and videos/overview section google.webp" alt="Google search to our top 10 site: get higher engagement, keep other metrics stable"></figure>
-      </section>
-
-      <section class="sec" id="approach">
-        <div class="label">Approach</div>
-        <h2>Three initiatives, each with its own hypothesis.</h2>
-        <p class="lead">No big redesign. Over four months we ran three separate initiatives along the shopper's path. Each one started from a hypothesis, and live A/B tests decided what stayed.</p>
-        <ol class="inits">
-          <li><a href="#filters">
-            <span class="init-n">Initiative 1</span>
-            <span class="init-t">"Narrow down" filters</span>
-            <span class="init-stage">List page · mid-funnel</span>
-            <span class="init-h">Quick filters will raise engagement and speed up buying decisions.</span>
-            <span class="res good">+5% engagement</span>
-          </a></li>
-          <li><a href="#product-page">
-            <span class="init-n">Initiative 2</span>
-            <span class="init-t">Mobile product page</span>
-            <span class="init-stage">Product page · bottom-funnel</span>
-            <span class="init-h">A page that continues the list, with less density, will help shoppers click out with confidence.</span>
-            <span class="res">Low reach, high purchase rate</span>
-          </a></li>
-          <li><a href="#product-cards">
-            <span class="init-n">Initiative 3</span>
-            <span class="init-t">Product cards redesign</span>
-            <span class="init-stage">List page · product cards</span>
-            <span class="init-h">Richer cards with more specs will support more confident decisions.</span>
-            <span class="res bad">Hurt click-out</span>
-          </a></li>
-        </ol>
-        <div class="subhead"><h3>How every test ran</h3></div>
-        <div class="chain" aria-label="Test cycle">
-          <span class="step">Observe</span><span class="arr">→</span><span class="step">Hypothesize</span><span class="arr">→</span><span class="step">Design &amp; A/B test</span><span class="arr">→</span><span class="step">Scale or drop</span>
-        </div>
-      </section>
-
-      <section class="sec init-sec" id="filters">
-        <div class="label">Initiative 1 of 3 · Filters</div>
-        <h2>"Narrow down" chips to help shoppers decide faster.</h2>
-        <div class="hyp"><span class="hyp-k">Hypothesis</span><p>Giving shoppers quick, clickable filters will raise engagement and guide them to faster buying decisions.</p></div>
-        <p class="lead">Shoppers arrived with high intent but struggled to find their match in long lists. Inside this initiative we ran three rounds of A/B tests.</p>
-
-        <div class="iter">
-          <div class="iter-head"><span class="iter-n">A/B test 1</span><h3>Is there demand for filtering?</h3></div>
-          <p>Two variants against the baseline, to test the concept and refine the copy and interaction.</p>
-          <figure><img src="images and videos/funnel-iteration-1.webp" alt="Test 1: filters default, selected, and long-name edge case"></figure>
-          <div class="result"><span class="res good">Significant EPU uplift</span><span class="res">Engagement trending up, not yet significant</span></div>
-          <p class="take">Demand was there, but the chips weren't visible or inviting enough.</p>
-        </div>
-
-        <div class="iter">
-          <div class="iter-head"><span class="iter-n">A/B test 2</span><h3>Make the chips visible, without distracting.</h3></div>
-          <p>Heavy elements were known to pull shoppers off task. So I kept the chips lean, raised their contrast, cut extra copy, and made them <strong>sticky while scrolling</strong> after seeing users scroll past them.</p>
-          <figure><img src="images and videos/funnel-iteration-2.webp" alt="Test 2: filter chips stay sticky while scrolling"></figure>
-          <div class="result"><span class="res good">+5% engagement, statistically significant</span></div>
-        </div>
-
-        <div class="iter">
-          <div class="iter-head"><span class="iter-n">A/B test 3</span><h3>Guide with a smart default.</h3></div>
-          <p>A pre-selected filter signals right away that the chips are interactive and gives shoppers a starting point.</p>
-          <figure class="phone-pair"><img src="images and videos/filter 1.webp" alt="Test 3: a default filter is pre-selected"></figure>
-          <div class="result"><span class="res good">Engagement improved further</span></div>
-        </div>
-        <div class="verdict"><span class="verdict-k">Initiative result</span><ul><li><b>Result:</b> Hypothesis confirmed. Filters raised engagement by 5% and lifted earnings per user.</li><li><b>Key insight:</b> Just having filters on the page made the list feel more credible, and that made shoppers more likely to buy.</li></ul></div>
-      </section>
-
-      <section class="sec init-sec" id="product-page">
-        <div class="label">Initiative 2 of 3 · Product page</div>
-        <h2>A product page that continues the list.</h2>
-        <div class="hyp"><span class="hyp-k">Hypothesis</span><p>For fast-scanning mobile shoppers, a product page that keeps the list's patterns and cuts density will reduce friction and lead to more confident click-outs.</p></div>
-        <p class="lead">Final click-out decisions happen here, and the purchase itself happens on Amazon. I kept the key UI patterns consistent with the list so the whole path feels like one flow.</p>
-        <div class="pp">
-          <figure class="pp-list"><img src="images and videos/list page1.webp" alt="Top 10 list"><figcaption>Top 10 list</figcaption></figure>
-          <span class="pp-arr" aria-hidden="true">→</span>
-          <figure class="pp-page"><div class="iphone"><div class="iphone-screen">
-            <div class="iphone-status" aria-hidden="true"><span class="iphone-time">9:41</span><span class="iphone-island"></span><svg class="iphone-icons" viewBox="0 0 66 12" width="66" height="12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0.5" width="3" height="11.5" rx="1"/><path d="M30 3.2a10 10 0 0 1 12.8 0l-1.4 1.5a8 8 0 0 0-10 0zM32.2 5.6a6.6 6.6 0 0 1 8.4 0l-1.4 1.5a4.6 4.6 0 0 0-5.6 0zM34.6 8.1a3 3 0 0 1 3.6 0L36.4 10z"/><rect x="45" y="1" width="18" height="10" rx="2.6" fill="none" stroke="currentColor" stroke-width="1" opacity=".5"/><rect x="46.6" y="2.6" width="14.8" height="6.8" rx="1.4"/><rect x="64" y="4.2" width="1.6" height="3.6" rx=".8" opacity=".5"/></svg></div>
-            <div class="pp-scroll" tabindex="0" aria-label="Product page, scrollable"><img src="images and videos/funnel-product-page.webp" alt="Full mobile product page"></div>
-          </div></div><figcaption>Product page · scroll inside</figcaption></figure>
-        </div>
-        <div class="verdict"><span class="verdict-k">Initiative result</span><ul><li><b>Result:</b> Partly confirmed. Few shoppers scrolled and engaged with the page, but the ones who did went on to buy.</li><li><b>Key insight:</b> The page didn't fit quick deciders, but it converted shoppers who research before buying. It belongs to a different user intent.</li></ul></div>
-      </section>
-
-      <section class="sec init-sec" id="product-cards">
-        <div class="label">Initiative 3 of 3 · Product cards</div>
-        <h2>Richer product cards, tested against the baseline.</h2>
-        <div class="hyp"><span class="hyp-k">Hypothesis</span><p>Cards with more specs and interactive elements will support more confident decisions, especially for an older, less digital-native audience.</p></div>
-        <p class="lead">I designed the new cards with high contrast, clear borders and strong separation for readability.</p>
-        <figure><img src="images and videos/funnel-phase-3.webp" alt="Baseline vs feature-rich product card"></figure>
-        <div class="verdict"><span class="verdict-k">Initiative result</span><ul><li><b>Result:</b> Hypothesis rejected. Shoppers used the new elements, but the density broke the page's hierarchy and hurt click-out. Not rolled out.</li><li><b>Key insight:</b> For high-intent shoppers, clarity and speed beat feature richness.</li></ul></div>
-      </section>
-
-      <section class="sec" id="outcome">
-        <div class="label">Outcome</div>
-        <h2>Small changes, multiplied by millions of sessions.</h2>
-        <div class="outcome">
-          <div class="stat"><div class="n">+5%</div><div class="l">engagement, significant once the filters became sticky.</div></div>
-          <div class="stat"><div class="n">+2%</div><div class="l">earnings per user (EPU). At millions of sessions, a major revenue win.</div></div>
-          <div class="stat"><div class="n">2–5%</div><div class="l">uplift in conversion metrics across A/B iterations.</div></div>
-        </div>
-      </section>
-
-      <section class="sec" id="learned">
-        <div class="label">Learned</div>
-        <h2>Optimize the signals you can move. Keep mobile simple.</h2>
-        <div class="lessons">
-          <p><strong>Design for proxy signals.</strong> In fast e-commerce, improving upstream behavior like engagement and readability is the most reliable way to move downstream conversion.</p>
-          <p><strong>Friction compounds at scale.</strong> Small UX fixes become significant across millions of sessions.</p>
-          <p><strong>Mobile needs deliberate simplification.</strong> Clarity and low density beat extra features for quick scanners, as the failed experiment showed.</p>
-        </div>
-      </section>
-    </main>
-  </div>
-
-  <nav class="more" aria-label="More case studies">
-    <a href="copycat-v2.html"><span class="dir">← Previous</span><span class="t">CopyCat</span><span class="c">Internal AI platform</span></a>
-    <a href="seller-platform.html"><span class="dir">Next →</span><span class="t">Seller Platform</span><span class="c">Product Design · SaaS · B2B</span></a>
-  </nav>
+<div style="display: flex; flex-direction: column; gap: 56px">
+<header id="top" style="display: flex; flex-direction: column; align-items: center; gap: 28px; text-align: center">
+<div style="display: flex; align-items: center; gap: 12px; font-size: 13px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: #6E675E">
+<img src="cs-media/blue-logo-roundforest-5119.svg" alt="Roundforest" style="height: 14px; width: auto; display: block">
+<span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #5A7EDC"></span>
+<span>eCommerce, A/B testing</span>
+</div>
+<h1 class="h1" style="margin: 0; max-width: 15em; font-size: 68px; font-weight: 300; letter-spacing: -.045em; line-height: 1.08">Turning millions of users into <strong style="font-weight: 700">engaged shoppers</strong></h1>
+<p style="margin: 0; max-width: 720px; font-size: 18px; line-height: 1.65; color: #5A544C">Shoppers came to our "Top 10" lists ready to buy, but barely engaged. I ran three design initiatives over four months, and let live A/B tests decide what stayed.</p>
+</header>
+<div class="stack" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px">
+<div style="border-top: 1px solid #D3CEC5; padding-top: 18px; display: flex; flex-direction: column; gap: 6px; text-align: center">
+<div style="font-size: 12px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: #6E675E">Role</div>
+<div style="font-size: 15px; font-weight: 500">Senior Product Designer</div>
+</div>
+<div style="border-top: 1px solid #D3CEC5; padding-top: 18px; display: flex; flex-direction: column; gap: 6px; text-align: center">
+<div style="font-size: 12px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: #6E675E">Team</div>
+<div style="font-size: 15px; font-weight: 500">1 PM, 2 Analysts, 1 Engineer</div>
+</div>
+<div style="border-top: 1px solid #D3CEC5; padding-top: 18px; display: flex; flex-direction: column; gap: 6px; text-align: center">
+<div style="font-size: 12px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: #6E675E">Timeline</div>
+<div style="font-size: 15px; font-weight: 500">4 months</div>
+</div>
+<div style="border-top: 1px solid #D3CEC5; padding-top: 18px; display: flex; flex-direction: column; gap: 6px; text-align: center">
+<div style="font-size: 12px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: #6E675E">Scope</div>
+<div style="font-size: 15px; font-weight: 500">UX, experiments, mobile</div>
+</div>
+</div>
+<div class="heroP" style="position: relative; height: 530px; background: #E2DED6; border-radius: 28px; overflow: hidden">
+<div class="side" style="position: absolute; left: 190px; top: 126px; width: 270px; transform: rotate(-8deg); filter: drop-shadow(0 24px 40px rgba(60,45,30,.35))"><img src="cs-media/fu-filter-3f18.webp" alt="List page with a pre-selected filter" style="display: block; width: 100%; height: auto; aspect-ratio: 760 / 1548"></div>
+<div class="side" style="position: absolute; right: 190px; top: 126px; width: 270px; transform: rotate(8deg); filter: drop-shadow(0 24px 40px rgba(60,45,30,.35))"><img src="cs-media/fu-filter-3f18.webp" alt="List page with filter chips" style="display: block; width: 100%; height: auto; aspect-ratio: 760 / 1548"></div>
+<div class="mid" style="position: absolute; left: 50%; top: 66px; width: 310px; max-width: 310px; transform: translateX(-50%); filter: drop-shadow(0 24px 40px rgba(60,45,30,.35))"><img src="cs-media/fu-list-d396.webp" alt="Top 10 list page on BestReviews.Guide" style="display: block; width: 100%; height: auto; aspect-ratio: 760 / 1547"></div>
+</div>
+<div class="stack" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px">
+<div style="border-top: 1px solid #D3CEC5; padding-top: 24px; display: flex; flex-direction: column; gap: 14px">
+<div style="font-size: 14px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #2F56B8">Problem</div>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #5A544C">Engagement was <strong style="font-weight: 600; color: #0C0B0A">too low for our Google ranking</strong>, and the metrics that pay had to stay safe.</p>
+</div>
+<div style="border-top: 1px solid #D3CEC5; padding-top: 24px; display: flex; flex-direction: column; gap: 14px">
+<div style="font-size: 14px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #2F56B8">Solution</div>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #5A544C"><strong style="font-weight: 600; color: #0C0B0A">Three initiatives</strong>, each with its own hypothesis and live A/B tests.</p>
+</div>
+<div style="border-top: 1px solid #D3CEC5; padding-top: 24px; display: flex; flex-direction: column; gap: 14px">
+<div style="font-size: 14px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #2F56B8">Impact</div>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #5A544C"><strong style="font-weight: 600; color: #0C0B0A">+5% engagement</strong> and a <span style="white-space: nowrap">2–5%</span> uplift in conversion metrics, across millions of users.</p>
+</div>
+</div>
 </div>
 
-<script>
-(function(){
-  document.querySelectorAll('[data-gallery]').forEach(function(g){
-    var tr=g.querySelector('.gallery-track'),pv=g.querySelector('.g-prev'),nx=g.querySelector('.g-next'),ct=g.querySelector('.gallery-count');
-    var cards=[].slice.call(tr.children);
-    function step(){return cards[1].offsetLeft-cards[0].offsetLeft}
-    function upd(){var i=Math.round(tr.scrollLeft/step());i=Math.max(0,Math.min(cards.length-1,i));
-      if(tr.scrollLeft+tr.clientWidth>=tr.scrollWidth-4)i=cards.length-1;
-      ct.textContent=(i+1)+' / '+cards.length;pv.disabled=tr.scrollLeft<4;nx.disabled=i===cards.length-1;}
-    pv.addEventListener('click',function(){tr.scrollBy({left:-step(),behavior:'smooth'})});
-    nx.addEventListener('click',function(){tr.scrollBy({left:step(),behavior:'smooth'})});
-    tr.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);upd();
-  });
-  var toc=document.querySelector('.toc'),bar=null;document.documentElement.style.setProperty('--tb','12px');
-  function setTb(){if(bar)document.documentElement.style.setProperty('--tb',bar.offsetHeight+'px')}
-  setTb();window.addEventListener('resize',setTb);
-  window.addEventListener('scroll',function(){
-    var lim=bar?bar.offsetHeight:12;
-    toc.classList.toggle('stuck',window.innerWidth<=900&&toc.getBoundingClientRect().top<=lim+1&&window.scrollY>200);
-  },{passive:true});
-  var links=[].slice.call(document.querySelectorAll('.toc a')),map={};
-  links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a});
-  if('IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){
-      if(e.isIntersecting){links.forEach(function(a){a.classList.remove('active')});var a=map[e.target.id];if(a){a.classList.add('active');
-        if(toc.scrollWidth>toc.clientWidth){toc.scrollTo({left:a.offsetLeft-toc.clientWidth/2+a.offsetWidth/2,behavior:'smooth'});}}}
-    })},{rootMargin:'-30% 0px -60% 0px'});
-    document.querySelectorAll('main .sec').forEach(function(s){io.observe(s)});
-  }
-})();
-</script>
-<!-- ──────────────────────────────────────
-     GLASS NAV
-─────────────────────────────────────────── -->
-<nav class="glass-nav">
-  <a href="index.html" class="nav-link">Home</a>
-  <a href="index.html#work" class="nav-link active">Work</a>
-  <a href="about.html" class="nav-link">About</a>
-  <a href="Adi_Mizrahi_Resume.pdf" target="_blank" rel="noopener" class="nav-link">CV</a>
-  <div class="nav-divider"></div>
-  <div class="nav-contact-wrap">
-    <button class="nav-cta" id="contactBtn" aria-haspopup="true" aria-expanded="false">Contact +</button>
-    <div class="contact-menu" id="contactMenu" role="menu" aria-hidden="true">
-      <a class="contact-item" href="https://www.linkedin.com/in/adi-mizrahi/" target="_blank" rel="noopener" role="menuitem">LinkedIn</a>
-      <button class="contact-item" type="button" role="menuitem" data-copy="adimizrahi66@gmail.com">Email<span class="contact-hint">adimizrahi66@gmail.com</span></button>
-      <button class="contact-item" type="button" role="menuitem" data-copy="+972 544304626">Phone<span class="contact-hint">+972 54-430-4626</span></button>
-    </div>
-  </div>
-</nav>
-<script>
-  (function () {
-    const btn = document.getElementById('contactBtn');
-    const menu = document.getElementById('contactMenu');
-    if (!btn || !menu) return;
-    const close = () => {
-      menu.classList.remove('open');
-      btn.setAttribute('aria-expanded', 'false');
-      menu.setAttribute('aria-hidden', 'true');
-    };
-    btn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const open = menu.classList.toggle('open');
-      btn.setAttribute('aria-expanded', String(open));
-      menu.setAttribute('aria-hidden', String(!open));
-    });
-    menu.querySelectorAll('[data-copy]').forEach((el) => {
-      el.addEventListener('click', async (e) => {
-        e.stopPropagation();
-        const val = el.getAttribute('data-copy');
-        try { await navigator.clipboard.writeText(val); }
-        catch (err) {
-          const t = document.createElement('textarea');
-          t.value = val; document.body.appendChild(t); t.select();
-          document.execCommand('copy'); document.body.removeChild(t);
-        }
-        el.classList.add('copied');
-        setTimeout(() => el.classList.remove('copied'), 1400);
-      });
-    });
-    document.addEventListener('click', (e) => {
-      if (!menu.contains(e.target) && e.target !== btn) close();
-    });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
-    window.addEventListener('scroll', () => { if (menu.classList.contains('open')) close(); }, { passive: true });
-  })();
-</script>
+<main class="main" style="display: flex; flex-direction: column; gap: 86px">
+<section id="background" style="scroll-margin-top: 96px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center">
+<div style="background: #E2DED6; border-radius: 999px; padding: 10px 24px; font-size: 16px; font-weight: 500; color: #5A544C">Background</div>
+<h2 class="h2" style="margin: 0; max-width: 28em; font-size: 34px; letter-spacing: -.02em; line-height: 1.28; font-weight: 600">Roundforest earns a commission when shoppers buy on Amazon.</h2>
+<p style="margin: 0; max-width: 640px; font-size: 17px; line-height: 1.7; color: #5A544C">Google campaigns bring shoppers to data-driven "Top 10" lists on BestReviews.Guide. At this volume, even tiny friction costs real revenue.</p>
+</div>
+<div class="pan" style="border-radius: 28px; padding: 32px 40px; overflow: hidden">
+<div style="max-width: 640px; margin: 0 auto"><div class="mob"><svg class="rf" viewBox="0 0 302 596" role="img" aria-label="How Roundforest earns: paid ads bring shoppers to its top 10 website, they buy on Amazon, and a commission comes back to Roundforest" font-family="Poppins, system-ui, sans-serif" style="display: block; width: 100%; height: auto; overflow: visible"><g style="filter: drop-shadow(0 6px 14px rgba(60,45,30,.14))"><rect x="54" y="2" width="194" height="272" rx="34" fill="#0C0B0A" stroke="#A9A59E" stroke-width="2.5"/><rect x="62" y="10" width="178" height="256" rx="27" fill="#FFFFFF"/></g><rect x="123" y="17" width="56" height="16" rx="8" fill="#0C0B0A"/><text x="80" y="30" font-size="10" font-weight="600" fill="#0C0B0A" text-anchor="start">9:41</text><g fill="#0C0B0A"><rect x="194" y="26" width="2" height="4" rx="1"/><rect x="198" y="24" width="2" height="6" rx="1"/><rect x="202" y="22" width="2" height="8" rx="1"/><rect x="209" y="23" width="14" height="7" rx="2"/></g><text x="151" y="58" font-size="18" font-weight="600" fill="#0C0B0A" text-anchor="middle">Google</text><rect x="78" y="68" width="146" height="26" rx="13" fill="#FFFFFF" stroke="#7A736A" stroke-width="1"/><text x="90" y="85" font-size="11" font-weight="400" fill="#5A544C" text-anchor="start">Search terms</text><g fill="none" stroke="#0C0B0A" stroke-width="1.5" stroke-linecap="round"><circle cx="207" cy="80" r="4"/><path d="M210 83l3 3"/></g><text x="78" y="112" font-size="11" font-weight="600" fill="#0C0B0A" text-anchor="start">Competitor #1</text><rect x="78" y="119" width="146" height="6" rx="3" fill="#DADADA"/><rect x="78" y="130" width="100" height="6" rx="3" fill="#DADADA"/><text x="78" y="222" font-size="11" font-weight="600" fill="#0C0B0A" text-anchor="start">Competitor #2</text><rect x="78" y="229" width="146" height="6" rx="3" fill="#DADADA"/><rect x="78" y="240" width="100" height="6" rx="3" fill="#DADADA"/><rect x="120" y="256" width="62" height="3.5" rx="1.75" fill="#0C0B0A"/><g style="animation-name: rfPop; filter: drop-shadow(0 6px 14px rgba(60,45,30,.14))"><rect x="16" y="140" width="270" height="66" rx="24" fill="#E2DED6" fill-opacity=".55" stroke="#D3CEC5" stroke-width="1.5"/><rect x="22" y="146" width="258" height="54" rx="18" fill="#FFFFFF"/><circle cx="42" cy="173" r="6" fill="#5A7EDC"/><text x="58" y="165" font-size="11" font-weight="400" fill="#5A544C" text-anchor="start">Sponsored</text><text x="58" y="183" font-size="15" font-weight="600" fill="#0C0B0A" text-anchor="start">Our top 10 website</text></g><g style="animation-name: rfP1; filter: drop-shadow(0 6px 14px rgba(60,45,30,.14))"><rect x="26" y="292" width="250" height="36" rx="18" fill="#FFFFFF"/><circle cx="44" cy="310" r="4.5" fill="#5A7EDC"/><text x="56" y="314.5" font-size="13" font-weight="400" fill="#2B3245" text-anchor="start">Paid ads bring shoppers in</text><g transform="translate(242 301) scale(.74)" fill="none" stroke="#2B3245" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 19l7-7 5 5 10-11"/><path d="M17 6h7v7"/></g></g><path pathLength="1" d="M151 334V362" fill="none" stroke="#5A7EDC" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="1" style="animation-name: rfDraw"/><path d="M145 357L151 363L157 357" fill="none" stroke="#5A7EDC" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="animation-name: rfHead"/><g style="animation-name: rfShop; filter: drop-shadow(0 6px 14px rgba(60,45,30,.14))"><rect x="31" y="374" width="240" height="124" rx="20" fill="#FFFFFF"/><text x="49" y="399" font-size="15" font-weight="600" fill="#0C0B0A" text-anchor="start">Amazon</text><rect x="49" y="410" width="70" height="70" rx="12" fill="#E2DED6"/><g transform="translate(84 445) scale(.8) translate(-672 -296)"><path d="M652 302v-6a20 20 0 0 1 40 0v6" fill="none" stroke="#5A544C" stroke-width="5" stroke-linecap="round"/><rect x="646" y="298" width="12" height="22" rx="6" fill="#5A544C"/><rect x="686" y="298" width="12" height="22" rx="6" fill="#5A544C"/></g><rect x="133" y="412" width="120" height="6" rx="3" fill="#DADADA"/><rect x="133" y="424" width="120" height="6" rx="3" fill="#DADADA"/><rect x="133" y="436" width="70" height="6" rx="3" fill="#DADADA"/><rect x="133" y="451" width="120" height="30" rx="15" fill="#0C0B0A"/><text x="193" y="470.5" font-size="12" font-weight="600" fill="#FFFFFF" text-anchor="middle">Buy now</text></g><g style="animation-name: rfDone"><rect x="133" y="451" width="120" height="30" rx="15" fill="#2F7D5B"/><path d="M150 466l4 4 7-8" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="203" y="470.5" font-size="12" font-weight="600" fill="#FFFFFF" text-anchor="middle">Purchased</text></g><g style="animation-name: rfP2; filter: drop-shadow(0 6px 14px rgba(60,45,30,.14))"><rect x="42.0" y="512" width="218" height="36" rx="18" fill="#FFFFFF"/><circle cx="60.0" cy="530" r="4.5" fill="#5A7EDC"/><text x="72.0" y="534.5" font-size="13" font-weight="400" fill="#2B3245" text-anchor="start">They buy on Amazon</text><g transform="translate(226.0 521) scale(.74)" fill="none" stroke="#2B3245" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1 3h4l3 13h12l3-9H6"/><circle cx="10" cy="21" r="1.4"/><circle cx="18" cy="21" r="1.4"/></g></g><g style="animation-name: mTap"><path transform="translate(224 462) scale(.85)" d="M0 0l0 26 7-6 5 11 6-3-5-10 9-1z" fill="#FFFFFF" stroke="#0C0B0A" stroke-width="1.8" stroke-linejoin="round"/></g><g style="animation-name: rfBack"><g fill="none" stroke="#5A7EDC" stroke-width="2.4" stroke-linecap="round"><path d="M275 430C312 410 312 196 292 186" stroke-dasharray="1 7"/></g></g><g class="coin" style="animation-name: mCoin; filter: drop-shadow(0 6px 14px rgba(60,45,30,.14))"><circle cx="286" cy="172" r="15" fill="#5A7EDC" stroke="#FFFFFF" stroke-width="2.5"/><text x="286" y="177.5" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">$</text></g><g style="animation-name: rfP3; filter: drop-shadow(0 6px 14px rgba(60,45,30,.14))"><rect x="7.0" y="558" width="288" height="36" rx="18" fill="#FFFFFF"/><circle cx="25.0" cy="576" r="4.5" fill="#5A7EDC"/><text x="37.0" y="580.5" font-size="13" font-weight="400" fill="#2B3245" text-anchor="start">Roundforest earns a commission</text><g transform="translate(261.0 567) scale(.74)" fill="none" stroke="#2B3245" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M15.5 8.5c-1-1.2-6.5-1.5-6.5 1 0 3 6.5 1.8 6.5 4.8 0 2.5-5.5 2.5-7 .7M12 5.5v13"/></g></g></svg></div><div class="rfw"><svg class="rf" viewBox="0 0 968 604" role="img" aria-label="How Roundforest earns: paid ads bring shoppers to its top 10 website, they buy on Amazon, and a commission comes back to Roundforest" font-family="Poppins, system-ui, sans-serif" style="display: block; width: 100%; height: auto; overflow: visible; stroke-dasharray: none">
+<g style="filter: drop-shadow(0 8px 18px rgba(60,45,30,.16))">
+<rect x="71" y="32" width="258" height="540" rx="46" fill="#0C0B0A" stroke="#A9A59E" stroke-width="3"></rect>
+<rect x="82" y="43" width="236" height="518" rx="36" fill="#FFFFFF"></rect>
+<rect x="67" y="150" width="3" height="26" rx="1.5" fill="#A9A59E"></rect><rect x="67" y="192" width="3" height="42" rx="1.5" fill="#A9A59E"></rect><rect x="330" y="196" width="3" height="60" rx="1.5" fill="#A9A59E"></rect>
+</g>
+<rect x="163" y="53" width="74" height="22" rx="11" fill="#0C0B0A"></rect>
+<text x="106" y="69" font-size="12" font-weight="600" fill="#0C0B0A">9:41</text>
+<g fill="#0C0B0A"><rect x="256" y="64" width="2.5" height="4" rx="1"></rect><rect x="260" y="62" width="2.5" height="6" rx="1"></rect><rect x="264" y="60" width="2.5" height="8" rx="1"></rect><rect x="268" y="58" width="2.5" height="10" rx="1"></rect><rect x="276" y="59" width="18" height="9" rx="2.5"></rect></g>
+<text x="200" y="107" font-size="22" font-weight="600" fill="#0C0B0A" text-anchor="middle">Google</text>
+<rect x="106" y="120" width="188" height="32" rx="16" fill="#FFFFFF" stroke="#7A736A"></rect>
+<text x="120" y="140.5" font-size="12" fill="#5A544C">Search terms</text>
+<g fill="none" stroke="#0C0B0A" stroke-width="1.8" stroke-linecap="round"><circle cx="274" cy="135" r="5.5"></circle><line x1="278" y1="139" x2="282" y2="143"></line></g>
+<text x="106" y="180" font-size="12" font-weight="600" fill="#0C0B0A">Competitor #1</text>
+<g fill="#DADADA"><rect x="106" y="190" width="188" height="9" rx="4.5"></rect><rect x="106" y="206" width="188" height="9" rx="4.5"></rect><rect x="106" y="222" width="96" height="9" rx="4.5"></rect></g>
+<text x="106" y="424" font-size="12" font-weight="600" fill="#0C0B0A">Competitor #2</text>
+<g fill="#DADADA"><rect x="106" y="436" width="188" height="9" rx="4.5"></rect><rect x="106" y="452" width="188" height="9" rx="4.5"></rect><rect x="106" y="468" width="96" height="9" rx="4.5"></rect></g>
+<rect x="158" y="547" width="84" height="4" rx="2" fill="#0C0B0A"></rect>
+<g style="animation-name: rfPop; filter: drop-shadow(0 8px 18px rgba(60,45,30,.16))">
+<rect x="16" y="244" width="368" height="142" rx="34" fill="#E2DED6" fill-opacity=".55" stroke="#D3CEC5" stroke-width="2"></rect>
+<rect x="26" y="254" width="348" height="122" rx="26" fill="#FFFFFF"></rect>
+<text x="76" y="286" font-size="12" fill="#5A544C">Sponsored</text>
+<circle cx="56" cy="306" r="9" fill="#5A7EDC"></circle>
+<text x="76" y="312" font-size="18" font-weight="600" fill="#0C0B0A">Our top 10 website</text>
+<rect x="76" y="328" width="256" height="10" rx="5" fill="#DADADA"></rect><rect x="76" y="347" width="140" height="10" rx="5" fill="#DADADA"></rect>
+</g>
+<path pathLength="1" d="M396 300C470 300 500 266 588 266" fill="none" stroke="#5A7EDC" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="1" style="animation-name: rfDraw"></path>
+<path d="M579 275L590 266L579 257" fill="none" stroke="#5A7EDC" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" style="animation-name: rfHead"></path>
+<g style="animation-name: rfP1; filter: drop-shadow(0 8px 18px rgba(60,45,30,.16))">
+<rect x="404" y="48" width="330" height="50" rx="25" fill="#FFFFFF"></rect>
+<circle cx="430" cy="73" r="6" fill="#5A7EDC"></circle>
+<text x="448" y="79" font-size="17" fill="#2B3245">Paid ads bring shoppers in</text>
+<g transform="translate(686 61)" fill="none" stroke="#2B3245" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 19l7-7 5 5 10-11"></path><path d="M17 6h7v7"></path></g>
+</g>
+<g style="animation-name: rfShop; filter: drop-shadow(0 8px 18px rgba(60,45,30,.16))">
+<rect x="604" y="196" width="296" height="196" rx="26" fill="#FFFFFF"></rect>
+<text x="628" y="232" font-size="18" font-weight="600" fill="#0C0B0A">Amazon</text>
+<rect x="628" y="250" width="88" height="88" rx="14" fill="#E2DED6"></rect>
+<path d="M652 302v-6a20 20 0 0 1 40 0v6" fill="none" stroke="#5A544C" stroke-width="5" stroke-linecap="round"></path><rect x="646" y="298" width="12" height="22" rx="6" fill="#5A544C"></rect><rect x="686" y="298" width="12" height="22" rx="6" fill="#5A544C"></rect>
+<g fill="#DADADA"><rect x="732" y="256" width="142" height="10" rx="5"></rect><rect x="732" y="275" width="142" height="10" rx="5"></rect><rect x="732" y="294" width="82" height="10" rx="5"></rect></g>
+<rect x="732" y="318" width="142" height="40" rx="20" fill="#0C0B0A"></rect>
+<text x="803" y="343" font-size="14" font-weight="600" fill="#FFFFFF" text-anchor="middle">Buy now</text>
+</g>
+<g style="animation-name: rfDone">
+<rect x="732" y="318" width="142" height="40" rx="20" fill="#2F7D5B"></rect>
+<path d="M752 338l5 5 9-10" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path>
+<text x="817" y="343" font-size="14" font-weight="600" fill="#FFFFFF" text-anchor="middle">Purchased</text>
+</g>
+<g style="animation-name: rfP2; filter: drop-shadow(0 8px 18px rgba(60,45,30,.16))">
+<rect x="608" y="120" width="292" height="50" rx="25" fill="#FFFFFF"></rect>
+<circle cx="634" cy="145" r="6" fill="#5A7EDC"></circle>
+<text x="652" y="151" font-size="17" fill="#2B3245">They buy on Amazon</text>
+<g transform="translate(852 133)" fill="none" stroke="#2B3245" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M1 3h4l3 13h12l3-9H6"></path><circle cx="10" cy="21" r="1.4"></circle><circle cx="18" cy="21" r="1.4"></circle></g>
+</g>
+<g style="animation-name: rfTap; opacity: 0"><path d="M838 340l0 26 7-6 5 11 6-3-5-10 9-1z" fill="#FFFFFF" stroke="#0C0B0A" stroke-width="1.8" stroke-linejoin="round"></path></g>
+<g style="animation-name: rfBack" fill="none" stroke="#5A7EDC" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M745 406C745 486 492 484 408 368" stroke-dasharray="1 9"></path><path d="M422 371L408 368L407 382"></path></g>
+<g class="coin" style="animation-name: rfCoin; filter: drop-shadow(0 8px 18px rgba(60,45,30,.16))"><circle cx="374" cy="336" r="21" fill="#5A7EDC" stroke="#FFFFFF" stroke-width="3"></circle><text x="374" y="343" font-size="20" font-weight="700" fill="#FFFFFF" text-anchor="middle">$</text></g>
+<g style="animation-name: rfP3; filter: drop-shadow(0 8px 18px rgba(60,45,30,.16))">
+<rect x="500" y="508" width="400" height="50" rx="25" fill="#FFFFFF"></rect>
+<circle cx="526" cy="533" r="6" fill="#5A7EDC"></circle>
+<text x="544" y="539" font-size="17" fill="#2B3245">Roundforest earns a commission</text>
+<g transform="translate(852 521)" fill="none" stroke="#2B3245" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M15.5 8.5c-1-1.2-6.5-1.5-6.5 1 0 3 6.5 1.8 6.5 4.8 0 2.5-5.5 2.5-7 .7M12 5.5v13"></path></g>
+</g>
+</svg></div></div>
+</div>
+</section>
 
-  <div id="lightbox" onclick="closeLightbox()" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(10,12,20,0.9);align-items:center;justify-content:center;padding:40px;cursor:zoom-out">
-    <img loading="lazy" decoding="async" id="lightbox-img" src="" alt="" style="max-width:95%;max-height:90%;object-fit:contain;border-radius:8px">
-    <span style="position:absolute;top:24px;right:32px;font-size:32px;line-height:1;color:#F5F3EF;cursor:pointer">×</span>
-  </div>
-  <script>
-    function openLightbox(src){var lb=document.getElementById('lightbox');document.getElementById('lightbox-img').src=src;lb.style.display='flex';document.body.style.overflow='hidden';}
-    function closeLightbox(){document.getElementById('lightbox').style.display='none';document.body.style.overflow='';}
-    document.addEventListener('keydown',function(e){if(e.key==='Escape')closeLightbox();});
-    function ppShow(n){
-      var root=document.getElementById('ppScroll');if(!root)return;
-      var prev=root.scrollTop;
-      root.querySelectorAll('.pp-state').forEach(function(e){e.hidden=true;});
-      var el=root.querySelector('.pp-state-'+n);if(!el)return;el.hidden=false;
-      if(n===1){
-        requestAnimationFrame(function(){
-          var hs=el.querySelector('.pp-hotspot');
-          if(hs){var rr=root.getBoundingClientRect(),hr=hs.getBoundingClientRect();
-            root.scrollTop+=(hr.top-rr.top)-root.clientHeight*0.30;}
-        });
-      } else { root.scrollTop=prev; }
-    }
-  </script>
+<section id="problem" style="scroll-margin-top: 96px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center">
+<div style="background: #E2DED6; border-radius: 999px; padding: 10px 24px; font-size: 16px; font-weight: 500; color: #5A544C">The problem</div>
+<h2 class="h2" style="margin: 0; max-width: 28em; font-size: 34px; letter-spacing: -.02em; line-height: 1.28; font-weight: 600">Low engagement was holding back our Google ranking.</h2>
+<p style="margin: 0; max-width: 640px; font-size: 17px; line-height: 1.7; color: #5A544C">To rank higher we needed more engagement on the page. But we could not harm click-out and conversion, the metrics that pay.</p>
+</div>
+<div class="pan" style="background: #E2DED6; border-radius: 28px; padding: 28px 100px; overflow: hidden">
+<div class="mob"><svg class="ac" viewBox="0 0 302 338" role="img" aria-label="Today, low engagement keeps our top 10 list low in Google results. The goal: more engagement lifts it to a higher ranking." font-family="Poppins, system-ui, sans-serif" style="display: block; width: 100%; height: auto; overflow: visible"><rect x="30" y="62" width="242" height="40" rx="12" fill="#F5F3EF" stroke="#D3CEC5" stroke-width="1.5"/><rect x="46" y="74" width="140" height="6" rx="3" fill="#D3CEC5"/><rect x="46" y="85" width="90" height="6" rx="3" fill="#D3CEC5"/><rect x="30" y="110" width="242" height="40" rx="12" fill="#F5F3EF" stroke="#D3CEC5" stroke-width="1.5"/><rect x="46" y="122" width="140" height="6" rx="3" fill="#D3CEC5"/><rect x="46" y="133" width="90" height="6" rx="3" fill="#D3CEC5"/><rect x="30" y="158" width="242" height="40" rx="12" fill="#F5F3EF" stroke="#D3CEC5" stroke-width="1.5"/><rect x="46" y="170" width="140" height="6" rx="3" fill="#D3CEC5"/><rect x="46" y="181" width="90" height="6" rx="3" fill="#D3CEC5"/><rect x="30" y="206" width="242" height="40" rx="12" fill="#F5F3EF" stroke="#D3CEC5" stroke-width="1.5"/><rect x="46" y="218" width="140" height="6" rx="3" fill="#D3CEC5"/><rect x="46" y="229" width="90" height="6" rx="3" fill="#D3CEC5"/><g style="animation-name: loOld"><rect x="30" y="206" width="242" height="40" rx="12" fill="#FFFFFF" stroke="#8F8880" stroke-width="2"/><circle cx="50" cy="226" r="5" fill="#8F8880"/><text x="63" y="231" font-size="14" font-weight="600" fill="#0C0B0A" text-anchor="start">Our top 10 list</text><g fill="none" stroke="#8F8880" stroke-width="1.75" stroke-linecap="round" stroke-dasharray="5 6"><path d="M68 20H24Q12 20 12 32V216Q12 226 20 226H26"/><path d="M276 226H280Q290 226 290 236V277Q290 289 278 289H238"/></g><path d="M22 221L27 226L22 231" fill="none" stroke="#8F8880" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M240 284L235 289L240 294" fill="none" stroke="#8F8880" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><rect x="71" y="1" width="160" height="38" rx="19" fill="#FFFFFF" stroke="#D3CEC5" stroke-width="1.5"/><text x="151" y="25" font-size="13.5" font-weight="600" fill="#0C0B0A" text-anchor="middle">Low engagement</text><rect x="71" y="270" width="160" height="38" rx="19" fill="#FFFFFF" stroke="#D3CEC5" stroke-width="1.5"/><text x="151" y="294" font-size="13.5" font-weight="600" fill="#0C0B0A" text-anchor="middle">Lower ranking</text><text x="151" y="332" font-size="12" font-weight="500" fill="#5A544C" text-anchor="middle">Today</text></g><g style="animation-name: loA"><rect x="30" y="62" width="242" height="40" rx="12" fill="#FFFFFF" stroke="#5A7EDC" stroke-width="2"/><circle cx="50" cy="82" r="5" fill="#5A7EDC"/><text x="63" y="87" font-size="14" font-weight="600" fill="#0C0B0A" text-anchor="start">Our top 10 list</text><text x="151" y="332" font-size="12" font-weight="500" fill="#5A544C" text-anchor="middle">The goal</text></g><g style="animation-name: loB"><g fill="none" stroke="#5A7EDC" stroke-width="1.75" stroke-linecap="round" stroke-dasharray="5 6"><path d="M68 20H24Q12 20 12 32V72Q12 82 20 82H26"/><path d="M276 82H280Q290 82 290 92V277Q290 289 278 289H238"/></g><path d="M22 77L27 82L22 87" fill="none" stroke="#5A7EDC" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M240 284L235 289L240 294" fill="none" stroke="#5A7EDC" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><rect x="71" y="1" width="160" height="38" rx="19" fill="#FFFFFF" stroke="#5A7EDC" stroke-width="2"/><text x="151" y="25" font-size="13.5" font-weight="600" fill="#0C0B0A" text-anchor="middle">More engagement</text></g><g style="animation-name: loC"><rect x="71" y="270" width="160" height="38" rx="19" fill="#FFFFFF" stroke="#5A7EDC" stroke-width="2"/><text x="151" y="294" font-size="13.5" font-weight="600" fill="#0C0B0A" text-anchor="middle">Higher ranking</text></g></svg></div><div class="acw"><div class="acs" style="position: relative">
+<svg class="ac" viewBox="0 14 968 360" role="img" aria-label="Today, low engagement keeps our top 10 list low in Google results. The goal: more engagement lifts it to a higher ranking." font-family="Poppins, system-ui, sans-serif" style="display: block; width: 100%; height: auto; overflow: visible">
+<rect x="330" y="30" width="308" height="62" rx="15" fill="#F5F3EF" stroke="#D3CEC5" stroke-width="1.5"></rect><rect x="352" y="50" width="190" height="9" rx="4.5" fill="#D3CEC5"></rect><rect x="352" y="66" width="120" height="9" rx="4.5" fill="#D3CEC5"></rect><rect x="330" y="106" width="308" height="62" rx="15" fill="#F5F3EF" stroke="#D3CEC5" stroke-width="1.5"></rect><rect x="352" y="126" width="190" height="9" rx="4.5" fill="#D3CEC5"></rect><rect x="352" y="142" width="120" height="9" rx="4.5" fill="#D3CEC5"></rect><rect x="330" y="182" width="308" height="62" rx="15" fill="#F5F3EF" stroke="#D3CEC5" stroke-width="1.5"></rect><rect x="352" y="202" width="190" height="9" rx="4.5" fill="#D3CEC5"></rect><rect x="352" y="218" width="120" height="9" rx="4.5" fill="#D3CEC5"></rect><rect x="330" y="258" width="308" height="62" rx="15" fill="#F5F3EF" stroke="#D3CEC5" stroke-width="1.5"></rect><rect x="352" y="278" width="190" height="9" rx="4.5" fill="#D3CEC5"></rect><rect x="352" y="294" width="120" height="9" rx="4.5" fill="#D3CEC5"></rect>
+<g style="animation-name: loOld; opacity: 0"><rect x="330" y="30" width="308" height="62" rx="15" fill="#F5F3EF" stroke="#D3CEC5" stroke-width="1.5"></rect><rect x="352" y="50" width="190" height="9" rx="4.5" fill="#D3CEC5"></rect><rect x="352" y="66" width="120" height="9" rx="4.5" fill="#D3CEC5"></rect><rect x="330" y="106" width="308" height="62" rx="15" fill="#F5F3EF" stroke="#D3CEC5" stroke-width="1.5"></rect><rect x="352" y="126" width="190" height="9" rx="4.5" fill="#D3CEC5"></rect><rect x="352" y="142" width="120" height="9" rx="4.5" fill="#D3CEC5"></rect><rect x="330" y="182" width="308" height="62" rx="15" fill="#F5F3EF" stroke="#D3CEC5" stroke-width="1.5"></rect><rect x="352" y="202" width="190" height="9" rx="4.5" fill="#D3CEC5"></rect><rect x="352" y="218" width="120" height="9" rx="4.5" fill="#D3CEC5"></rect><rect x="330" y="258" width="308" height="62" rx="15" fill="#FFFFFF" stroke="#8F8880" stroke-width="2"></rect><circle cx="358" cy="289" r="7" fill="#8F8880"></circle><text x="376" y="295" font-size="17" font-weight="600" fill="#0C0B0A" text-anchor="start">Our top 10 list</text><g fill="none" stroke="#8F8880" stroke-width="2" stroke-linecap="round" stroke-dasharray="7 7"><path d="M202 290H326"></path></g><g fill="none" stroke="#8F8880" stroke-width="2" stroke-linecap="round" stroke-dasharray="7 7"><path d="M642 290H752"></path></g><rect x="4" y="262" width="196" height="56" rx="28" fill="#FFFFFF" stroke="#D3CEC5" stroke-width="1.5"></rect><text x="102" y="296" font-size="16" font-weight="500" fill="#0C0B0A" text-anchor="middle">Low engagement</text><rect x="756" y="262" width="208" height="56" rx="28" fill="#FFFFFF" stroke="#D3CEC5" stroke-width="1.5"></rect><text x="860" y="296" font-size="16" font-weight="500" fill="#0C0B0A" text-anchor="middle">Lower ranking</text><text x="484" y="360" font-size="14" font-weight="400" fill="#5A544C" text-anchor="middle">Today</text></g>
+<g style="animation-name: loA"><rect x="330" y="30" width="308" height="62" rx="15" fill="#FFFFFF" stroke="#5A7EDC" stroke-width="2"></rect><circle cx="358" cy="61" r="7" fill="#5A7EDC"></circle><text x="376" y="67" font-size="17" font-weight="600" fill="#0C0B0A" text-anchor="start">Our top 10 list</text><rect x="330" y="106" width="308" height="62" rx="15" fill="#F5F3EF" stroke="#D3CEC5" stroke-width="1.5"></rect><rect x="352" y="126" width="190" height="9" rx="4.5" fill="#D3CEC5"></rect><rect x="352" y="142" width="120" height="9" rx="4.5" fill="#D3CEC5"></rect><rect x="330" y="182" width="308" height="62" rx="15" fill="#F5F3EF" stroke="#D3CEC5" stroke-width="1.5"></rect><rect x="352" y="202" width="190" height="9" rx="4.5" fill="#D3CEC5"></rect><rect x="352" y="218" width="120" height="9" rx="4.5" fill="#D3CEC5"></rect><rect x="330" y="258" width="308" height="62" rx="15" fill="#F5F3EF" stroke="#D3CEC5" stroke-width="1.5"></rect><rect x="352" y="278" width="190" height="9" rx="4.5" fill="#D3CEC5"></rect><rect x="352" y="294" width="120" height="9" rx="4.5" fill="#D3CEC5"></rect><text x="484" y="360" font-size="14" font-weight="400" fill="#5A544C" text-anchor="middle">The goal</text></g>
+<g style="animation-name: loB"><g fill="none" stroke="#5A7EDC" stroke-width="2" stroke-linecap="round" stroke-dasharray="7 7"><path d="M202 61H326"></path></g><g fill="none" stroke="#5A7EDC" stroke-width="2" stroke-linecap="round" stroke-dasharray="7 7"><path d="M642 61H752"></path></g><rect x="4" y="33" width="196" height="56" rx="28" fill="#FFFFFF" stroke="#5A7EDC" stroke-width="2"></rect><text x="102" y="67" font-size="16" font-weight="600" fill="#0C0B0A" text-anchor="middle">More engagement</text></g>
+<g style="animation-name: loC"><rect x="756" y="33" width="208" height="56" rx="28" fill="#FFFFFF" stroke="#5A7EDC" stroke-width="2"></rect><text x="860" y="67" font-size="16" font-weight="600" fill="#0C0B0A" text-anchor="middle">Higher ranking</text></g>
+</svg>
+</div></div>
+</div>
+</section>
+
+<section id="challenge" style="scroll-margin-top: 96px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center">
+<div style="background: #E2DED6; border-radius: 999px; padding: 10px 24px; font-size: 16px; font-weight: 500; color: #5A544C">The challenge</div>
+<h2 class="h2" style="margin: 0; max-width: 28em; font-size: 34px; letter-spacing: -.02em; line-height: 1.28; font-weight: 600">How do we get rushed shoppers to engage, and still buy?</h2>
+<p style="margin: 0; max-width: 640px; font-size: 17px; line-height: 1.7; color: #5A544C">They arrive with high intent and little patience. Anything heavy pulls them off task.</p>
+</div>
+<div class="pan stack" style="background: #E2DED6; border-radius: 28px; padding: 20px 20px 20px 44px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 44px; align-items: center">
+<div style="display: flex; flex-direction: column; align-items: flex-start; gap: 14px">
+<div style="background: #5A7EDC; border-radius: 999px; padding: 6px 16px; font-size: 14px; font-weight: 600; color: #FFFFFF">Main KPI</div>
+<div style="text-wrap: balance; font-size: 30px; font-weight: 600; letter-spacing: -.02em; line-height: 1.25; color: #0C0B0A">Raise engagement without hurting <span style="white-space: nowrap">click-out</span> and conversion</div>
+</div>
+<div data-ref="chartRef" style="background: #F5F3EF; border-radius: 20px; padding: 16px">
+<svg viewBox="0 0 560 176" fill="none" role="img" aria-label="The goal: engagement climbs while click-out and conversion stay stable" font-family="Poppins, system-ui, sans-serif" style="display: block; width: 100%; height: auto"><path d="M20 168H540" stroke="#D3CEC5" stroke-width="2" stroke-linecap="round"></path><path data-draw="200 1600" d="M24 130H536" stroke="#A9A59E" stroke-width="4" stroke-linecap="round"></path><path data-draw="500 2200" d="M24 112C120 108 190 100 270 82C360 62 440 40 530 26" stroke="#5A7EDC" stroke-width="4" stroke-linecap="round"></path><circle data-pop="2600" cx="530" cy="26" r="9" fill="#0C0B0A"></circle><g data-fade="2400"><text x="24" y="40" font-size="17" font-weight="600" fill="#2F56B8" text-anchor="start">Engagement goes up</text></g><g data-fade="1500"><text x="24" y="156" font-size="15" font-weight="500" fill="#5A544C" text-anchor="start">Click-out and conversion stay safe</text></g></svg>
+
+</div>
+</div>
+</section>
+
+<div data-ref="questionsRef" style="display: flex; flex-direction: column; gap: 12px">
+<div style="text-align: center; font-size: 16px; letter-spacing: -.01em; color: #2F56B8">The challenge came down to two questions</div>
+<svg class="side" viewBox="0 0 1160 48" fill="none" aria-hidden="true" style="display: block; width: 100%; height: auto; margin-bottom: -12px"><g stroke="#5A7EDC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M580 4V22"></path><path d="M284 48V36Q284 22 298 22H862Q876 22 876 36V48"></path></g></svg>
+<div class="stack" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px">
+<div style="display: flex; justify-content: center; padding: 0 12px; text-align: center"><div style="max-width: 420px; text-wrap: balance; font-size: 28px; font-weight: 300; letter-spacing: -.025em; line-height: 1.3; padding-top: 12px">How do we <strong style="font-weight: 600">help shoppers decide faster?</strong></div></div>
+<div style="display: flex; justify-content: center; padding: 0 12px; text-align: center"><div style="max-width: 420px; text-wrap: balance; font-size: 28px; font-weight: 300; letter-spacing: -.025em; line-height: 1.3; padding-top: 12px">How do we <strong style="font-weight: 600">protect the metrics that pay?</strong></div></div>
+</div>
+</div>
+
+<section id="research" style="scroll-margin-top: 96px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center">
+<div style="background: #E2DED6; border-radius: 999px; padding: 10px 24px; font-size: 16px; font-weight: 500; color: #5A544C">Research</div>
+<h2 class="h2" style="margin: 0; max-width: 28em; font-size: 34px; letter-spacing: -.02em; line-height: 1.28; font-weight: 600">Reading shopper behaviour before changing the page.</h2>
+<p style="margin: 0; max-width: 640px; font-size: 17px; line-height: 1.7; color: #5A544C">The research started with the data: what shoppers do on the list, and where the page slows them down.</p>
+</div>
+<div class="rs" style="position: relative; height: 950px">
+<div style="position: absolute; left: 260px; top: 0; width: 640px; height: 720px; box-sizing: border-box; border-radius: 24px; overflow: hidden; background-color: transparent; background-image: none"><div style="width: 330px; margin: 34px auto 0"><div style="position: relative"><img src="cs-media/fu-list-d396.webp" alt="The original list page" style="display: block; width: 100%; height: auto; aspect-ratio: 760 / 1547"><div style="position: absolute; left: 5.27%; top: 14.03%; width: 89.84%; height: 83.95%; overflow: hidden; border-radius: 0 0 10.67% 10.67% / 0 0 5.62% 5.62%; background: #FFFFFF"><img class="phs" src="cs-media/list-scroll-04b7.webp" alt="Scrolling through the ten products on the original list page" style="display: block; width: 100%; height: auto; aspect-ratio: 750 / 9904; will-change: transform"><div aria-hidden="true" style="position: absolute; left: 50%; bottom: 1.1%; width: 35.7%; height: 0.7%; transform: translateX(-50%); background: #000000; border-radius: 99px"></div></div></div></div></div>
+<svg class="side" viewBox="0 0 1160 700" fill="none" aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 1160px; height: 700px; pointer-events: none"><g stroke="#5A7EDC" stroke-width="2" stroke-linecap="round"><path d="M208 92H412"></path><circle cx="412" cy="92" r="4.5" fill="#5A7EDC" stroke="#FFFFFF" stroke-width="2"></circle><path d="M208 300H412"></path><circle cx="412" cy="300" r="4.5" fill="#5A7EDC" stroke="#FFFFFF" stroke-width="2"></circle><path d="M952 92H748"></path><circle cx="748" cy="92" r="4.5" fill="#5A7EDC" stroke="#FFFFFF" stroke-width="2"></circle><path d="M952 300H748"></path><circle cx="748" cy="300" r="4.5" fill="#5A7EDC" stroke="#FFFFFF" stroke-width="2"></circle></g></svg>
+<div style="position: absolute; left: 0; text-align: right; top: 79px; width: 196px">
+<div style="font-size: 16px; font-weight: 600; letter-spacing: -.01em; color: #2F56B8">Intent</div>
+<div style="text-wrap: balance; font-size: 15px; line-height: 1.5; color: #5A544C">Do shoppers arrive to browse, or to buy?</div>
+</div>
+<div style="position: absolute; left: 0; text-align: right; top: 287px; width: 196px">
+<div style="font-size: 16px; font-weight: 600; letter-spacing: -.01em; color: #2F56B8">Long lists</div>
+<div style="text-wrap: balance; font-size: 15px; line-height: 1.5; color: #5A544C">Can they find their match in ten products?</div>
+</div>
+<div style="position: absolute; right: 0; top: 79px; width: 196px">
+<div style="font-size: 16px; font-weight: 600; letter-spacing: -.01em; color: #2F56B8">Attention</div>
+<div style="text-wrap: balance; font-size: 15px; line-height: 1.5; color: #5A544C">Which elements help, and which distract?</div>
+</div>
+<div style="position: absolute; right: 0; top: 287px; width: 196px">
+<div style="font-size: 16px; font-weight: 600; letter-spacing: -.01em; color: #2F56B8">Scrolling</div>
+<div style="text-wrap: balance; font-size: 15px; line-height: 1.5; color: #5A544C">What do they see, and what do they pass?</div>
+</div>
+<div style="position: absolute; left: 24px; top: 740px; width: 316px; box-sizing: border-box; transform: rotate(-4deg); background: #FFFFFF; border-radius: 20px; padding: 20px 22px 22px; box-shadow: 0 24px 48px -20px rgba(60,45,30,.32), 0 2px 8px rgba(60,45,30,.06)">
+<div style="display: flex; align-items: center; gap: 12px">
+<div style="flex: none; width: 42px; height: 42px; border-radius: 50%; background: #2F7D5B; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20v-6M12 20V5M19 20v-9"></path></svg></div>
+<div style="line-height: 1.35"><div style="font-size: 16px; font-weight: 600">Data showed</div><div style="font-size: 13px; color: #6E675E">Intent</div></div>
+</div>
+<p style="margin: 12px 0 0; font-size: 16px; line-height: 1.5; color: #0C0B0A">Shoppers arrive ready to buy, but <strong style="font-weight: 600; color: #2F56B8">struggle to find their match</strong> in long lists.</p>
+</div>
+<div style="position: absolute; left: 422px; top: 758px; width: 316px; box-sizing: border-box; transform: rotate(1.5deg); background: #FFFFFF; border-radius: 20px; padding: 20px 22px 22px; box-shadow: 0 24px 48px -20px rgba(60,45,30,.32), 0 2px 8px rgba(60,45,30,.06)">
+<div style="display: flex; align-items: center; gap: 12px">
+<div style="flex: none; width: 42px; height: 42px; border-radius: 50%; background: #0C0B0A; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"></path><circle cx="12" cy="12" r="2.5"></circle></svg></div>
+<div style="line-height: 1.35"><div style="font-size: 16px; font-weight: 600">Usage patterns</div><div style="font-size: 13px; color: #6E675E">Attention</div></div>
+</div>
+<p style="margin: 12px 0 0; font-size: 16px; line-height: 1.5; color: #0C0B0A">Heavy elements <strong style="font-weight: 600; color: #2F56B8">pull shoppers off task</strong>, so every addition has to stay lean.</p>
+</div>
+<div style="position: absolute; right: 24px; top: 740px; width: 316px; box-sizing: border-box; transform: rotate(4deg); background: #FFFFFF; border-radius: 20px; padding: 20px 22px 22px; box-shadow: 0 24px 48px -20px rgba(60,45,30,.32), 0 2px 8px rgba(60,45,30,.06)">
+<div style="display: flex; align-items: center; gap: 12px">
+<div style="flex: none; width: 42px; height: 42px; border-radius: 50%; background: #6B5B95; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20v-6M12 20V5M19 20v-9"></path></svg></div>
+<div style="line-height: 1.35"><div style="font-size: 16px; font-weight: 600">User behavior</div><div style="font-size: 13px; color: #6E675E">Mobile</div></div>
+</div>
+<p style="margin: 12px 0 0; font-size: 16px; line-height: 1.5; color: #0C0B0A">Mobile shoppers <strong style="font-weight: 600; color: #2F56B8">scan fast</strong> and need patterns they already know.</p>
+</div>
+</div>
+</section>
+
+<section id="approach" style="scroll-margin-top: 96px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center">
+<div style="background: #E2DED6; border-radius: 999px; padding: 10px 24px; font-size: 16px; font-weight: 500; color: #5A544C">The approach</div>
+<h2 class="h2b" style="margin: 0; max-width: 15em; font-size: 60px; letter-spacing: -.035em; line-height: 1.1; font-weight: 600">Small tests, not one big redesign.</h2>
+<p style="margin: 0; max-width: 640px; font-size: 17px; line-height: 1.7; color: #5A544C">Three separate initiatives along the path to purchase. Each started from a hypothesis, and the live test decided if it stayed.</p>
+</div>
+<div class="pan" style="border-radius: 28px; padding: 40px; overflow: hidden; background-color: transparent; background-image: none">
+<div class="mob"><svg class="ac" viewBox="0 0 302 242" role="img" aria-label="How every test ran: observe, hypothesize, A/B test, then scale or drop" font-family="Poppins, system-ui, sans-serif" style="display: block; width: 100%; height: auto; overflow: visible"><rect x="61" y="1" width="180" height="42" rx="14" fill="#FFFFFF" stroke="#D3CEC5" stroke-width="1.5"/><text x="151" y="27.5" font-size="15" font-weight="600" fill="#0C0B0A" text-anchor="middle">Observe</text><g style="animation-name: mS1"><path d="M151 48V60" stroke="#5A7EDC" stroke-width="1.75" stroke-linecap="round"/><path d="M146 56L151 61L156 56" fill="none" stroke="#5A7EDC" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></g><rect x="61" y="67" width="180" height="42" rx="14" fill="#FFFFFF" stroke="#D3CEC5" stroke-width="1.5"/><text x="151" y="93.5" font-size="15" font-weight="600" fill="#0C0B0A" text-anchor="middle">Hypothesize</text><g style="animation-name: mS2"><path d="M151 114V126" stroke="#5A7EDC" stroke-width="1.75" stroke-linecap="round"/><path d="M146 122L151 127L156 122" fill="none" stroke="#5A7EDC" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></g><rect x="61" y="133" width="180" height="42" rx="14" fill="#FFFFFF" stroke="#5A7EDC" stroke-width="2"/><text x="151" y="159.5" font-size="15" font-weight="600" fill="#0C0B0A" text-anchor="middle">A/B test</text><g style="animation-name: mS3"><path d="M151 180V192" stroke="#5A7EDC" stroke-width="1.75" stroke-linecap="round"/><path d="M146 188L151 193L156 188" fill="none" stroke="#5A7EDC" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></g><rect x="61" y="199" width="180" height="42" rx="14" fill="#FFFFFF" stroke="#D3CEC5" stroke-width="1.5"/><text x="151" y="225.5" font-size="15" font-weight="600" fill="#0C0B0A" text-anchor="middle">Scale or drop</text></svg></div><div class="acw"><div class="acs" style="position: relative">
+<svg class="ac" viewBox="0 14 1000 92" role="img" aria-label="How every test ran: observe, hypothesize, A/B test, then scale or drop" font-family="Poppins, system-ui, sans-serif" style="display: block; width: 100%; height: auto; overflow: visible">
+<rect x="4" y="24" width="206" height="72" rx="18" fill="#FFFFFF" stroke="#D3CEC5" stroke-width="1.5"></rect><text x="107" y="66" font-size="19" font-weight="600" fill="#0C0B0A" text-anchor="middle">Observe</text><rect x="266" y="24" width="206" height="72" rx="18" fill="#FFFFFF" stroke="#D3CEC5" stroke-width="1.5"></rect><text x="369" y="66" font-size="19" font-weight="600" fill="#0C0B0A" text-anchor="middle">Hypothesize</text><rect x="528" y="24" width="206" height="72" rx="18" fill="#FFFFFF" stroke="#5A7EDC" stroke-width="2"></rect><text x="631" y="66" font-size="19" font-weight="600" fill="#0C0B0A" text-anchor="middle">A/B test</text><rect x="790" y="24" width="206" height="72" rx="18" fill="#FFFFFF" stroke="#D3CEC5" stroke-width="1.5"></rect><text x="893" y="66" font-size="19" font-weight="600" fill="#0C0B0A" text-anchor="middle">Scale or drop</text><g style="animation-name: loB"><g fill="none" stroke="#5A7EDC" stroke-width="2" stroke-linecap="round" stroke-dasharray="7 7"><path d="M218 60H252"></path></g><path d="M248 54L255 60L248 66" fill="none" stroke="#5A7EDC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></g><g style="animation-name: loB"><g fill="none" stroke="#5A7EDC" stroke-width="2" stroke-linecap="round" stroke-dasharray="7 7"><path d="M480 60H514"></path></g><path d="M510 54L517 60L510 66" fill="none" stroke="#5A7EDC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></g><g style="animation-name: loB"><g fill="none" stroke="#5A7EDC" stroke-width="2" stroke-linecap="round" stroke-dasharray="7 7"><path d="M742 60H776"></path></g><path d="M772 54L779 60L772 66" fill="none" stroke="#5A7EDC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></g>
+</svg>
+</div></div>
+</div>
+</section>
+
+<section id="solution" style="scroll-margin-top: 96px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center">
+<div style="background: #E2DED6; border-radius: 999px; padding: 10px 24px; font-size: 16px; font-weight: 500; color: #5A544C">The solution</div>
+<h2 class="h2" style="margin: 0; max-width: 28em; font-size: 34px; letter-spacing: -.02em; line-height: 1.28; font-weight: 600">Three initiatives, tested one by one.</h2>
+<p style="margin: 0; max-width: 660px; font-size: 17px; line-height: 1.7; color: #5A544C">Each one had its own hypothesis. The live A/B test decided whether to keep it or drop it.</p>
+</div>
+<div class="stack" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px">
+<div style="background: #E2DED6; border-radius: 28px; padding: 28px 28px 26px; display: flex; flex-direction: column; gap: 10px">
+<div style="margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; font-size: 14px; font-weight: 500"><span style="width: 34px; height: 34px; border-radius: 50%; background: #5A7EDC; color: #FFFFFF; font-size: 16px; font-weight: 600; display: grid; place-items: center">1</span><span style="color: #5A544C">List page</span></div>
+<h3 style="margin: 0; font-size: 21px; font-weight: 600; letter-spacing: -.015em; line-height: 1.25">"Narrow down" chips</h3>
+<p style="margin: 0 0 auto; font-size: 15px; line-height: 1.65; color: #5A544C">Quick filters that help shoppers find their match.</p>
+<div style="margin-top: 10px; border-top: 1px solid #C9C3B8; padding-top: 16px"><div style="display: flex; align-items: flex-start; gap: 10px; font-size: 15px; font-weight: 500; line-height: 1.5; color: #20664A"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 1px"><circle cx="12" cy="12" r="9.5"></circle><path d="M7.8 12.4l2.9 2.9 5.6-6"></path></svg><p style="margin: 0; min-width: 0">Kept: +5% engagement</p></div></div>
+</div>
+<div style="background: #E2DED6; border-radius: 28px; padding: 28px 28px 26px; display: flex; flex-direction: column; gap: 10px">
+<div style="margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; font-size: 14px; font-weight: 500"><span style="width: 34px; height: 34px; border-radius: 50%; background: #5A7EDC; color: #FFFFFF; font-size: 16px; font-weight: 600; display: grid; place-items: center">2</span><span style="color: #5A544C">Product page</span></div>
+<h3 style="margin: 0; font-size: 21px; font-weight: 600; letter-spacing: -.015em; line-height: 1.25">A page that continues the list</h3>
+<p style="margin: 0 0 auto; font-size: 15px; line-height: 1.65; color: #5A544C">The same patterns, for a decision with more confidence.</p>
+<div style="margin-top: 10px; border-top: 1px solid #C9C3B8; padding-top: 16px"><div style="display: flex; align-items: flex-start; gap: 10px; font-size: 15px; font-weight: 500; line-height: 1.5; color: #8A5A08"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 1px"><circle cx="12" cy="12" r="9.5"></circle><path d="M7.5 12h9"></path></svg><p style="margin: 0; min-width: 0">Partly worked: only for shoppers who research</p></div></div>
+</div>
+<div style="background: #E2DED6; border-radius: 28px; padding: 28px 28px 26px; display: flex; flex-direction: column; gap: 10px">
+<div style="margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; font-size: 14px; font-weight: 500"><span style="width: 34px; height: 34px; border-radius: 50%; background: #5A7EDC; color: #FFFFFF; font-size: 16px; font-weight: 600; display: grid; place-items: center">3</span><span style="color: #5A544C">List page</span></div>
+<h3 style="margin: 0; font-size: 21px; font-weight: 600; letter-spacing: -.015em; line-height: 1.25">Richer product cards</h3>
+<p style="margin: 0 0 auto; font-size: 15px; line-height: 1.65; color: #5A544C">More specs on the card, to support the decision.</p>
+<div style="margin-top: 10px; border-top: 1px solid #C9C3B8; padding-top: 16px"><div style="display: flex; align-items: flex-start; gap: 10px; font-size: 15px; font-weight: 500; line-height: 1.5; color: #C2240F"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 1px"><circle cx="12" cy="12" r="9.5"></circle><path d="M8.7 8.7l6.6 6.6M15.3 8.7l-6.6 6.6"></path></svg><p style="margin: 0; min-width: 0">Dropped: it hurt click-out</p></div></div>
+</div>
+</div>
+</section>
+
+<section id="initiative-1" style="scroll-margin-top: 96px; display: flex; flex-direction: column; gap: 56px">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center">
+<div style="background: #E2DED6; border-radius: 999px; padding: 10px 24px; font-size: 16px; font-weight: 500; color: #5A544C">Initiative 1 of 3 · List page</div>
+<h2 class="h2" style="margin: 0; max-width: 28em; font-size: 34px; letter-spacing: -.02em; line-height: 1.28; font-weight: 600">"Narrow down" chips that help shoppers decide.</h2>
+<p style="margin: 0; max-width: 660px; font-size: 17px; line-height: 1.7; color: #5A544C"><strong style="font-weight: 600; color: #0C0B0A">Hypothesis:</strong> quick filters will raise engagement and speed up the buying decision. It took three rounds of A/B tests to get them right.</p>
+</div>
+<div class="stack" style="display: grid; grid-template-columns: 400px minmax(0, 1fr); gap: 56px; align-items: center">
+<div style="min-width: 0; display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; align-items: center; gap: 12px"><span style="font-size: 15px; font-weight: 500; color: #6E675E">A/B test 1</span></div>
+<h3 style="margin: 0; font-size: 26px; font-weight: 600; letter-spacing: -.02em; line-height: 1.25">Do shoppers want filters at all?</h3>
+<div style="display: flex; flex-direction: column; gap: 8px"><div style="font-size: 14px; font-weight: 600; color: #2F56B8">Design decision</div><p style="margin: 0; font-size: 16px; line-height: 1.65; color: #5A544C">A simple row of chips above the first product. Two variants tested the copy and the interaction against the original page.</p></div>
+<div style="border-top: 1px solid #D3CEC5; padding-top: 18px; display: flex; flex-direction: column; gap: 8px"><div style="font-size: 14px; font-weight: 600; color: #2F56B8">Result</div><div style="display: flex; align-items: flex-start; gap: 10px; font-size: 16px; font-weight: 500; line-height: 1.5; color: #C2240F"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 1px"><circle cx="12" cy="12" r="9.5"></circle><path d="M8.7 8.7l6.6 6.6M15.3 8.7l-6.6 6.6"></path></svg><p style="margin: 0; min-width: 0">Shoppers showed interest, but the chips weren't visible or inviting enough.</p></div></div>
+</div>
+<div style="position: relative; min-width: 0; padding: 0; box-sizing: border-box; display: flex; justify-content: center; align-items: flex-start; gap: 36px">
+<div style="flex: 0 1 270px; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 18px"><div style="font-size: 15px; font-weight: 500; color: #0C0B0A; text-align: center; min-height: 24px">Before a tap</div><img src="cs-media/f1-1-ccad.webp" alt="List page with gray filter chips above the first product" style="display: block; width: 100%; height: auto; aspect-ratio: 508 / 1026"></div><div style="flex: 0 1 270px; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 18px"><div style="font-size: 15px; font-weight: 500; color: #0C0B0A; text-align: center; min-height: 24px">After a tap</div><img src="cs-media/f1-2-e8d4.webp" alt="The same page after tapping Battery Life, which turns green" style="display: block; width: 100%; height: auto; aspect-ratio: 508 / 1026"></div>
+</div>
+</div>
+<div class="stack" style="margin-top: 40px; display: grid; grid-template-columns: 400px minmax(0, 1fr); gap: 56px; align-items: center">
+<div style="min-width: 0; display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; align-items: center; gap: 12px"><span style="font-size: 15px; font-weight: 500; color: #6E675E">A/B test 2</span><span style="background: #5A7EDC; color: #FFFFFF; border-radius: 999px; padding: 2px 12px; font-size: 13px; font-weight: 600">Key result</span></div>
+<h3 style="margin: 0; font-size: 26px; font-weight: 600; letter-spacing: -.02em; line-height: 1.25">Make the chips visible, without distracting.</h3>
+<div style="display: flex; flex-direction: column; gap: 8px"><div style="font-size: 14px; font-weight: 600; color: #2F56B8">Design decision</div><ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px"><li style="display: flex; gap: 10px; font-size: 16px; line-height: 1.55; color: #5A544C"><span aria-hidden="true">-</span><span><strong style="font-weight: 600; color: #0C0B0A">Higher contrast,</strong> so the chips look clickable.</span></li><li style="display: flex; gap: 10px; font-size: 16px; line-height: 1.55; color: #5A544C"><span aria-hidden="true">-</span><span><strong style="font-weight: 600; color: #0C0B0A">Less copy,</strong> so they don't pull shoppers off task.</span></li><li style="display: flex; gap: 10px; font-size: 16px; line-height: 1.55; color: #5A544C"><span aria-hidden="true">-</span><span><strong style="font-weight: 600; color: #0C0B0A">Sticky while scrolling,</strong> because shoppers scrolled right past them.</span></li></ul></div>
+<div style="border-top: 1px solid #D3CEC5; padding-top: 18px; display: flex; flex-direction: column; gap: 8px"><div style="font-size: 14px; font-weight: 600; color: #2F56B8">Result</div><div style="display: flex; align-items: flex-start; gap: 10px; font-size: 16px; font-weight: 500; line-height: 1.5; color: #20664A"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 1px"><circle cx="12" cy="12" r="9.5"></circle><path d="M7.8 12.4l2.9 2.9 5.6-6"></path></svg><p style="margin: 0; min-width: 0">+5% engagement, statistically significant.</p></div></div>
+</div>
+<div style="position: relative; min-width: 0; padding: 0; box-sizing: border-box; display: flex; justify-content: center; align-items: flex-start; gap: 36px">
+<div style="position: relative; width: 320px; max-width: 100%"><img src="cs-media/f2-frame-f8ad.webp" alt="The list page on a phone" style="display: block; width: 100%; height: auto; aspect-ratio: 900 / 1852"><div style="position: absolute; left: 5.09%; top: 15.08%; width: 90.91%; height: 82.92%; overflow: hidden; border-radius: 0 0 10.67% 10.67% / 0 0 5.68% 5.68%; background: #FFFFFF"><video data-ref="loopVideo" src="cs-media/sticky-d2fd.mp4" poster="cs-media/f-sticky-p-fef1.webp" autoplay muted loop playsinline aria-label="The filter chips stay at the top while the list scrolls" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: top"></video><div aria-hidden="true" style="position: absolute; left: 50%; bottom: 1.1%; width: 35.7%; height: 0.7%; transform: translateX(-50%); background: #000000; border-radius: 99px"></div></div></div>
+</div>
+</div>
+<div class="stack" style="margin-top: 40px; display: grid; grid-template-columns: 400px minmax(0, 1fr); gap: 56px; align-items: center">
+<div style="min-width: 0; display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; align-items: center; gap: 12px"><span style="font-size: 15px; font-weight: 500; color: #6E675E">A/B test 3</span></div>
+<h3 style="margin: 0; font-size: 26px; font-weight: 600; letter-spacing: -.02em; line-height: 1.25">Start with a smart default.</h3>
+<div style="display: flex; flex-direction: column; gap: 8px"><div style="font-size: 14px; font-weight: 600; color: #2F56B8">Design decision</div><p style="margin: 0; font-size: 16px; line-height: 1.65; color: #5A544C">One chip is already selected when the page loads. It shows that the chips are interactive and gives shoppers a starting point.</p></div>
+<div style="border-top: 1px solid #D3CEC5; padding-top: 18px; display: flex; flex-direction: column; gap: 8px"><div style="font-size: 14px; font-weight: 600; color: #2F56B8">Result</div><div style="display: flex; align-items: flex-start; gap: 10px; font-size: 16px; font-weight: 500; line-height: 1.5; color: #20664A"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 1px"><circle cx="12" cy="12" r="9.5"></circle><path d="M7.8 12.4l2.9 2.9 5.6-6"></path></svg><p style="margin: 0; min-width: 0">Engagement improved further.</p></div></div>
+</div>
+<div style="position: relative; min-width: 0; padding: 0; box-sizing: border-box; display: flex; justify-content: center; align-items: flex-start; gap: 36px">
+<div style="width: 100%"><div style="position: relative"><div style="border-radius: 22px; overflow: hidden; box-shadow: 0 24px 60px -20px rgba(60,45,30,.35)"><img src="cs-media/f-chips-cd7a.webp" alt="Close-up of the filter chips. Top Rated is already selected" style="display: block; width: 100%; height: auto; aspect-ratio: 1116 / 412"></div><svg viewBox="0 0 1116 412" fill="none" aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 100%; height: auto; overflow: visible"><g stroke="#5A7EDC" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><rect x="28" y="224" width="336" height="130" rx="65"></rect><path d="M330 530C230 530 190 470 194 384"></path><path d="M162 418L194 382L230 414"></path></g></svg></div><div style="margin: 38px 0 0 30%; width: fit-content; transform: rotate(-2deg); background: #FFFFFF; border-radius: 16px; padding: 14px 22px; font-size: 17px; font-weight: 600; white-space: nowrap; box-shadow: 0 24px 48px -20px rgba(60,45,30,.45), 0 2px 8px rgba(60,45,30,.1)">Selected by default</div></div>
+</div>
+</div>
+</section>
+
+<section id="initiative-2" style="scroll-margin-top: 96px; display: flex; flex-direction: column; gap: 56px">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center">
+<div style="background: #E2DED6; border-radius: 999px; padding: 10px 24px; font-size: 16px; font-weight: 500; color: #5A544C">Initiative 2 of 3 · Product page</div>
+<h2 class="h2" style="margin: 0; max-width: 28em; font-size: 34px; letter-spacing: -.02em; line-height: 1.28; font-weight: 600">A product page that continues the list.</h2>
+<p style="margin: 0; max-width: 660px; font-size: 17px; line-height: 1.7; color: #5A544C"><strong style="font-weight: 600; color: #0C0B0A">Hypothesis:</strong> for mobile shoppers who scan fast, familiar patterns and less density will lead to more confident click-outs.</p>
+</div>
+<div class="stack" style="display: grid; grid-template-columns: 400px minmax(0, 1fr); gap: 56px; align-items: center">
+<div style="min-width: 0; display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; flex-direction: column; gap: 8px"><div style="font-size: 14px; font-weight: 600; color: #2F56B8">Design decision</div><ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px"><li style="display: flex; gap: 10px; font-size: 16px; line-height: 1.55; color: #5A544C"><span aria-hidden="true">-</span><span><strong style="font-weight: 600; color: #0C0B0A">Same patterns as the list:</strong> winner tag, score and green button, so the whole path feels like one flow.</span></li><li style="display: flex; gap: 10px; font-size: 16px; line-height: 1.55; color: #5A544C"><span aria-hidden="true">-</span><span><strong style="font-weight: 600; color: #0C0B0A">Short, separate blocks,</strong> so shoppers can scan before they leave for Amazon.</span></li></ul></div>
+<div style="border-top: 1px solid #D3CEC5; padding-top: 18px; display: flex; flex-direction: column; gap: 8px"><div style="font-size: 14px; font-weight: 600; color: #2F56B8">Result</div><div style="display: flex; align-items: flex-start; gap: 10px; font-size: 16px; font-weight: 500; line-height: 1.5; color: #8A5A08"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 1px"><circle cx="12" cy="12" r="9.5"></circle><path d="M7.5 12h9"></path></svg><p style="margin: 0; min-width: 0">Partly worked. Few shoppers scrolled the page, but the ones who did went on to buy.</p></div><p style="margin: 0; font-size: 16px; line-height: 1.65; color: #5A544C">It fits people who research first, not quick deciders.</p></div>
+</div>
+<div style="position: relative; min-width: 0; padding: 0; box-sizing: border-box; display: flex; justify-content: center; align-items: flex-start; gap: 36px">
+<div style="flex: 0 1 285px; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 18px"><div style="font-size: 15px; font-weight: 500; color: #0C0B0A; text-align: center; min-height: 24px">Top 10 list</div><img src="cs-media/f-pp1-bb40.webp" alt="The top 10 list page" style="display: block; width: 100%; height: auto; aspect-ratio: 830 / 1695"></div><div style="flex: 0 1 285px; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 18px"><div style="font-size: 15px; font-weight: 500; color: #0C0B0A; text-align: center; min-height: 24px">Product page</div><div style="position: relative; width: 100%"><img src="cs-media/f-pp2-aef9.webp" alt="The product page on a phone" style="display: block; width: 100%; height: auto; aspect-ratio: 830 / 1695"><div style="position: absolute; left: 5.06%; top: 8.32%; width: 89.88%; height: 89.44%; overflow: hidden; border-radius: 0 0 10.67% 10.67% / 0 0 5.25% 5.25%; background: #FFFFFF"><img class="ppg" src="cs-media/f-ppage-5590.webp" alt="Scrolling through the mobile product page" style="display: block; width: 100%; height: auto; aspect-ratio: 750 / 6330; will-change: transform"><div aria-hidden="true" style="position: absolute; left: 50%; bottom: 1.1%; width: 35.7%; height: 0.7%; transform: translateX(-50%); background: #000000; border-radius: 99px"></div></div></div></div>
+</div>
+</div>
+</section>
+
+<section id="initiative-3" style="scroll-margin-top: 96px; display: flex; flex-direction: column; gap: 56px">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center">
+<div style="background: #E2DED6; border-radius: 999px; padding: 10px 24px; font-size: 16px; font-weight: 500; color: #5A544C">Initiative 3 of 3 · List page</div>
+<h2 class="h2" style="margin: 0; max-width: 28em; font-size: 34px; letter-spacing: -.02em; line-height: 1.28; font-weight: 600">Richer product cards that did not make it.</h2>
+<p style="margin: 0; max-width: 660px; font-size: 17px; line-height: 1.7; color: #5A544C"><strong style="font-weight: 600; color: #0C0B0A">Hypothesis:</strong> more specs and interactive elements will support a more confident decision, especially for older, less digital shoppers.</p>
+</div>
+<div class="stack" style="display: grid; grid-template-columns: 400px minmax(0, 1fr); gap: 56px; align-items: center">
+<div style="min-width: 0; display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; flex-direction: column; gap: 8px"><div style="font-size: 14px; font-weight: 600; color: #2F56B8">Design decision</div><ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px"><li style="display: flex; gap: 10px; font-size: 16px; line-height: 1.55; color: #5A544C"><span aria-hidden="true">-</span><span><strong style="font-weight: 600; color: #0C0B0A">Specs open on the card,</strong> for shoppers who want more explicit detail.</span></li><li style="display: flex; gap: 10px; font-size: 16px; line-height: 1.55; color: #5A544C"><span aria-hidden="true">-</span><span><strong style="font-weight: 600; color: #0C0B0A">High contrast and clear borders,</strong> so every part is easy to read and separate.</span></li></ul></div>
+<div style="border-top: 1px solid #D3CEC5; padding-top: 18px; display: flex; flex-direction: column; gap: 8px"><div style="font-size: 14px; font-weight: 600; color: #2F56B8">Result</div><div style="display: flex; align-items: flex-start; gap: 10px; font-size: 16px; font-weight: 500; line-height: 1.5; color: #C2240F"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 1px"><circle cx="12" cy="12" r="9.5"></circle><path d="M8.7 8.7l6.6 6.6M15.3 8.7l-6.6 6.6"></path></svg><p style="margin: 0; min-width: 0">Shoppers used the new elements, but the density hurt click-out. We did not roll it out.</p></div></div>
+</div>
+<div style="position: relative; min-width: 0; padding: 0; box-sizing: border-box; display: flex; justify-content: center; align-items: flex-start; gap: 36px">
+<div style="flex: 0 1 285px; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 18px"><div style="font-size: 15px; font-weight: 500; color: #0C0B0A; text-align: center; min-height: 24px">Before</div><img src="cs-media/f3-1-8967.webp" alt="The original product card" style="display: block; width: 100%; height: auto; aspect-ratio: 682 / 1867"></div><div style="flex: 0 1 285px; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 18px"><div style="font-size: 15px; font-weight: 500; color: #0C0B0A; text-align: center; min-height: 24px">Richer card</div><img src="cs-media/f3-2-7f53.webp" alt="The richer product card with open specs and key features" style="display: block; width: 100%; height: auto; aspect-ratio: 682 / 1871"></div>
+</div>
+</div>
+</section>
+
+<section id="insight" style="scroll-margin-top: 96px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center">
+<div style="background: #E2DED6; border-radius: 999px; padding: 10px 24px; font-size: 16px; font-weight: 500; color: #5A544C">Key insight</div>
+<h2 class="h2b" style="margin: 0; max-width: 15em; font-size: 60px; letter-spacing: -.035em; line-height: 1.1; font-weight: 600">For shoppers ready to buy, clarity beats more features.</h2>
+<p style="margin: 0; max-width: 640px; font-size: 17px; line-height: 1.7; color: #5A544C">Just having filters made the list feel more credible, and that made shoppers more likely to buy.</p>
+</div>
+</section>
+
+<section id="impact" style="scroll-margin-top: 96px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center">
+<div style="background: #E2DED6; border-radius: 999px; padding: 10px 24px; font-size: 16px; font-weight: 500; color: #5A544C">Impact</div>
+<h2 class="h2" style="margin: 0; max-width: 28em; font-size: 34px; letter-spacing: -.02em; line-height: 1.28; font-weight: 600">Small changes, multiplied by millions of sessions.</h2>
+</div>
+<div class="stack" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px">
+<div style="border-top: 1px solid #D3CEC5; padding-top: 28px; text-align: center">
+<div style="font-size: 88px; font-weight: 600; letter-spacing: -.05em; line-height: 1">+5%</div>
+<div style="margin-top: 14px; font-size: 16px; color: #5A544C">engagement, statistically significant</div>
+</div>
+<div style="border-top: 1px solid #D3CEC5; padding-top: 28px; text-align: center">
+<div style="font-size: 88px; font-weight: 600; letter-spacing: -.05em; line-height: 1">+2%</div>
+<div style="margin-top: 14px; font-size: 16px; color: #5A544C">earnings per user</div>
+</div>
+<div style="border-top: 1px solid #D3CEC5; padding-top: 28px; text-align: center">
+<div style="font-size: 88px; font-weight: 600; letter-spacing: -.05em; line-height: 1">2–5%</div>
+<div style="margin-top: 14px; font-size: 16px; color: #5A544C">uplift in conversion metrics</div>
+</div>
+</div>
+</section>
+
+</main>
+
+<div style="height: 86px"></div>
+<nav class="stack" aria-label="More case studies" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<a href="copycat-v2.html" style="background: #E2DED6; border-radius: 28px; padding: 26px; display: flex; flex-direction: column; gap: 6px; text-decoration: none">
+<span style="font-size: 13px; color: #6E675E">← Previous</span>
+<span style="font-size: 20px; font-weight: 600; color: #0C0B0A">CopyCat</span>
+<span style="font-size: 14px; color: #5A544C">Internal AI platform</span>
+</a>
+<a href="seller-platform.html" style="background: #E2DED6; border-radius: 28px; padding: 26px; display: flex; flex-direction: column; gap: 6px; text-decoration: none">
+<span style="font-size: 13px; color: #6E675E">Next →</span>
+<span style="font-size: 20px; font-weight: 600; color: #0C0B0A">Seller Platform</span>
+<span style="font-size: 14px; color: #5A544C">Product Design · SaaS · B2B</span>
+</a>
+</nav>
+</div>
+</div>
 <script>
-  (function () {
-    var nav = document.querySelector('.glass-nav');
-    if (!nav) return;
-    var lastY = window.pageYOffset;
-    window.addEventListener('scroll', function () {
-      var y = window.pageYOffset;
-      if (y > lastY && y > 120) {
-        nav.classList.add('nav-hidden');
-      } else {
-        nav.classList.remove('nav-hidden');
-      }
-      lastY = y;
-    }, { passive: true });
-  })();
+class DCLogic { setState(s) { Object.assign(this.state, typeof s === 'function' ? s(this.state) : s); } }
+class Component extends DCLogic {
+  state = { contactOpen: false };
+  // Plays an entrance each time the element scrolls into view. Without motion the finished state shows.
+  onScroll(build, ratio) {
+    let io = null, anims = [];
+    return (el) => {
+      if (io) { io.disconnect(); io = null; anims.forEach((a) => a.cancel()); anims = []; }
+      if (!el || !el.animate || !window.IntersectionObserver) return;
+      if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      let played = false;
+      const reset = () => {
+        anims.forEach((a) => a.cancel());
+        anims = build(el);
+        anims.forEach((a) => { a.pause(); a.currentTime = 0; });
+        played = false;
+      };
+      io = new IntersectionObserver((list) => {
+        const e = list[list.length - 1];
+        if (!e.isIntersecting) { reset(); return; }
+        if (!anims.length) reset();
+        if (!played && e.intersectionRatio >= ratio) { played = true; anims.forEach((a) => a.play()); }
+      }, { threshold: [0, ratio] });
+      io.observe(el);
+    };
+  }
+  draw(path, duration, delay, easing) {
+    const L = path.getTotalLength();
+    return path.animate([{ strokeDasharray: L + ' ' + L, strokeDashoffset: L }, { strokeDasharray: L + ' ' + L, strokeDashoffset: 0 }], { duration, delay, easing, fill: 'backwards' });
+  }
+  loopVideo = (el) => {
+    if (!el) return;
+    el.muted = true;
+    el.defaultMuted = true;
+    el.loop = true;
+    el.playsInline = true;
+    const go = () => { const p = el.play(); if (p && p.catch) p.catch(() => {}); };
+    el.onended = () => { el.currentTime = 0; go(); };
+    el.oncanplay = () => { el.oncanplay = null; go(); };
+    if (el.readyState >= 3) go();
+  };
+  // data-draw="delay duration", data-grow, data-pop and data-fade="delay" (ms) animate the chart on entry.
+  chartRef = this.onScroll((el) => {
+    const all = (k) => [...el.querySelectorAll('[data-' + k + ']')].map((n) => [n, ...n.getAttribute('data-' + k).split(' ').map(Number)]);
+    const box = (n, o) => { n.style.transformBox = 'fill-box'; n.style.transformOrigin = o; };
+    const out = all('draw').map(([n, at, d]) => this.draw(n, d, at, 'cubic-bezier(.37,0,.63,1)'));
+    all('grow').forEach(([n, at]) => { box(n, 'center bottom'); out.push(n.animate([{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 900, delay: at, easing: 'cubic-bezier(.22,.8,.3,1)', fill: 'backwards' })); });
+    all('pop').forEach(([n, at]) => { box(n, 'center'); out.push(n.animate([{ transform: 'scale(0)' }, { transform: 'scale(1.15)', offset: 0.6 }, { transform: 'scale(1)' }], { duration: 420, delay: at, easing: 'ease-out', fill: 'backwards' })); });
+    all('fade').forEach(([n, at]) => out.push(n.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 400, delay: at, easing: 'ease-out', fill: 'backwards' })));
+    return out;
+  }, 0.5);
+  questionsRef = this.onScroll((el) => {
+    const [title, bracket, grid] = el.children;
+    const rise = (n, delay) => n.animate([{ opacity: 0, transform: 'translateY(28px)' }, { opacity: 1, transform: 'none' }], { duration: 800, delay, easing: 'cubic-bezier(.22,.8,.3,1)', fill: 'backwards' });
+    const out = [rise(title, 0)];
+    bracket.querySelectorAll('path').forEach((p, i) => out.push(this.draw(p, i ? 700 : 250, i ? 600 : 350, 'ease-in-out')));
+    [...grid.children].forEach((q, i) => out.push(rise(q, 900 + i * 350)));
+    return out;
+  }, 0.97);
+  renderVals() {
+    return {
+      contactOpen: this.state.contactOpen,
+      chartRef: this.chartRef,
+      questionsRef: this.questionsRef,
+      loopVideo: this.loopVideo,
+      toggleContact: () => this.setState({ contactOpen: !this.state.contactOpen })
+    };
+  }
+}
+const page = new Component();
+const vals = page.renderVals();
+document.querySelectorAll('[data-ref]').forEach((el) => { const f = vals[el.dataset.ref]; if (typeof f === 'function') f(el); });
+const btn = document.querySelector('[data-contact]'), panel = document.querySelector('[data-contact-panel]');
+if (btn && panel) btn.addEventListener('click', () => { panel.hidden = !panel.hidden; btn.setAttribute('aria-expanded', String(!panel.hidden)); });
+if (btn && panel) {
+  const close = () => { panel.hidden = true; btn.setAttribute('aria-expanded', 'false'); };
+  document.addEventListener('click', (e) => { if (!panel.contains(e.target) && !btn.contains(e.target)) close(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+  panel.querySelectorAll('[data-copy]').forEach((el) => el.addEventListener('click', () => {
+    const hint = el.querySelector('[data-hint]'), text = hint.textContent;
+    navigator.clipboard.writeText(el.dataset.copy).then(() => { hint.textContent = 'Copied'; setTimeout(() => { hint.textContent = text; }, 1400); }).catch(() => {});
+  }));
+}
+const phone = matchMedia('(max-width: 700px)');
+
+// Phones: tap a screen to see it large, then drag to look around
+const view = document.createElement('div');
+view.className = 'zoomView';
+view.innerHTML = '<button type="button" aria-label="Close">&times;</button><div></div>';
+document.body.append(view);
+const closeView = () => { view.classList.remove('open'); view.lastChild.textContent = ''; document.documentElement.style.overflow = ''; };
+view.firstChild.addEventListener('click', closeView);
+addEventListener('keydown', (e) => { if (e.key === 'Escape') closeView(); });
+const wide = (el) => { const w = el.naturalWidth || el.videoWidth, h = el.naturalHeight || el.videoHeight; return w > 700 && w / h > 1.15 && el.getBoundingClientRect().width > 240; };
+document.querySelectorAll('main img, main video').forEach((el) => {
+  el.addEventListener('click', () => {
+    if (!phone.matches || !wide(el)) return;
+    const big = el.cloneNode(true), box = view.lastChild;
+    big.removeAttribute('data-ref'); big.removeAttribute('class');
+    const ratio = (el.naturalWidth || el.videoWidth) / (el.naturalHeight || el.videoHeight);
+    big.style.cssText = `width:${Math.round(Math.min((innerHeight - 90) * ratio, innerWidth * 2.6))}px`;
+    box.replaceChildren(big); view.classList.add('open'); document.documentElement.style.overflow = 'hidden';
+    if (big.play) { big.muted = true; big.currentTime = el.currentTime; big.play().catch(() => {}); }
+    box.scrollLeft = (box.scrollWidth - box.clientWidth) / 2;
+  });
+});
+
 </script>
 </body>
 </html>

@@ -1,661 +1,517 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Unit.e.p - Assessment System for Oketz | Adi Mizrahi</title>
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
-  <style>
-
-/* Layout: Adi's existing visual system (warm stone page, rounded cream cards, pink accent) carrying the new case-study skeleton: outcome hero → TL;DR table + stat tiles → sticky one-word TOC beside label/claim/proof sections. Single light theme to match adimiz.com. */
-:root{
-  --text:#0C0B0A; --text-muted:#5A544C; --text-soft:#7A736A; --dark:#0C0B0A; --radius-pill:999px;
-  --page-bg:#E2DED6; --surface:#F5F3EF; --ink:#0C0B0A; --muted:#5A544C; --soft:#7A736A; --line:#D3CEC5;
-  --accent:#1E6A64; --accent-wash:#DCF2E7; --ok:#2F7D5B; --ok-wash:#DCEFE5;
-  --font:'Poppins',system-ui,-apple-system,'Segoe UI',sans-serif;
-  --r-hero:40px; --r-card:28px; --r-sm:16px;
-  color-scheme:light;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{background:var(--page-bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.6;margin:0;
-  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 48px}
-img,video{max-width:100%;display:block;height:auto}
-h1,h2,h3,h4{text-wrap:balance;margin:0;line-height:1.2}
-p{margin:0}
-a{color:inherit}
-.wrap{max-width:1180px;margin:0 auto;padding-top:96px}
-@media (max-width:768px){.wrap{padding-top:16px}}
-
-/* hero top */
-.hero-back{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--muted);text-decoration:none;justify-self:start}
-.hero-back:hover{color:var(--ink)}
-.hero-back:focus-visible,.toc a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-/* hero */
-.hero{background:var(--surface);border-radius:var(--r-hero);padding:clamp(28px,6vw,72px);display:grid;gap:22px}
-.eyebrow{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);font-weight:500}
-.hero h1{font-size:clamp(30px,4.6vw,54px);font-weight:600;letter-spacing:-.02em;max-width:18ch}
-.hero h1 em{font-style:normal}
-.eyebrow{display:flex;align-items:center;gap:8px}
-.eyebrow .logo{height:1em;width:auto;display:block}
-.eyebrow .dot{font-size:0;width:8px;height:8px;border-radius:50%;background:var(--accent);margin:0 4px}
-.meta{display:flex;flex-wrap:wrap;gap:20px 56px;margin-top:8px}
-.meta .k{display:block;font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:rgba(12,11,10,.4);margin-bottom:6px}
-.meta .v{font-size:14px;font-weight:600}
-.meta .s{margin-top:3px;font-size:12px;color:rgba(12,11,10,.45)}
-.badge{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;background:var(--ok-wash);color:var(--ok);border-radius:999px;padding:4px 12px}
-.meta .chip{background:var(--page-bg);border-radius:999px;padding:4px 12px}
-
-/* tldr */
-.tldr{margin-top:12px;background:var(--surface);border-radius:var(--r-card);padding:clamp(22px,4vw,48px);display:grid;grid-template-columns:160px 1fr;gap:24px}
-.tldr > h2{font-size:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
-.tldr dl{margin:0;display:grid}
-.tldr .row{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:16px 0;border-top:1px solid var(--line)}
-.tldr .row:first-child{border-top:0;padding-top:0}
-.tldr dt{font-size:14px;color:var(--soft)}
-.tldr dd{margin:0;font-size:17px;min-width:0}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
-.stat{background:var(--surface);border-radius:var(--r-card);padding:24px 26px}
-.stat .n{font-size:clamp(36px,5vw,56px);font-weight:600;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
-.stat .n span{color:inherit}
-.stat .l{margin-top:10px;font-size:14px;color:var(--muted)}
-
-/* body layout */
-.layout{display:grid;grid-template-columns:200px minmax(0,1fr);gap:40px;margin-top:56px}
-.toc{position:sticky;top:96px;align-self:start}
-.toc ol{list-style:none;margin:0;padding:0;display:grid;gap:4px}
-.toc a{display:block;text-decoration:none;font-size:15px;color:var(--soft);padding:4px 0 4px 14px;border-left:2px solid transparent;transition:color .2s,border-color .2s}
-.toc a:hover{color:var(--ink)}
-.toc a.active{color:var(--ink);font-weight:500;border-left-color:var(--accent)}
-
-main{display:grid;gap:12px;min-width:0}
-.sec{background:var(--surface);border-radius:var(--r-card);padding:clamp(24px,4.5vw,56px);display:grid;gap:20px;scroll-margin-top:84px}
-.sec > .label{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
-.sec h2{font-size:clamp(24px,3vw,36px);font-weight:600;letter-spacing:-.015em;max-width:24ch}
-.sec .lead{font-size:17px;color:var(--muted);max-width:62ch}
-.sec .lead strong{color:var(--ink);font-weight:500}
-figure{margin:0;display:grid;gap:10px}
-figure img,figure video{border-radius:var(--r-sm);width:100%;background:var(--page-bg)}
-figcaption{font-size:13px;color:var(--soft)}
-
-.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.card{background:var(--page-bg);border-radius:var(--r-sm);padding:20px;display:grid;gap:8px;align-content:start;min-width:0}
-.card h3{font-size:16px;font-weight:600}
-.card p{font-size:14px;color:var(--muted)}
-.card .tag{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
-.card.focus{background:var(--ink);color:var(--surface)}
-.card.focus p,.card.focus .tag{color:#CFC9C0}
-
-.callout{border-left:3px solid var(--accent);padding:4px 0 4px 18px;font-size:clamp(20px,2.4vw,26px);font-weight:500;line-height:1.35;max-width:30ch}
-
-.chain{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
-.chain .step{background:var(--page-bg);border-radius:999px;padding:8px 16px;font-size:14px;font-weight:500}
-.chain .arr{color:var(--soft)}
-
-.option{background:var(--page-bg);border-radius:var(--r-sm);padding:16px;display:grid;gap:10px;align-content:start;min-width:0;border:2px solid transparent}
-.option img{border-radius:10px;background:var(--surface);width:100%}
-.option .num{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);display:flex;justify-content:space-between;align-items:center;gap:8px}
-.option h3{font-size:16px;font-weight:600}
-.option p{font-size:14px;color:var(--muted)}
-.option .risk{font-size:13px;color:#9A4A2E}
-.option.chosen{border-color:var(--accent);background:var(--surface)}
-.option .pick{background:var(--accent);color:#fff;border-radius:999px;padding:2px 10px;letter-spacing:.04em}
-
-.obs{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;background:var(--page-bg);border-radius:var(--r-sm);padding:20px}
-.obs .k{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);padding-top:3px;white-space:nowrap}
-.obs p{font-size:17px}
-
-.fix{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px;align-items:center}
-
-.outcome{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.outcome .stat{background:var(--page-bg)}
-.gallery{min-width:0}
-.subhead{display:grid;gap:6px;margin-top:16px}
-.subhead h3{font-size:20px;font-weight:600;letter-spacing:-.01em}
-.subhead p{font-size:15px;color:var(--muted);max-width:60ch}
-.gallery-ctrl{display:none}
-.gallery-btns{display:flex;gap:8px}
-.gallery-btns button{width:40px;height:40px;border-radius:50%;border:1px solid var(--ink);background:transparent;color:var(--ink);font:500 16px var(--font);cursor:pointer;display:grid;place-items:center}
-.gallery-btns button:disabled{opacity:.3;cursor:default}
-.gallery-btns button:focus-visible,.gallery-track:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.gallery-count{font-size:13px;color:var(--soft);font-variant-numeric:tabular-nums}
-
-.lessons{display:grid;gap:18px}
-.lessons p{font-size:16px;color:var(--muted);max-width:64ch}
-.lessons strong{color:var(--ink);font-weight:600}
-
-.more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
-.more a{background:var(--surface);border-radius:var(--r-card);padding:26px;text-decoration:none;display:grid;gap:6px;transition:transform .2s}
-.more a:hover{transform:translateY(-2px)}
-.more .dir{font-size:13px;color:var(--soft)}
-.more .t{font-size:20px;font-weight:600}
-.more .c{font-size:14px;color:var(--muted)}
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit.e.p - Assessment System for Oketz | Adi Mizrahi</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#F5F3EF}
+a{color:#5A544C}a:hover{color:#0C0B0A}
+h1,h2,h3,p{text-wrap:balance}
+@keyframes loOld{0%{opacity:0}4%,33%{opacity:1}39%,100%{opacity:0}}
+@keyframes loA{0%,39%{opacity:0;transform:scale(.92)}45%,97%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+@keyframes loB{0%,46%{opacity:0}52%,97%{opacity:1}100%{opacity:0}}
+@keyframes loC{0%,56%{opacity:0;transform:scale(.92)}62%,97%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+@keyframes loD{0%,64%{opacity:0;transform:scale(.4)}70%,97%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+.ac g[style*="animation-name"]{animation-duration:12s;animation-iteration-count:infinite;animation-timing-function:ease-out;transform-box:fill-box;transform-origin:center}
+@media (prefers-reduced-motion:reduce){.ac g[style*="animation-name"]{animation:none!important}}
+@media (max-width:700px){.acw{overflow-x:auto!important}.acs{min-width:680px}}
 @media (max-width:900px){
-  .layout{grid-template-columns:1fr;gap:12px;margin-top:12px}
-  .toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--tb,60px));z-index:4;background:var(--surface);border-radius:999px;padding:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;transition:box-shadow .2s}
-  .toc::-webkit-scrollbar{display:none}
-  .toc.stuck{box-shadow:0 6px 18px rgba(12,11,10,.08)}
-  .toc ol{display:flex;flex-wrap:nowrap;gap:2px;width:max-content}
-  .toc a{padding:6px 14px;border-left:0;border-radius:999px;white-space:nowrap}
-  .sec{scroll-margin-top:calc(var(--tb,60px) + 64px)}
-  .toc a.active{border-left:0;color:var(--surface);background:var(--ink)}
-  .outcome{grid-template-columns:1fr}
-  .gallery{margin-inline:calc(-1 * clamp(24px,4.5vw,56px))}
-  .gallery-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-inline:clamp(24px,4.5vw,56px);scroll-padding-inline:clamp(24px,4.5vw,56px);gap:12px}
-  .gallery-track::-webkit-scrollbar{display:none}
-  .gallery-track .option{flex:0 0 82%;scroll-snap-align:start}
-  .gallery-ctrl{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-inline:clamp(24px,4.5vw,56px)}
-  .tldr{grid-template-columns:1fr;gap:12px}
+.stack{grid-template-columns:minmax(0,1fr)!important}
+.main{gap:88px!important}.pan{padding:20px!important}
+.h1{font-size:40px!important}.h2{font-size:26px!important}.h2b{font-size:36px!important}
+.rs{height:auto!important;display:flex!important;flex-direction:column;gap:20px}.rs>*{position:static!important;width:auto!important;transform:none!important;text-align:left!important}
+.heroP{height:300px!important}.side{display:none!important}.mid{width:92%!important;top:96px!important}.ghost{font-size:7.4vw!important}
 }
-@media (max-width:640px){
-  .grid2,.more,.fix{grid-template-columns:1fr}
-  .stats .stat{padding:16px 14px}.stats .n{font-size:30px}.stats .l{font-size:12px}
-  .tldr .row{grid-template-columns:1fr;gap:4px}
+@keyframes rs1{0%,13.32%{opacity:0}13.33%,100%{opacity:1}}
+@keyframes rs2{0%,26.66%{opacity:0}26.67%,100%{opacity:1}}
+@keyframes rs3{0%,39.99%{opacity:0}40%,100%{opacity:1}}
+@keyframes rs4{0%,53.32%{opacity:0}53.33%,100%{opacity:1}}
+@media (prefers-reduced-motion:reduce){[style*="step-end"]{animation:none!important}}
+@keyframes mCoin{0%,54%{transform:translate(-15.0px,258.0px);opacity:0}55.9%{transform:translate(-1.5px,242.2px);opacity:1}57.8%{transform:translate(8.3px,212.6px);opacity:1}59.7%{transform:translate(14.6px,173.9px);opacity:1}61.6%{transform:translate(17.6px,130.5px);opacity:1}63.5%{transform:translate(17.5px,86.9px);opacity:1}65.4%{transform:translate(14.4px,47.6px);opacity:1}67.3%{transform:translate(8.5px,17.2px);opacity:1}69.2%,96%{transform:translate(0.0px,0.0px);opacity:1}100%{transform:none;opacity:0}}
+@keyframes mTap{0%,35%{opacity:0;transform:translate(24px,30px)}37%{opacity:1;transform:translate(24px,30px)}43%{opacity:1;transform:none}45%{opacity:1;transform:scale(.88)}47%{opacity:1;transform:none}51%,100%{opacity:0;transform:none}}
+@keyframes mDot{0%,33%{opacity:0;transform:none}35%{opacity:1;transform:none}46%{opacity:1;transform:translateY(24px)}49%,100%{opacity:0;transform:translateY(24px)}}
+@keyframes mDotR{0%,48%{opacity:0;transform:none}50%{opacity:1;transform:none}58%{opacity:1;transform:translateX(18px)}61%,100%{opacity:0;transform:translateX(18px)}}
+@keyframes mS1{0%,14%{opacity:0}18%,97%{opacity:1}100%{opacity:0}}
+@keyframes mS2{0%,26%{opacity:0}30%,97%{opacity:1}100%{opacity:0}}
+@keyframes mS3{0%,38%{opacity:0}42%,97%{opacity:1}100%{opacity:0}}
+@keyframes mS4{0%,50%{opacity:0}54%,97%{opacity:1}100%{opacity:0}}
+/* phones */
+video source{display:none}
+.zoomView,.mob{display:none}
+@media (max-width:700px){
+#top>div:first-child{flex-wrap:nowrap;white-space:nowrap;gap:10px!important;font-size:12px!important;letter-spacing:.03em!important}
+.acw,.rfw{display:none!important}
+.mob{display:block}
+.mob .rf{min-width:0}
+.mob g[transform],.mob path[transform]{transform-box:view-box!important;transform-origin:0 0!important}
+[data-ref=chartRef] text{font-size:25px}
+[data-ref=questionsRef]>div:first-child{text-wrap:balance}
+.flow{aspect-ratio:4/5!important}
+.zoomable{cursor:zoom-in}
+.zoomView.open{display:flex;flex-direction:column;position:fixed;inset:0;z-index:1000;background:#0C0B0A}
+.zoomView button{align-self:flex-end;margin:10px;width:44px;height:44px;flex:none;border:0;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;font:400 26px/1 Poppins,sans-serif}
+.zoomView>div{flex:1;min-height:0;overflow:auto;display:flex;touch-action:pan-x pan-y pinch-zoom}
+.zoomView>div>*{margin:auto 0;flex:none;height:auto;max-width:none;border-radius:8px}
+div:has(>img[alt^="Seller Platform dashboard"]){height:auto!important;padding:0 0 32px!important;overflow:visible!important}
 }
-
-/* CopyCat additions */
-.gallery-ctrl.always{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
-.steps{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:12px}
-.steps::-webkit-scrollbar{display:none}
-.steps figure{flex:0 0 78%;scroll-snap-align:start}
-.steps{align-items:flex-start}
-.steps img{aspect-ratio:16/10;object-fit:cover;object-position:top left;border:1px solid var(--line)}
-.steps figcaption b{color:var(--ink);font-weight:600}
-.scale{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--line);padding-top:14px;gap:12px}
-.scale .tick{display:grid;gap:2px;position:relative}
-.scale .tick::before{content:"";position:absolute;top:-21px;left:0;width:12px;height:12px;border-radius:50%;background:var(--line)}
-.scale .tick.goal::before{background:var(--ink)}
-.scale .v{font-size:clamp(22px,3vw,32px);font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.scale .k{font-size:13px;color:var(--soft)}
-.tools{display:grid;gap:10px}
-.tools-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.tools-k{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);width:64px}
-.tools .t{background:var(--page-bg);border-radius:999px;padding:5px 12px;font-size:13px;color:var(--muted);text-decoration:line-through;text-decoration-color:rgba(12,11,10,.3)}
-.tools .t.one{background:var(--ink);color:var(--surface);text-decoration:none;font-weight:500}
-.rules{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
-.rules > div{background:var(--page-bg);border-radius:var(--r-sm);padding:16px;display:grid;gap:6px;align-content:start;min-width:0}
-.rules h3{font-size:14px;font-weight:600}
-.rules p{font-size:13px;color:var(--muted)}
-.state{display:grid;gap:10px;align-content:start;min-width:0}
-.state-h{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:600;gap:8px}
-.pill{font-size:11px;font-weight:600;letter-spacing:.04em;border-radius:999px;padding:2px 10px;background:var(--page-bg);color:var(--muted)}
-.pill.err{background:#F6DCD3;color:#9A3B1E}
-.pill.next{background:var(--accent-wash);color:#164F4A}
-.mock{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:8px;font-size:13px;color:var(--ink);min-height:118px;align-content:start}
-.mock.err{border-color:#E5B4A3;background:#FDF5F2}
-.mock.warn mark{background:#FBE7A8;padding:0 2px;border-radius:3px}
-.sk{height:9px;border-radius:5px;background:linear-gradient(90deg,#ECE8E2,#F6F3EF,#ECE8E2);background-size:200% 100%;animation:sk 1.4s linear infinite}
-@keyframes sk{to{background-position:-200% 0}}
-@media (prefers-reduced-motion:reduce){.sk{animation:none}}
-.mock-foot{font-size:12px;color:var(--soft)}
-.mock-btns{display:flex;gap:6px;flex-wrap:wrap}
-.mb{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:3px 10px}
-.mb.pri{background:var(--ink);color:#fff;border-color:var(--ink)}
-.state p{font-size:13px;color:var(--muted)}
-.deep{display:grid;gap:36px;margin-top:12px;padding-top:28px;border-top:1px solid var(--line)}
-.deep-k{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
-.deep-item{display:grid;gap:14px}
-.deep-item .subhead{margin-top:0}
-.fine{font-size:13px;color:var(--soft);max-width:70ch}
-.outcome.four{grid-template-columns:repeat(4,minmax(0,1fr))}
-.try{position:relative}
-.try-tag{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:var(--surface);font-size:13px;font-weight:500;border-radius:999px;padding:8px 16px;white-space:nowrap}
-@media (max-width:900px){
-  .grid3{grid-template-columns:1fr}
-  .rules{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .outcome.four{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .steps figure{flex-basis:86%}
-}
-@media (max-width:640px){
-  .rules{grid-template-columns:1fr}
-  .try-tag{font-size:11px;padding:6px 12px}
-}
-
-/* Unit.e.p additions */
-.stat .n.has-was{display:flex;align-items:baseline;flex-wrap:wrap;column-gap:12px}
-.stat .n .was{font-size:.4em;font-weight:500;letter-spacing:0;color:var(--soft);text-decoration:line-through;text-decoration-thickness:2px}
-.eyebrow .client{font-weight:600;color:var(--ink)}
-.iter{display:grid;gap:14px;padding-top:28px;margin-top:8px;border-top:1px solid var(--line)}
-.iter-head{display:grid;gap:4px}
-.iter-n{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
-.iter h3{font-size:20px;font-weight:600;letter-spacing:-.01em}
-.result{display:flex;flex-wrap:wrap;gap:8px}
-.res{font-size:13px;font-weight:500;border-radius:999px;padding:6px 14px;background:var(--page-bg);color:var(--muted)}
-.res.good{background:var(--accent-wash);color:#164F4A;box-shadow:inset 0 0 0 1px #9ED3BD}
-.res.good::before{content:"+ "}
-.res.bad{background:#F6DCD3;color:#9A3B1E;box-shadow:inset 0 0 0 1px #E3AE9C}
-.res.bad::before{content:"– "}
-.photos{display:grid;grid-template-columns:1fr 1fr 1.6fr;gap:12px}
-.photos img{width:100%;height:240px;object-fit:cover;border-radius:var(--r-sm)}
-.tablet{background:#0f1514;border-radius:28px;padding:14px}
-.rating-anim{position:relative;aspect-ratio:2473/1727;border-radius:14px;overflow:hidden;background:#F3F5F5}
-.rating-anim img{position:absolute;inset:0;width:100%;height:100%;border-radius:0;background:transparent}
-.rating-anim img:not(:first-child){opacity:0;animation-duration:4.5s;animation-timing-function:step-end;animation-iteration-count:infinite}
-.rating-anim .f1{animation-name:rf1}.rating-anim .f2{animation-name:rf2}.rating-anim .f3{animation-name:rf3}.rating-anim .f4{animation-name:rf4}
-@keyframes rf1{0%,13.32%{opacity:0}13.33%,100%{opacity:1}}
-@keyframes rf2{0%,26.66%{opacity:0}26.67%,100%{opacity:1}}
-@keyframes rf3{0%,39.99%{opacity:0}40%,100%{opacity:1}}
-@keyframes rf4{0%,53.32%{opacity:0}53.33%,100%{opacity:1}}
-@media (prefers-reduced-motion:reduce){.rating-anim img:not(:first-child){animation:none}.rating-anim .f4{opacity:1}}
-@media (max-width:640px){.photos{grid-template-columns:1fr 1fr}.photos figure:last-child{grid-column:1/-1}.photos img{height:180px}.tablet{padding:8px;border-radius:18px}}
-
-/* ─────────────────────────────────────────
-       GLASS NAV
-    ───────────────────────────────────────── */
-    .glass-nav {
-      position: fixed;
-      top: 24px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 100;
-      background: rgba(255, 255, 255, 0.72);
-      backdrop-filter: blur(24px) saturate(160%);
-      -webkit-backdrop-filter: blur(24px) saturate(160%);
-      border: 1px solid rgba(0,0,0,0.08);
-      border-radius: var(--radius-pill);
-      padding: 10px 16px;
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      white-space: nowrap;
-      box-shadow: 0 16px 40px rgba(0,0,0,0.12), 0 4px 12px rgba(0,0,0,0.08), inset 0 1px 0 rgba(255,255,255,0.6);
-      transition: transform 0.35s ease, opacity 0.35s ease;
-    }
-    .glass-nav.nav-hidden {
-      transform: translate(-50%, calc(-100% - 40px));
-      opacity: 0;
-      pointer-events: none;
-    }
-    .nav-avatar {
-      width: 30px; height: 30px;
-      border-radius: 50%;
-      background: #B8865A;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 11px;
-      font-weight: 700;
-      color: #fff;
-      flex-shrink: 0;
-      margin-right: 6px;
-    }
-    .nav-link {
-      font-size: 13px;
-      font-weight: 500;
-      color: rgba(12,11,10,0.6);
-      text-decoration: none;
-      padding: 6px 14px;
-      border-radius: var(--radius-pill);
-      transition: color 0.12s ease, background 0.12s ease;
-    }
-    .nav-link:hover, .nav-link.active {
-      color: rgba(12,11,10,0.95);
-      background: rgba(12,11,10,0.06);
-    }
-    .nav-divider {
-      width: 1px; height: 16px;
-      background: rgba(12,11,10,0.12);
-      margin: 0 4px;
-    }
-    .nav-cta {
-      font-size: 13px;
-      font-weight: 600;
-      color: #fff;
-      background: var(--dark);
-      text-decoration: none;
-      padding: 7px 18px;
-      border-radius: var(--radius-pill);
-      transition: opacity 0.12s ease;
-      margin-left: 4px;
-    }
-    .nav-cta:hover { opacity: 0.85; }
-    .nav-cta { font-family: inherit; border: none; cursor: pointer; }
-    .nav-contact-wrap { position: relative; display: inline-flex; }
-    .contact-menu {
-      position: absolute;
-      top: calc(100% + 12px);
-      right: 0;
-      min-width: 200px;
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      padding: 6px;
-      background: rgba(255, 255, 255, 0.9);
-      backdrop-filter: blur(24px) saturate(160%);
-      -webkit-backdrop-filter: blur(24px) saturate(160%);
-      border: 1px solid rgba(0, 0, 0, 0.08);
-      border-radius: 16px;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.16);
-      opacity: 0;
-      visibility: hidden;
-      transform: translateY(-6px);
-      transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s;
-    }
-    .contact-menu.open { opacity: 1; visibility: visible; transform: translateY(0); }
-    .contact-item {
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 500;
-      text-align: left;
-      color: rgba(12,11,10,0.85);
-      background: none;
-      border: none;
-      border-radius: 10px;
-      padding: 10px 12px;
-      cursor: pointer;
-      text-decoration: none;
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      transition: background 0.16s ease, color 0.16s ease;
-    }
-    .contact-item:hover { background: rgba(12,11,10,0.06); color: var(--dark); }
-    .contact-hint { font-size: 11px; font-weight: 400; color: rgba(12,11,10,0.45); }
-    .contact-item.copied .contact-hint::after { content: " — copied"; color: #B8865A; }
-
-    
-@media (max-width: 768px) {
-      .glass-nav { top: auto; right: auto; bottom: 12px; left: 50%; transform: translateX(-50%); max-width: calc(100vw - 20px); padding: 8px 12px; gap: 0; }
-      .glass-nav.nav-hidden { transform: translate(-50%, calc(100% + 40px)); }
-      .contact-menu { top: auto; bottom: calc(100% + 12px); transform: translateY(6px); min-width: 220px; }
-      .contact-menu.open { transform: translateY(0); }
-      .nav-link { padding: 6px 10px; font-size: 10px; display: inline-flex; align-items: center; min-height: 44px; }
-      .nav-cta { min-height: 44px; display: inline-flex; align-items: center; }
-      .contact-item { min-height: 44px; }
-      body { padding-bottom: 96px; }
-    }
-    @media (max-width: 400px) { .nav-link { padding: 6px 8px; font-size: 9.5px; } }
-.map-btn{justify-self:start;display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:999px;border:0;background:var(--accent);color:#fff;font:600 14px var(--font);cursor:pointer}
-.map-btn:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-.proto-embed{border-radius:var(--r-sm);overflow:hidden;border:1px solid var(--line);background:#fff}
-.proto-frame{display:block;width:100%;height:760px;border:0}
-.proto-mobile{display:none}
-@media (max-width:768px){.proto-embed{display:none}.proto-mobile{display:grid;gap:10px}.proto-mobile p{font-size:13px;color:var(--soft)}}
 </style>
-  <link rel="stylesheet" href="mobile-polish.css">
-  <script src="analytics-tracker.js" defer></script>
-  <script src="mobile-zoom.js" defer></script>
-  <!-- A/B test: version B visitors get the version B nav (see ab-b-nav.css) -->
-  <script>(function(){var v=null;try{v=localStorage.getItem('abHome')}catch(e){}if(v!=='a'&&v!=='b'){try{var m=document.cookie.match(/(?:^|; )abHome=([ab])/);v=m&&m[1]}catch(e){}}if(v==='b')document.documentElement.classList.add('ab-b');})();</script>
-  <link rel="stylesheet" href="ab-b-nav.css">
+<script src="analytics-tracker.js" defer></script>
 </head>
 <body>
+<div style="box-sizing: border-box; min-height: 100%; background: #F5F3EF; color: #0C0B0A; font-family: Poppins, system-ui, sans-serif; font-size: 16px; line-height: 1.6; padding: 24px 24px 56px">
+<nav aria-label="Main" style="position: sticky; top: 24px; z-index: 10; width: fit-content; height: 52px; box-sizing: border-box; margin: 0 auto 56px; display: flex; align-items: center; gap: 4px; padding: 6px; background: #FFFFFF; border: 1px solid #D3CEC5; border-radius: 999px; box-shadow: 0 8px 20px -12px rgba(60,45,30,.35); font-size: 14px; white-space: nowrap">
+<a href="index.html#work" style="padding: 8px 16px; border-radius: 999px; background: #E2DED6; color: #1E1E1E; font-weight: 500; text-decoration: none">Work</a>
+<a href="about.html" style="padding: 8px 16px; border-radius: 999px; color: #5A544C; text-decoration: none">About</a>
+<a href="Adi_Mizrahi_Resume.pdf" target="_blank" rel="noopener" style="padding: 8px 16px; border-radius: 999px; color: #5A544C; text-decoration: none">CV</a>
+<button type="button" data-contact aria-expanded="false" style="padding: 8px 16px; border: 0; border-radius: 999px; background: transparent; color: #5A544C; font: inherit; cursor: pointer">Contact +</button>
+<div data-contact-panel hidden>
+<div style="position: absolute; top: 64px; right: 0; min-width: 210px; box-sizing: border-box; display: flex; flex-direction: column; gap: 2px; padding: 6px; background: #FFFFFF; border: 1px solid #D3CEC5; border-radius: 16px; box-shadow: 0 16px 40px rgba(0,0,0,.16); font-size: 13px; font-weight: 500">
+<a href="https://www.linkedin.com/in/adi-mizrahi/" target="_blank" rel="noopener" style="padding: 10px 12px; color: #0C0B0A; text-decoration: none">LinkedIn</a>
+<button type="button" data-copy="adimizrahi66@gmail.com" style="padding: 10px 12px; border: 0; background: transparent; color: #0C0B0A; font: inherit; text-align: left; cursor: pointer">Email<span data-hint style="display: block; font-size: 12px; font-weight: 400; color: #5A544C">adimizrahi66@gmail.com</span></button>
+<button type="button" data-copy="+972 544304626" style="padding: 10px 12px; border: 0; background: transparent; color: #0C0B0A; font: inherit; text-align: left; cursor: pointer">Phone<span data-hint style="display: block; font-size: 12px; font-weight: 400; color: #5A544C">+972 54-430-4626</span></button>
+</div>
+</div>
+</nav>
 
+<div style="max-width: 1160px; margin: 0 auto; display: flex; flex-direction: column; gap: 86px">
 
-<div class="wrap">
-  <section class="hero" id="top">
-    <a href="index.html#card-unit-ep" class="hero-back">← Back to work</a>
-    <div class="eyebrow"><span class="client">IDF · Oketz unit</span><span class="dot">·</span><span>Freelance · Field assessment</span></div>
-    <h1>Replacing pen-and-paper scoring with a live tablet system for an elite military unit.</h1>
-    <div class="meta">
-      <div class="cell"><span class="k">My role</span><div class="v">Solo Product Designer</div><div class="s">Freelance · Research · UX · UI · Prototyping</div></div>
-      <div class="cell"><span class="k">Team</span><div class="v">1 Behavioral Commander · 1 Engineer</div><div class="s">Design · Behavioral · Engineering</div></div>
-      <div class="cell"><span class="k">Duration</span><div class="v">6 months</div><div class="s">End-to-end engagement</div></div>
-    </div>
-  </section>
-
-  <section class="tldr" aria-label="TL;DR">
-    <h2>TL;DR</h2>
-    <dl>
-      <div class="row"><dt>Background</dt><dd>Oketz, the IDF's elite canine unit, selects its candidates in an intense sorting camp held once a year.</dd></div>
-      <div class="row"><dt>Problem</dt><dd>Assessors scored candidates on paper at separate stations, then needed a 3-hour cross-department meeting to align the results.</dd></div>
-      <div class="row"><dt>Approach</dt><dd>Field research at the camp, then a tablet app built around the camp's own flow: candidate, group, station, board review.</dd></div>
-      <div class="row"><dt>Outcome</dt><dd>The 3-hour sync meeting shrank to 30 minutes. No paper logs, and live candidate scores for assessors for the first time.</dd></div>
-    </dl>
-  </section>
-  <div class="stats">
-    <div class="stat"><div class="n has-was">30 min<span class="was">3 hrs</span></div><div class="l">end-of-camp sync meeting, down from 3 hours</div></div>
-    <div class="stat"><div class="n">Live</div><div class="l">candidate scores, for the first time</div></div>
-    <div class="stat"><div class="n">0</div><div class="l">paper logs at the camp</div></div>
-  </div>
-
-  <div class="layout">
-    <nav class="toc" aria-label="Sections">
-      <ol>
-        <li><a href="#background">Background</a></li>
-        <li><a href="#problem">Problem</a></li>
-        <li><a href="#research">Research</a></li>
-        <li><a href="#exploration">Exploration</a></li>
-        <li><a href="#iterations">Iterations</a></li>
-        <li><a href="#solution">Solution</a></li>
-        <li><a href="#control">Human control</a></li>
-        <li><a href="#outcome">Outcome</a></li>
-        <li><a href="#learned">Learned</a></li>
-      </ol>
-    </nav>
-
-    <main>
-      <section class="sec" id="background">
-        <div class="label">Background</div>
-        <h2>One camp a year. Decisions that shape a soldier's path.</h2>
-        <p class="lead">Unit.e.p is a custom evaluation platform for <strong>Oketz</strong>, the IDF's elite canine unit. It runs their annual candidate sorting camp: mapping candidates, groups and stations, and calculating rankings live instead of after the camp ends.</p>
-        <figure><video src="images and videos/unit-ep-overview.mp4" autoplay muted loop playsinline aria-label="Unit.e.p app walkthrough"></video></figure>
-      </section>
-
-      <section class="sec" id="problem">
-        <div class="label">Problem</div>
-        <h2>Every score lived on paper until the camp was over.</h2>
-        <p class="lead">Assessors tracked fast-moving candidates by hand, under field conditions, and only combined their data at the very end.</p>
-        <div class="grid3">
-          <div class="card"><h3>Paper forms</h3><p>Every parameter written by hand, at each separate station.</p></div>
-          <div class="card"><h3>Hand-drawn sprint tables</h3><p>At the sprint station, assessors scribbled circles and numbers to track arrival order.</p></div>
-          <div class="card focus"><h3>A 3-hour sync meeting</h3><p>All departments aligned the results manually at the end of camp. The core bottleneck.</p></div>
-        </div>
-        <div class="photos">
-          <figure><img src="images and videos/image 41.webp" alt="Handwritten score sheet"></figure>
-          <figure><img src="images and videos/image 43.webp" alt="Paper log on a clipboard"></figure>
-          <figure><img src="images and videos/image 44.webp" alt="Assessors with candidates in the field"></figure>
-        </div>
-        <p class="fine">Before: handwritten logs, drawings and un-synced spreadsheets.</p>
-      </section>
-
-      <section class="sec" id="research">
-        <div class="label">Research</div>
-        <h2>I watched the camp run before designing anything.</h2>
-        <p class="lead">I interviewed the camp's director board, commanders and assessors, then observed the live sorting camp on the ground. That's where I saw exactly where paper failed, like the sprint station's hand-drawn race order.</p>
-        <figure><img src="images and videos/user journy (1).avif" alt="Affinity map of field notes"><figcaption>Field notes organized into an affinity map, which became the user flow</figcaption></figure>
-      </section>
-
-      <section class="sec" id="exploration">
-        <div class="label">Exploration</div>
-        <h2>Three ways to lay out the evaluation page.</h2>
-        <p class="lead">I sketched by hand to get every idea from research onto paper and see what worked: how the candidate list is arranged, and what depends on what.</p>
-        <figure><img src="images and videos/evaluation page sketches.webp" alt="Evaluation page sketches, three options"></figure>
-      </section>
-
-      <section class="sec" id="iterations">
-        <div class="label">Iterations</div>
-        <h2>From a familiar table to a flow built for the field.</h2>
-        <p class="lead">I anchored the interface on the camp's real journey, which turned complex data entry into simple steps.</p>
-        <div class="chain" aria-label="Camp flow">
-          <span class="step">Candidate</span><span class="arr">→</span><span class="step">Group assignment</span><span class="arr">→</span><span class="step">Station observations</span><span class="arr">→</span><span class="step">Final board review</span>
-        </div>
-        <div class="iter">
-          <div class="iter-head"><span class="iter-n">Iteration 1</span><h3>A familiar grid</h3></div>
-          <figure><img src="images and videos/1st itaration HIFI.webp" alt="First iteration: candidate grid and arrival-order modal"></figure>
-          <div class="result"><span class="res good">Familiar, like tools they already knew</span><span class="res bad">Didn't fit the activity in the field</span><span class="res bad">No navigation</span></div>
-        </div>
-        <div class="iter">
-          <div class="iter-head"><span class="iter-n">Final</span><h3>Side navigation, a candidate list, and the station on one screen</h3></div>
-          <figure><img src="images and videos/2nd itaration unitep.webp" alt="Final iteration screens"></figure>
-        </div>
-      </section>
-
-      <section class="sec" id="solution">
-        <div class="label">Solution</div>
-        <h2>Built for a tablet, outdoors, under pressure.</h2>
-        <p class="lead">Buttons are sized for fingers, not cursors. A side navbar and a tap-friendly candidate list keep the screen usable in the field, and the station and assessment form share one screen so the flow never breaks.</p>
-        <div class="subhead"><h3>The running station</h3><p>Tap candidates in the order they arrive. No more circles and numbers on paper.</p></div>
-        <figure class="tablet"><div class="rating-anim" role="img" aria-label="Running station: tapping candidates records their arrival order">
-          <img src="images and videos/rating-menu/frame-0.webp" alt="">
-          <img class="f1" src="images and videos/rating-menu/frame-1.webp" alt="">
-          <img class="f2" src="images and videos/rating-menu/frame-2.webp" alt="">
-          <img class="f3" src="images and videos/rating-menu/frame-3.webp" alt="">
-          <img class="f4" src="images and videos/rating-menu/frame-4.webp" alt="">
-        </div></figure>
-        <div class="subhead"><h3>Evaluation and insights</h3><p>Pick a candidate from the list to open their evaluation. The switcher at the top right moves between the day's stations.</p></div>
-        <figure><img src="images and videos/dashboard view.webp" alt="Evaluation and group insights screens"></figure>
-      </section>
-
-      <section class="sec" id="control">
-        <div class="label">Human control</div>
-        <h2>The system does the math. A commander makes the call.</h2>
-        <div class="grid2">
-          <div class="card"><span class="tag">Enforced order</span><h3>Scores unlock after field data</h3><p>The candidate's summary score stays locked until the station data, like sprint times, is entered. Then the system aggregates everything into one view.</p></div>
-          <div class="card"><span class="tag">Human sign-off</span><h3>A manual final check</h3><p>When grading finishes, the row changes state, but a commander still signs off. These scores decide a soldier's placement, so full automation would create anxiety and distrust.</p></div>
-        </div>
-      </section>
-
-      <section class="sec" id="outcome">
-        <div class="label">Outcome</div>
-        <h2>From paper and meetings to live data.</h2>
-        <div class="outcome">
-          <div class="stat"><div class="n has-was">30 min<span class="was">3 hrs</span></div><div class="l">end-of-camp sync meeting, down from 3 hours. The data now arrives already aligned.</div></div>
-          <div class="stat"><div class="n">Live</div><div class="l">candidate scoring for assessors, available for the first time.</div></div>
-          <div class="stat"><div class="n">0</div><div class="l">paper logs, replaced by one digital field interface.</div></div>
-        </div>
-      </section>
-
-      <section class="sec" id="learned">
-        <div class="label">Learned</div>
-        <h2>Observe the field. Automate the math, not the decision.</h2>
-        <div class="lessons">
-          <p><strong>Interviews aren't enough in the field.</strong> The sprint station's hand-drawn race order only showed up when I watched the camp live, and it became one of the app's key screens.</p>
-          <p><strong>Keep people in charge of high-stakes calls.</strong> Automating aggregation removed hours of work. Keeping the final sign-off manual is what made commanders trust the system.</p>
-        </div>
-      </section>
-    </main>
-  </div>
-
-  <nav class="more" aria-label="More case studies">
-    <a href="seller-platform.html"><span class="dir">← Previous</span><span class="t">Seller Platform</span><span class="c">Product Design · SaaS · B2B</span></a>
-    <a href="copycat-v2.html"><span class="dir">Next →</span><span class="t">CopyCat</span><span class="c">Internal AI platform</span></a>
-  </nav>
+<div style="display: flex; flex-direction: column; gap: 56px">
+<header id="top" style="display: flex; flex-direction: column; align-items: center; gap: 28px; text-align: center">
+<div style="display: flex; align-items: center; gap: 12px; font-size: 13px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: #6E675E">
+<span>IDF, Oketz unit</span>
+<span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #1E6A64"></span>
+<span>Freelance, field assessment</span>
+</div>
+<h1 class="h1" style="margin: 0; max-width: 15em; font-size: 68px; font-weight: 300; letter-spacing: -.045em; line-height: 1.08">From paper scoring to <strong style="font-weight: 700">live field data</strong></h1>
+<p style="margin: 0; max-width: 720px; font-size: 18px; line-height: 1.65; color: #5A544C">Oketz, the IDF's elite canine unit, selects its candidates in one intense camp a year. I replaced its paper forms with a tablet app that scores candidates live.</p>
+</header>
+<div class="stack" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px">
+<div style="border-top: 1px solid #D3CEC5; padding-top: 18px; display: flex; flex-direction: column; gap: 6px; text-align: center">
+<div style="font-size: 12px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: #6E675E">Role</div>
+<div style="font-size: 15px; font-weight: 500">Solo Product Designer</div>
+</div>
+<div style="border-top: 1px solid #D3CEC5; padding-top: 18px; display: flex; flex-direction: column; gap: 6px; text-align: center">
+<div style="font-size: 12px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: #6E675E">Team</div>
+<div style="font-size: 15px; font-weight: 500">1 Commander, 1 Engineer</div>
+</div>
+<div style="border-top: 1px solid #D3CEC5; padding-top: 18px; display: flex; flex-direction: column; gap: 6px; text-align: center">
+<div style="font-size: 12px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: #6E675E">Timeline</div>
+<div style="font-size: 15px; font-weight: 500">6 months</div>
+</div>
+<div style="border-top: 1px solid #D3CEC5; padding-top: 18px; display: flex; flex-direction: column; gap: 6px; text-align: center">
+<div style="font-size: 12px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: #6E675E">Scope</div>
+<div style="font-size: 15px; font-weight: 500">Research, UX, UI, prototyping</div>
+</div>
+</div>
+<div class="heroP" style="position: relative; height: 530px; background: #E2DED6; border-radius: 28px; overflow: hidden">
+<div class="side" style="position: absolute; left: 34px; top: 178px; width: 420px; transform: rotate(-9deg); box-sizing: border-box; background: #0C0B0A; border-radius: 26px; padding: 13px; box-shadow: 0 24px 60px -20px rgba(60,45,30,.35)"><img src="cs-media/un-poster-5cfc.webp" alt="Rating a candidate by values" style="display: block; width: 100%; height: auto; aspect-ratio: 958 / 666; border-radius: 14px"></div>
+<div class="side" style="position: absolute; right: 34px; top: 178px; width: 420px; transform: rotate(9deg); box-sizing: border-box; background: #0C0B0A; border-radius: 26px; padding: 13px; box-shadow: 0 24px 60px -20px rgba(60,45,30,.35)"><img src="cs-media/un-r0-d4a7.webp" alt="The running station before the race" style="display: block; width: 100%; height: auto; aspect-ratio: 1500 / 1048; border-radius: 14px"></div>
+<div class="mid" style="position: absolute; left: 50%; top: 74px; width: 640px; transform: translateX(-50%); box-sizing: border-box; background: #0C0B0A; border-radius: 26px; padding: 13px; box-shadow: 0 24px 60px -20px rgba(60,45,30,.35)"><img src="cs-media/un-r4-17d5.webp" alt="The running station with candidates ranked by arrival" style="display: block; width: 100%; height: auto; aspect-ratio: 1500 / 1048; border-radius: 14px"></div>
+</div>
+<div class="stack" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px">
+<div style="border-top: 1px solid #D3CEC5; padding-top: 24px; display: flex; flex-direction: column; gap: 14px">
+<div style="font-size: 14px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #1E6A64">Problem</div>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #5A544C">Every score lived on paper, until a <span style="white-space: nowrap"><strong style="font-weight: 600; color: #0C0B0A">3-hour meeting</strong></span> aligned the results.</p>
+</div>
+<div style="border-top: 1px solid #D3CEC5; padding-top: 24px; display: flex; flex-direction: column; gap: 14px">
+<div style="font-size: 14px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #1E6A64">Solution</div>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #5A544C"><strong style="font-weight: 600; color: #0C0B0A">One tablet app</strong> built around the camp's own flow, from candidate to board review.</p>
+</div>
+<div style="border-top: 1px solid #D3CEC5; padding-top: 24px; display: flex; flex-direction: column; gap: 14px">
+<div style="font-size: 14px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #1E6A64">Impact</div>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #5A544C">The meeting shrank to <strong style="font-weight: 600; color: #0C0B0A">30 minutes</strong>, with live candidate scores for the first time.</p>
+</div>
+</div>
 </div>
 
-<script>
-(function(){
-  document.querySelectorAll('[data-gallery]').forEach(function(g){
-    var tr=g.querySelector('.gallery-track'),pv=g.querySelector('.g-prev'),nx=g.querySelector('.g-next'),ct=g.querySelector('.gallery-count');
-    var cards=[].slice.call(tr.children);
-    function step(){return cards[1].offsetLeft-cards[0].offsetLeft}
-    function upd(){var i=Math.round(tr.scrollLeft/step());i=Math.max(0,Math.min(cards.length-1,i));
-      if(tr.scrollLeft+tr.clientWidth>=tr.scrollWidth-4)i=cards.length-1;
-      ct.textContent=(i+1)+' / '+cards.length;pv.disabled=tr.scrollLeft<4;nx.disabled=i===cards.length-1;}
-    pv.addEventListener('click',function(){tr.scrollBy({left:-step(),behavior:'smooth'})});
-    nx.addEventListener('click',function(){tr.scrollBy({left:step(),behavior:'smooth'})});
-    tr.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);upd();
-  });
-  var toc=document.querySelector('.toc'),bar=null;document.documentElement.style.setProperty('--tb','12px');
-  function setTb(){if(bar)document.documentElement.style.setProperty('--tb',bar.offsetHeight+'px')}
-  setTb();window.addEventListener('resize',setTb);
-  window.addEventListener('scroll',function(){
-    var lim=bar?bar.offsetHeight:12;
-    toc.classList.toggle('stuck',window.innerWidth<=900&&toc.getBoundingClientRect().top<=lim+1&&window.scrollY>200);
-  },{passive:true});
-  var links=[].slice.call(document.querySelectorAll('.toc a')),map={};
-  links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a});
-  if('IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){
-      if(e.isIntersecting){links.forEach(function(a){a.classList.remove('active')});var a=map[e.target.id];if(a){a.classList.add('active');
-        if(toc.scrollWidth>toc.clientWidth){toc.scrollTo({left:a.offsetLeft-toc.clientWidth/2+a.offsetWidth/2,behavior:'smooth'});}}}
-    })},{rootMargin:'-30% 0px -60% 0px'});
-    document.querySelectorAll('main .sec').forEach(function(s){io.observe(s)});
-  }
-})();
-</script>
-<!-- ──────────────────────────────────────
-     GLASS NAV
-─────────────────────────────────────────── -->
-<nav class="glass-nav">
-  <a href="index.html" class="nav-link">Home</a>
-  <a href="index.html#work" class="nav-link active">Work</a>
-  <a href="about.html" class="nav-link">About</a>
-  <a href="Adi_Mizrahi_Resume.pdf" target="_blank" rel="noopener" class="nav-link">CV</a>
-  <div class="nav-divider"></div>
-  <div class="nav-contact-wrap">
-    <button class="nav-cta" id="contactBtn" aria-haspopup="true" aria-expanded="false">Contact +</button>
-    <div class="contact-menu" id="contactMenu" role="menu" aria-hidden="true">
-      <a class="contact-item" href="https://www.linkedin.com/in/adi-mizrahi/" target="_blank" rel="noopener" role="menuitem">LinkedIn</a>
-      <button class="contact-item" type="button" role="menuitem" data-copy="adimizrahi66@gmail.com">Email<span class="contact-hint">adimizrahi66@gmail.com</span></button>
-      <button class="contact-item" type="button" role="menuitem" data-copy="+972 544304626">Phone<span class="contact-hint">+972 54-430-4626</span></button>
-    </div>
-  </div>
-</nav>
-<script>
-  (function () {
-    const btn = document.getElementById('contactBtn');
-    const menu = document.getElementById('contactMenu');
-    if (!btn || !menu) return;
-    const close = () => {
-      menu.classList.remove('open');
-      btn.setAttribute('aria-expanded', 'false');
-      menu.setAttribute('aria-hidden', 'true');
-    };
-    btn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const open = menu.classList.toggle('open');
-      btn.setAttribute('aria-expanded', String(open));
-      menu.setAttribute('aria-hidden', String(!open));
-    });
-    menu.querySelectorAll('[data-copy]').forEach((el) => {
-      el.addEventListener('click', async (e) => {
-        e.stopPropagation();
-        const val = el.getAttribute('data-copy');
-        try { await navigator.clipboard.writeText(val); }
-        catch (err) {
-          const t = document.createElement('textarea');
-          t.value = val; document.body.appendChild(t); t.select();
-          document.execCommand('copy'); document.body.removeChild(t);
-        }
-        el.classList.add('copied');
-        setTimeout(() => el.classList.remove('copied'), 1400);
-      });
-    });
-    document.addEventListener('click', (e) => {
-      if (!menu.contains(e.target) && e.target !== btn) close();
-    });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
-    window.addEventListener('scroll', () => { if (menu.classList.contains('open')) close(); }, { passive: true });
-  })();
-</script>
+<main class="main" style="display: flex; flex-direction: column; gap: 86px">
+<section id="background" style="scroll-margin-top: 96px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center">
+<div style="background: #E2DED6; border-radius: 999px; padding: 10px 24px; font-size: 16px; font-weight: 500; color: #5A544C">Background</div>
+<h2 class="h2" style="margin: 0; max-width: 28em; font-size: 34px; letter-spacing: -.02em; line-height: 1.28; font-weight: 600">One camp a year. Decisions that shape a soldier's path.</h2>
+<p style="margin: 0; max-width: 640px; font-size: 17px; line-height: 1.7; color: #5A544C">Assessors follow candidates through a series of field stations, and their scores decide who joins the unit.</p>
+</div>
+<div class="stack" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px">
+<div style="background: #E2DED6; border-radius: 28px; padding: 36px; display: flex; flex-direction: column; justify-content: center; gap: 14px">
+<h3 style="margin: 0; font-size: 26px; font-weight: 600; letter-spacing: -.02em; line-height: 1.25">The sorting camp</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.65; color: #5A544C">Everything happens outdoors, fast and under pressure. Assessors watch, compare and score at the same time, each one at a separate station.</p>
+</div>
+<img src="cs-media/un-camp-c7d6.webp" alt="An assessor at the camp, standing by a line of candidates" style="display: block; width: 100%; height: 400px; object-fit: cover; object-position: center 70%; border-radius: 28px">
+</div>
+</section>
 
+<section id="problem" style="scroll-margin-top: 96px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center">
+<div style="background: #E2DED6; border-radius: 999px; padding: 10px 24px; font-size: 16px; font-weight: 500; color: #5A544C">The problem</div>
+<h2 class="h2" style="margin: 0; max-width: 28em; font-size: 34px; letter-spacing: -.02em; line-height: 1.28; font-weight: 600">Every score lived on paper until the camp was over.</h2>
+<p style="margin: 0; max-width: 640px; font-size: 17px; line-height: 1.7; color: #5A544C">Assessors tracked fast-moving candidates by hand, at separate stations, and only combined their data at the very end.</p>
+</div>
+<div class="pan" style="background: #E2DED6; border-radius: 28px; padding: 28px 100px; overflow: hidden">
+<div class="mob"><svg class="ac" viewBox="0 0 302 302" role="img" aria-label="Before, paper scores from every station meet in a 3-hour meeting. After, one tablet app collects them into live scores and a 30-minute meeting." font-family="Poppins, system-ui, sans-serif" style="display: block; width: 100%; height: auto; overflow: visible"><rect x="1" y="1" width="72" height="40" rx="12" fill="#FFFFFF" stroke="#D3CEC5" stroke-width="1.5"/><text x="37" y="25.5" font-size="12.5" font-weight="500" fill="#0C0B0A" text-anchor="middle">Station 1</text><rect x="77" y="1" width="72" height="40" rx="12" fill="#FFFFFF" stroke="#D3CEC5" stroke-width="1.5"/><text x="113" y="25.5" font-size="12.5" font-weight="500" fill="#0C0B0A" text-anchor="middle">Station 2</text><rect x="153" y="1" width="72" height="40" rx="12" fill="#FFFFFF" stroke="#D3CEC5" stroke-width="1.5"/><text x="189" y="25.5" font-size="12.5" font-weight="500" fill="#0C0B0A" text-anchor="middle">Station 3</text><rect x="229" y="1" width="72" height="40" rx="12" fill="#FFFFFF" stroke="#D3CEC5" stroke-width="1.5"/><text x="265" y="25.5" font-size="12.5" font-weight="500" fill="#0C0B0A" text-anchor="middle">Station 4</text><g style="animation-name: loOld"><g fill="none" stroke="#8F8880" stroke-width="1.75" stroke-linecap="round" stroke-dasharray="5 6"><path d="M37 45C37 125.5 151 109.5 151 190"/><path d="M113 45C113 125.5 151 109.5 151 190"/><path d="M189 45C189 125.5 151 109.5 151 190"/><path d="M265 45C265 125.5 151 109.5 151 190"/></g><rect x="41" y="194" width="220" height="72" rx="18" fill="#F5F3EF" stroke="#D3CEC5" stroke-width="1.5"/><text x="151" y="227" font-size="17" font-weight="600" fill="#0C0B0A" text-anchor="middle">3-hour meeting</text><text x="151" y="248" font-size="12.5" font-weight="400" fill="#5A544C" text-anchor="middle">to align paper scores</text><text x="151" y="296" font-size="12" font-weight="500" fill="#5A544C" text-anchor="middle">Before</text></g><g style="animation-name: loB"><g fill="none" stroke="#1E6A64" stroke-width="1.75" stroke-linecap="round" stroke-dasharray="5 6"><path d="M37 45C37 71.5 151 55.5 151 82"/><path d="M113 45C113 71.5 151 55.5 151 82"/><path d="M189 45C189 71.5 151 55.5 151 82"/><path d="M265 45C265 71.5 151 55.5 151 82"/></g></g><g style="animation-name: loA; filter: drop-shadow(0 6px 14px rgba(60,45,30,.14))"><rect x="61" y="86" width="180" height="74" rx="16" fill="#0C0B0A"/><rect x="69" y="94" width="164" height="58" rx="9" fill="#FFFFFF"/><text x="151" y="120" font-size="15" font-weight="600" fill="#0C0B0A" text-anchor="middle">One tablet app</text><text x="151" y="139" font-size="12" font-weight="400" fill="#5A544C" text-anchor="middle">at every station</text></g><g style="animation-name: loA"><text x="151" y="296" font-size="12" font-weight="500" fill="#5A544C" text-anchor="middle">After</text></g><g style="animation-name: loB"><g fill="none" stroke="#1E6A64" stroke-width="1.75" stroke-linecap="round" stroke-dasharray="5 6"><path d="M151 165V190"/></g></g><g style="animation-name: loC; filter: drop-shadow(0 6px 14px rgba(60,45,30,.14))"><rect x="41" y="194" width="220" height="72" rx="18" fill="#FFFFFF" stroke="#1E6A64" stroke-width="2"/><text x="151" y="227" font-size="17" font-weight="600" fill="#0C0B0A" text-anchor="middle">Live scores</text><text x="151" y="248" font-size="12.5" font-weight="400" fill="#5A544C" text-anchor="middle">and a 30-minute meeting</text></g><g style="animation-name: loD"><circle cx="258" cy="197" r="13" fill="#2F7D5B" stroke="#FFFFFF" stroke-width="2.5"/><path d="M252 197l4.500 4.500 7.500-8.500" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g></svg></div><div class="acw"><div class="acs" style="position: relative">
+<svg class="ac" viewBox="0 14 976 336" role="img" aria-label="Before, paper scores from every station meet in a 3-hour meeting. After, one tablet app collects them into live scores and a 30-minute meeting." font-family="Poppins, system-ui, sans-serif" style="display: block; width: 100%; height: auto; overflow: visible">
+<rect x="14" y="24" width="150" height="58" rx="14" fill="#FFFFFF" stroke="#D3CEC5" stroke-width="1.5"></rect><path d="M32 44h14M32 53h14M32 62h9" stroke="#8F8880" stroke-width="2" stroke-linecap="round"></path><text x="60" y="59" font-size="16" font-weight="500" fill="#0C0B0A" text-anchor="start">Station 1</text><rect x="14" y="106" width="150" height="58" rx="14" fill="#FFFFFF" stroke="#D3CEC5" stroke-width="1.5"></rect><path d="M32 126h14M32 135h14M32 144h9" stroke="#8F8880" stroke-width="2" stroke-linecap="round"></path><text x="60" y="141" font-size="16" font-weight="500" fill="#0C0B0A" text-anchor="start">Station 2</text><rect x="14" y="188" width="150" height="58" rx="14" fill="#FFFFFF" stroke="#D3CEC5" stroke-width="1.5"></rect><path d="M32 208h14M32 217h14M32 226h9" stroke="#8F8880" stroke-width="2" stroke-linecap="round"></path><text x="60" y="223" font-size="16" font-weight="500" fill="#0C0B0A" text-anchor="start">Station 3</text><rect x="14" y="270" width="150" height="58" rx="14" fill="#FFFFFF" stroke="#D3CEC5" stroke-width="1.5"></rect><path d="M32 290h14M32 299h14M32 308h9" stroke="#8F8880" stroke-width="2" stroke-linecap="round"></path><text x="60" y="305" font-size="16" font-weight="500" fill="#0C0B0A" text-anchor="start">Station 4</text>
+<g style="animation-name: loOld; opacity: 0"><g fill="none" stroke="#8F8880" stroke-width="2" stroke-linecap="round" stroke-dasharray="7 7"><path d="M168 53C420 53 440 176 676 176"></path><path d="M168 135C420 135 440 176 676 176"></path><path d="M168 217C420 217 440 176 676 176"></path><path d="M168 299C420 299 440 176 676 176"></path></g><rect x="680" y="116" width="274" height="120" rx="20" fill="#F5F3EF" stroke="#D3CEC5" stroke-width="1.5"></rect><text x="817" y="170" font-size="22" font-weight="600" fill="#0C0B0A" text-anchor="middle">3-hour meeting</text><text x="817" y="200" font-size="15" font-weight="400" fill="#5A544C" text-anchor="middle">to align paper scores</text><text x="440" y="342" font-size="14" font-weight="400" fill="#5A544C" text-anchor="middle">Before</text></g>
+<g style="animation-name: loB"><g fill="none" stroke="#1E6A64" stroke-width="2" stroke-linecap="round" stroke-dasharray="7 7"><path d="M168 53C260 53 270 176 358 176"></path><path d="M168 135C260 135 270 176 358 176"></path><path d="M168 217C260 217 270 176 358 176"></path><path d="M168 299C260 299 270 176 358 176"></path></g></g>
+<g style="animation-name: loA; filter: drop-shadow(0 8px 18px rgba(60,45,30,.16))"><rect x="362" y="98" width="220" height="156" rx="20" fill="#0C0B0A"></rect><rect x="374" y="110" width="196" height="132" rx="10" fill="#FFFFFF"></rect><text x="472" y="172" font-size="19" font-weight="600" fill="#0C0B0A" text-anchor="middle">One tablet app</text><text x="472" y="198" font-size="14" font-weight="400" fill="#5A544C" text-anchor="middle">at every station</text><text x="472" y="284" font-size="14" font-weight="400" fill="#5A544C" text-anchor="middle">After</text></g>
+<g style="animation-name: loB"><g fill="none" stroke="#1E6A64" stroke-width="2" stroke-linecap="round" stroke-dasharray="7 7"><path d="M586 176H676"></path></g></g>
+<g style="animation-name: loC; filter: drop-shadow(0 8px 18px rgba(60,45,30,.16))"><rect x="680" y="116" width="274" height="120" rx="20" fill="#FFFFFF" stroke="#1E6A64" stroke-width="2"></rect><text x="817" y="170" font-size="22" font-weight="600" fill="#0C0B0A" text-anchor="middle">Live scores</text><text x="817" y="200" font-size="15" font-weight="400" fill="#5A544C" text-anchor="middle">and a 30-minute meeting</text></g>
+<g style="animation-name: loD"><circle cx="954" cy="118" r="18" fill="#2F7D5B" stroke="#FFFFFF" stroke-width="3"></circle><path d="M946 118l6 6 10-11" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></g>
+</svg>
+</div></div>
+</div>
+</section>
+
+<section id="challenge" style="scroll-margin-top: 96px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center">
+<div style="background: #E2DED6; border-radius: 999px; padding: 10px 24px; font-size: 16px; font-weight: 500; color: #5A544C">The challenge</div>
+<h2 class="h2" style="margin: 0; max-width: 28em; font-size: 34px; letter-spacing: -.02em; line-height: 1.28; font-weight: 600">How do we digitise a camp that never stops moving?</h2>
+<p style="margin: 0; max-width: 640px; font-size: 17px; line-height: 1.7; color: #5A544C">Paper is quick, familiar and works anywhere. The app had to be just as easy, outdoors and under pressure.</p>
+</div>
+<div class="pan stack" style="background: #E2DED6; border-radius: 28px; padding: 20px 20px 20px 44px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 44px; align-items: center">
+<div style="display: flex; flex-direction: column; align-items: flex-start; gap: 14px">
+<div style="background: #1E6A64; border-radius: 999px; padding: 6px 16px; font-size: 14px; font-weight: 600; color: #FFFFFF">Main goal</div>
+<div style="text-wrap: balance; font-size: 30px; font-weight: 600; letter-spacing: -.02em; line-height: 1.25; color: #0C0B0A">Replace the 3-hour sync meeting with data that arrives already aligned</div>
+</div>
+<div data-ref="chartRef" style="background: #F5F3EF; border-radius: 20px; padding: 16px">
+<svg viewBox="0 0 560 176" fill="none" role="img" aria-label="Three hours of meeting at the end of the camp" font-family="Poppins, system-ui, sans-serif" style="display: block; width: 100%; height: auto"><text x="22" y="28" font-size="15" font-weight="500" fill="#5A544C" text-anchor="start">End-of-camp meeting</text><rect data-grow="200" x="22" y="46" width="164" height="84" rx="14" fill="#1E6A64" fill-opacity="0.35"></rect><g data-fade="700"><text x="104" y="98" font-size="20" font-weight="600" fill="#0C0B0A" text-anchor="middle">1 hour</text></g><rect data-grow="650" x="196" y="46" width="164" height="84" rx="14" fill="#1E6A64" fill-opacity="0.6"></rect><g data-fade="1150"><text x="278" y="98" font-size="20" font-weight="600" fill="#FFFFFF" text-anchor="middle">2 hours</text></g><rect data-grow="1100" x="370" y="46" width="164" height="84" rx="14" fill="#1E6A64" fill-opacity="1"></rect><g data-fade="1600"><text x="452" y="98" font-size="20" font-weight="600" fill="#FFFFFF" text-anchor="middle">3 hours</text></g><path data-draw="1700 700" d="M24 152H532" stroke="#0C0B0A" stroke-width="3" stroke-linecap="round"></path></svg>
+
+</div>
+</div>
+</section>
+
+<div data-ref="questionsRef" style="display: flex; flex-direction: column; gap: 12px">
+<div style="text-align: center; font-size: 16px; letter-spacing: -.01em; color: #1E6A64">The challenge came down to two questions</div>
+<svg class="side" viewBox="0 0 1160 48" fill="none" aria-hidden="true" style="display: block; width: 100%; height: auto; margin-bottom: -12px"><g stroke="#1E6A64" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M580 4V22"></path><path d="M284 48V36Q284 22 298 22H862Q876 22 876 36V48"></path></g></svg>
+<div class="stack" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px">
+<div style="display: flex; justify-content: center; padding: 0 12px; text-align: center"><div style="max-width: 420px; text-wrap: balance; font-size: 28px; font-weight: 300; letter-spacing: -.025em; line-height: 1.3; padding-top: 12px">How do we <strong style="font-weight: 600">capture scores without slowing assessors down?</strong></div></div>
+<div style="display: flex; justify-content: center; padding: 0 12px; text-align: center"><div style="max-width: 420px; text-wrap: balance; font-size: 28px; font-weight: 300; letter-spacing: -.025em; line-height: 1.3; padding-top: 12px">How do we <strong style="font-weight: 600">save time and still keep the decision human?</strong></div></div>
+</div>
+</div>
+
+<section id="research" style="scroll-margin-top: 96px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center">
+<div style="background: #E2DED6; border-radius: 999px; padding: 10px 24px; font-size: 16px; font-weight: 500; color: #5A544C">Research</div>
+<h2 class="h2" style="margin: 0; max-width: 28em; font-size: 34px; letter-spacing: -.02em; line-height: 1.28; font-weight: 600">Watching the camp run before designing anything.</h2>
+<p style="margin: 0; max-width: 640px; font-size: 17px; line-height: 1.7; color: #5A544C">I interviewed the director board, commanders and assessors, then observed the live camp on the ground.</p>
+</div>
+<div class="rs" style="position: relative; height: 720px">
+<div style="position: absolute; left: 260px; top: 0; width: 640px; box-sizing: border-box; background: #FFFFFF; border-radius: 24px; padding: 22px; box-shadow: 0 24px 48px -20px rgba(60,45,30,.32), 0 2px 8px rgba(60,45,30,.06)"><img src="cs-media/un-map-50a7.webp" alt="Affinity map of the field notes" style="display: block; width: 100%; height: auto; aspect-ratio: 1700 / 1174; border-radius: 0px"></div>
+<svg class="side" viewBox="0 0 1160 720" fill="none" aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 1160px; height: 720px; pointer-events: none"><g stroke="#1E6A64" stroke-width="2" stroke-linecap="round"><path d="M208 92H268"></path><circle cx="268" cy="92" r="4.5" fill="#1E6A64" stroke="#FFFFFF" stroke-width="2"></circle><path d="M208 300H268"></path><circle cx="268" cy="300" r="4.5" fill="#1E6A64" stroke="#FFFFFF" stroke-width="2"></circle><path d="M952 92H892"></path><circle cx="892" cy="92" r="4.5" fill="#1E6A64" stroke="#FFFFFF" stroke-width="2"></circle><path d="M952 300H892"></path><circle cx="892" cy="300" r="4.5" fill="#1E6A64" stroke="#FFFFFF" stroke-width="2"></circle></g></svg>
+<div style="position: absolute; left: 0; text-align: right; top: 79px; width: 196px">
+<div style="font-size: 16px; font-weight: 600; letter-spacing: -.01em; color: #1E6A64">The journey</div>
+<div style="text-wrap: balance; font-size: 15px; line-height: 1.5; color: #5A544C">What happens from the first station to the last?</div>
+</div>
+<div style="position: absolute; left: 0; text-align: right; top: 287px; width: 196px">
+<div style="font-size: 16px; font-weight: 600; letter-spacing: -.01em; color: #1E6A64">Status</div>
+<div style="text-wrap: balance; font-size: 15px; line-height: 1.5; color: #5A544C">Who dropped out, and who is at the clinic?</div>
+</div>
+<div style="position: absolute; right: 0; top: 79px; width: 196px">
+<div style="font-size: 16px; font-weight: 600; letter-spacing: -.01em; color: #1E6A64">Under pressure</div>
+<div style="text-wrap: balance; font-size: 15px; line-height: 1.5; color: #5A544C">What do assessors need at a glance?</div>
+</div>
+<div style="position: absolute; right: 0; top: 287px; width: 196px">
+<div style="font-size: 16px; font-weight: 600; letter-spacing: -.01em; color: #1E6A64">The summary</div>
+<div style="text-wrap: balance; font-size: 15px; line-height: 1.5; color: #5A544C">Which data matters most in the final meeting?</div>
+</div>
+<div style="position: absolute; left: 24px; top: 508px; width: 316px; box-sizing: border-box; transform: rotate(-4deg); background: #FFFFFF; border-radius: 20px; padding: 20px 22px 22px; box-shadow: 0 24px 48px -20px rgba(60,45,30,.32), 0 2px 8px rgba(60,45,30,.06)">
+<div style="display: flex; align-items: center; gap: 12px">
+<div style="flex: none; width: 42px; height: 42px; border-radius: 50%; background: #2F7D5B; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v10l-5 6H5zM14 20v-6h5"></path></svg></div>
+<div style="line-height: 1.35"><div style="font-size: 16px; font-weight: 600">Field note</div><div style="font-size: 13px; color: #6E675E">At the run station</div></div>
+</div>
+<p style="margin: 12px 0 0; font-size: 16px; line-height: 1.5; color: #0C0B0A">The assessor ranks candidates <strong style="font-weight: 600; color: #1E6A64">by the order in which they arrived</strong>.</p>
+</div>
+<div style="position: absolute; left: 422px; top: 526px; width: 316px; box-sizing: border-box; transform: rotate(1.5deg); background: #FFFFFF; border-radius: 20px; padding: 20px 22px 22px; box-shadow: 0 24px 48px -20px rgba(60,45,30,.32), 0 2px 8px rgba(60,45,30,.06)">
+<div style="display: flex; align-items: center; gap: 12px">
+<div style="flex: none; width: 42px; height: 42px; border-radius: 50%; background: #0C0B0A; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"></path><circle cx="12" cy="12" r="2.5"></circle></svg></div>
+<div style="line-height: 1.35"><div style="font-size: 16px; font-weight: 600">Field note</div><div style="font-size: 13px; color: #6E675E">During the camp</div></div>
+</div>
+<p style="margin: 12px 0 0; font-size: 16px; line-height: 1.5; color: #0C0B0A">At any minute, the assessor needs to know <strong style="font-weight: 600; color: #1E6A64">the status of each candidate</strong>.</p>
+</div>
+<div style="position: absolute; right: 24px; top: 508px; width: 316px; box-sizing: border-box; transform: rotate(4deg); background: #FFFFFF; border-radius: 20px; padding: 20px 22px 22px; box-shadow: 0 24px 48px -20px rgba(60,45,30,.32), 0 2px 8px rgba(60,45,30,.06)">
+<div style="display: flex; align-items: center; gap: 12px">
+<div style="flex: none; width: 42px; height: 42px; border-radius: 50%; background: #6B5B95; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3"></path></svg></div>
+<div style="line-height: 1.35"><div style="font-size: 16px; font-weight: 600">Field note</div><div style="font-size: 13px; color: #6E675E">On fairness</div></div>
+</div>
+<p style="margin: 12px 0 0; font-size: 16px; line-height: 1.5; color: #0C0B0A">To avoid bias, <strong style="font-weight: 600; color: #1E6A64">no candidate may stand out</strong> from the others on screen.</p>
+</div>
+</div>
+</section>
+
+<section id="insight" style="scroll-margin-top: 96px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center">
+<div style="background: #E2DED6; border-radius: 999px; padding: 10px 24px; font-size: 16px; font-weight: 500; color: #5A544C">Key insight</div>
+<h2 class="h2b" style="margin: 0; max-width: 15em; font-size: 60px; letter-spacing: -.035em; line-height: 1.1; font-weight: 600">The key screen only showed up in the field.</h2>
+<p style="margin: 0; max-width: 640px; font-size: 17px; line-height: 1.7; color: #5A544C">At the sprint station, assessors scribbled circles and numbers to track arrival order. I only saw it by watching the camp live.</p>
+</div>
+<div class="pan" style="background: #E2DED6; border-radius: 28px; padding: 44px 48px; overflow: hidden">
+<div class="stack" style="display: grid; grid-template-columns: 300px 100px minmax(0, 1fr); gap: 28px; align-items: center">
+<div style="transform: rotate(-3deg); background: #FFFFFF; border-radius: 16px; padding: 12px; box-shadow: 0 24px 48px -20px rgba(60,45,30,.32), 0 2px 8px rgba(60,45,30,.06)"><img src="cs-media/un-paper-8a21.webp" alt="Hand-drawn circles and numbers tracking the race order" style="display: block; width: 100%; height: auto; aspect-ratio: 404 / 356; border-radius: 8px"><div style="padding: 10px 4px 2px; text-align: center; font-size: 14px; color: #5A544C">Before: arrival order on paper</div></div>
+<svg class="side" viewBox="0 0 100 72" width="100" height="72" fill="none" aria-hidden="true" style="display: block"><g stroke="#1E6A64" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 52C28 14 62 12 92 38"></path><path d="M71 38L92 38L90 17"></path></g></svg>
+<div style="background: #0C0B0A; border-radius: 30px; padding: 16px; box-shadow: 0 24px 60px -20px rgba(60,45,30,.35)"><div style="border-radius: 16px; overflow: hidden"><div style="position: relative"><img src="cs-media/un-r0-d4a7.webp" alt="The running station: tap candidates in the order they arrive" style="display: block; width: 100%; height: auto; aspect-ratio: 1500 / 1048; border-radius: 0px"><img src="cs-media/un-r1-6e0f.webp" alt="" style="position: absolute; left: 0; top: 0; display: block; width: 100%; height: 100%; animation: rs1 4.5s step-end infinite"><img src="cs-media/un-r2-1d87.webp" alt="" style="position: absolute; left: 0; top: 0; display: block; width: 100%; height: 100%; animation: rs2 4.5s step-end infinite"><img src="cs-media/un-r3-52a9.webp" alt="" style="position: absolute; left: 0; top: 0; display: block; width: 100%; height: 100%; animation: rs3 4.5s step-end infinite"><img src="cs-media/un-r4-17d5.webp" alt="" style="position: absolute; left: 0; top: 0; display: block; width: 100%; height: 100%; animation: rs4 4.5s step-end infinite"></div></div></div>
+</div>
+</div>
+</section>
+
+<section id="solution" style="scroll-margin-top: 96px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center">
+<div style="background: #E2DED6; border-radius: 999px; padding: 10px 24px; font-size: 16px; font-weight: 500; color: #5A544C">The solution</div>
+<h2 class="h2" style="margin: 0; max-width: 28em; font-size: 34px; letter-spacing: -.02em; line-height: 1.28; font-weight: 600">Built for a tablet, outdoors, under pressure.</h2>
+<p style="margin: 0; max-width: 640px; font-size: 17px; line-height: 1.7; color: #5A544C">Each screen follows one step of the real camp, so complex data entry becomes a few taps.</p>
+</div>
+<div style="max-width: 860px; width: 100%; margin: 0 auto"><div style="background: #0C0B0A; border-radius: 30px; padding: 16px; box-shadow: 0 24px 60px -20px rgba(60,45,30,.35)"><div style="border-radius: 16px; overflow: hidden"><video data-ref="loopVideo" src="cs-media/un-video-e61d.mp4" poster="cs-media/un-poster-5cfc.webp" autoplay muted loop playsinline aria-label="Rating a candidate, switching station, and ranking the running station" style="display: block; width: 100%; height: auto; aspect-ratio: 958 / 666; border-radius: 0; background: #F3F5F5"></video></div></div>
+</div><div class="stack" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px">
+<div style="background: #E2DED6; border-radius: 28px; padding: 28px 26px; display: flex; flex-direction: column; gap: 10px">
+<div style="margin-bottom: 8px; font-size: 14px; font-weight: 500; color: #1E6A64">01</div>
+<h3 style="margin: 0; font-size: 21px; font-weight: 600; letter-spacing: -.015em; line-height: 1.25">Sized for fingers</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.65; color: #5A544C">Large buttons and sliders, made for touch and not for a cursor.</p>
+</div>
+<div style="background: #E2DED6; border-radius: 28px; padding: 28px 26px; display: flex; flex-direction: column; gap: 10px">
+<div style="margin-bottom: 8px; font-size: 14px; font-weight: 500; color: #1E6A64">02</div>
+<h3 style="margin: 0; font-size: 21px; font-weight: 600; letter-spacing: -.015em; line-height: 1.25">Everyone in view</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.65; color: #5A544C">A candidate list stays on screen, one tap away.</p>
+</div>
+<div style="background: #E2DED6; border-radius: 28px; padding: 28px 26px; display: flex; flex-direction: column; gap: 10px">
+<div style="margin-bottom: 8px; font-size: 14px; font-weight: 500; color: #1E6A64">03</div>
+<h3 style="margin: 0; font-size: 21px; font-weight: 600; letter-spacing: -.015em; line-height: 1.25">One screen per station</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.65; color: #5A544C">The station and its form sit together, so the flow never breaks.</p>
+</div>
+<div style="background: #E2DED6; border-radius: 28px; padding: 28px 26px; display: flex; flex-direction: column; gap: 10px">
+<div style="margin-bottom: 8px; font-size: 14px; font-weight: 500; color: #1E6A64">04</div>
+<h3 style="margin: 0; font-size: 21px; font-weight: 600; letter-spacing: -.015em; line-height: 1.25">Quick switching</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.65; color: #5A544C">Move between the day's stations from the top corner.</p>
+</div>
+</div>
+</section>
+
+<section id="iterations" style="scroll-margin-top: 96px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center">
+<h2 class="h2" style="margin: 0; max-width: 28em; font-size: 34px; letter-spacing: -.02em; line-height: 1.28; font-weight: 600">From a familiar table to a flow built for the field.</h2>
+<p style="margin: 0; max-width: 640px; font-size: 17px; line-height: 1.7; color: #5A544C">I sketched three layouts by hand, then moved the strongest ideas to the screen.</p>
+</div>
+<div class="stack" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px">
+<div style="background: #E2DED6; border: 2px solid transparent; border-radius: 28px; padding: 20px 20px 28px; display: flex; flex-direction: column; gap: 12px">
+<img src="cs-media/un-sketch-0a41.webp" alt="Hand-drawn sketches of three evaluation page layouts" style="display: block; width: 100%; height: 210px; object-fit: contain; object-position: center; border-radius: 16px; background: #FFFFFF">
+<div style="margin-top: 8px; min-height: 27px; display: flex; justify-content: space-between; align-items: center"><span style="font-size: 14px; font-weight: 500; color: #6E675E">Sketches</span></div>
+<h3 style="margin: 0; font-size: 21px; font-weight: 600; letter-spacing: -.015em; line-height: 1.25">Three ways to lay it out</h3>
+<p style="margin: 0 0 auto; font-size: 15px; line-height: 1.65; color: #5A544C">Different ways to arrange the candidate list and the form.</p><div style="margin-top: 4px; border-top: 1px solid #C9C3B8; padding-top: 16px; display: flex; align-items: flex-start; gap: 8px; font-size: 13px; line-height: 1.6; color: #20664A"><svg role="img" aria-label="Benefit" width="18" height="18" viewBox="0 0 22 22" fill="none" stroke="#20664A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex: none; margin-top: 1px"><circle cx="11" cy="11" r="9.5"></circle><path d="M7 11.4l2.8 2.8 5.4-6"></path></svg><p style="margin: 0; min-width: 0">Every idea on paper, before any pixels.</p></div>
+</div>
+<div style="background: #E2DED6; border: 2px solid transparent; border-radius: 28px; padding: 20px 20px 28px; display: flex; flex-direction: column; gap: 12px">
+<img src="cs-media/un-it1-bfb1.webp" alt="First iteration: a score table on a tablet" style="display: block; width: 100%; height: 210px; object-fit: contain; object-position: center; border-radius: 16px; background: #F5F3EF">
+<div style="margin-top: 8px; min-height: 27px; display: flex; justify-content: space-between; align-items: center"><span style="font-size: 14px; font-weight: 500; color: #6E675E">Iteration 1</span></div>
+<h3 style="margin: 0; font-size: 21px; font-weight: 600; letter-spacing: -.015em; line-height: 1.25">A familiar grid</h3>
+<p style="margin: 0 0 auto; font-size: 15px; line-height: 1.65; color: #5A544C">A table, like the tools assessors already knew.</p><div style="margin-top: 4px; border-top: 1px solid #C9C3B8; padding-top: 16px; display: flex; align-items: flex-start; gap: 8px; font-size: 13px; line-height: 1.6; color: #DA0F00"><svg role="img" aria-label="Risk" width="18" height="18" viewBox="0 0 22 22" fill="none" stroke="#DA0F00" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex: none; margin-top: 1px"><circle cx="11" cy="11" r="9.5"></circle><path d="M7.8 7.8l6.4 6.4M14.2 7.8l-6.4 6.4"></path></svg><p style="margin: 0; min-width: 0">Didn't fit the activity in the field.</p></div>
+</div>
+<div style="background: #E2DED6; border: 2px solid #1E6A64; border-radius: 28px; padding: 20px 20px 28px; display: flex; flex-direction: column; gap: 12px">
+<img src="cs-media/un-it2-3a4b.webp" alt="Final design: candidate evaluation and running station" style="display: block; width: 100%; height: 210px; object-fit: contain; object-position: center; border-radius: 16px; background: #F5F3EF">
+<div style="margin-top: 8px; min-height: 27px; display: flex; justify-content: space-between; align-items: center"><span style="font-size: 14px; font-weight: 500; color: #6E675E">Final</span><span style="background: #1E6A64; color: #FFFFFF; border-radius: 999px; padding: 2px 12px; font-size: 13px; font-weight: 600">Chosen</span></div>
+<h3 style="margin: 0; font-size: 21px; font-weight: 600; letter-spacing: -.015em; line-height: 1.25">List, station and form</h3>
+<p style="margin: 0 0 auto; font-size: 15px; line-height: 1.65; color: #5A544C">Side navigation, a candidate list and the station on one screen.</p><div style="margin-top: 4px; border-top: 1px solid #C9C3B8; padding-top: 16px; display: flex; align-items: flex-start; gap: 8px; font-size: 13px; line-height: 1.6; color: #20664A"><svg role="img" aria-label="Benefit" width="18" height="18" viewBox="0 0 22 22" fill="none" stroke="#20664A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex: none; margin-top: 1px"><circle cx="11" cy="11" r="9.5"></circle><path d="M7 11.4l2.8 2.8 5.4-6"></path></svg><p style="margin: 0; min-width: 0">Follows the camp, step by step.</p></div>
+</div>
+</div>
+</section>
+
+<section id="happy-path" style="scroll-margin-top: 96px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center">
+<div style="background: #E2DED6; border-radius: 999px; padding: 10px 24px; font-size: 16px; font-weight: 500; color: #5A544C">The happy path</div>
+<h2 class="h2" style="margin: 0; max-width: 28em; font-size: 34px; letter-spacing: -.02em; line-height: 1.28; font-weight: 600">From the first station to the final review.</h2>
+<p style="margin: 0; max-width: 640px; font-size: 17px; line-height: 1.7; color: #5A544C">The app adds up the scores as they come in, so the final review starts from one shared view.</p>
+</div>
+<div class="pan" style="background: #E2DED6; border-radius: 28px; padding: 32px 48px; overflow: hidden">
+<img src="cs-media/un-dash-838c.webp" alt="Averaged scores for all candidates, and one candidate's details" style="display: block; width: 100%; height: auto; aspect-ratio: 2000 / 812; border-radius: 0px">
+</div>
+<div class="stack" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px">
+<div style="border-top: 1px solid #D3CEC5; padding-top: 20px; display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 14px; font-weight: 500; color: #1E6A64">1</div>
+<h3 style="margin: 0; font-size: 19px; font-weight: 600; letter-spacing: -.015em; line-height: 1.3">Pick a candidate</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #5A544C">From the list, always on screen.</p>
+</div>
+<div style="border-top: 1px solid #D3CEC5; padding-top: 20px; display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 14px; font-weight: 500; color: #1E6A64">2</div>
+<h3 style="margin: 0; font-size: 19px; font-weight: 600; letter-spacing: -.015em; line-height: 1.3">Assign the group</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #5A544C">Everyone is mapped before the first station.</p>
+</div>
+<div style="border-top: 1px solid #D3CEC5; padding-top: 20px; display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 14px; font-weight: 500; color: #1E6A64">3</div>
+<h3 style="margin: 0; font-size: 19px; font-weight: 600; letter-spacing: -.015em; line-height: 1.3">Score the station</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #5A544C">Tap values, or the order of arrival.</p>
+</div>
+<div style="border-top: 1px solid #D3CEC5; padding-top: 20px; display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 14px; font-weight: 500; color: #1E6A64">4</div>
+<h3 style="margin: 0; font-size: 19px; font-weight: 600; letter-spacing: -.015em; line-height: 1.3">Review with the board</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #5A544C">Live scores, already aligned.</p>
+</div>
+</div>
+</section>
+
+<section id="control" style="scroll-margin-top: 96px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center">
+<div style="background: #E2DED6; border-radius: 999px; padding: 10px 24px; font-size: 16px; font-weight: 500; color: #5A544C">Human control</div>
+<h2 class="h2" style="margin: 0; max-width: 28em; font-size: 34px; letter-spacing: -.02em; line-height: 1.28; font-weight: 600">The system does the math. A commander makes the call.</h2>
+<p style="margin: 0; max-width: 640px; font-size: 17px; line-height: 1.7; color: #5A544C">These scores decide a soldier's placement. Full automation would have created anxiety and distrust.</p>
+</div>
+<div class="stack" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px">
+<div style="background: #E2DED6; border-radius: 28px; padding: 28px 26px; display: flex; flex-direction: column; gap: 10px">
+<div style="margin-bottom: 8px; font-size: 14px; font-weight: 500; color: #1E6A64">Enforced order</div>
+<h3 style="margin: 0; font-size: 21px; font-weight: 600; letter-spacing: -.015em; line-height: 1.25">Scores unlock after field data</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.65; color: #5A544C">A candidate's summary score stays locked until the station data is in.</p>
+</div>
+<div style="background: #E2DED6; border-radius: 28px; padding: 28px 26px; display: flex; flex-direction: column; gap: 10px">
+<div style="margin-bottom: 8px; font-size: 14px; font-weight: 500; color: #1E6A64">Human sign-off</div>
+<h3 style="margin: 0; font-size: 21px; font-weight: 600; letter-spacing: -.015em; line-height: 1.25">A manual final check</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.65; color: #5A544C">When grading ends the row changes state, but a commander still signs off.</p>
+</div>
+</div>
+</section>
+
+<section id="impact" style="scroll-margin-top: 96px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center">
+<div style="background: #E2DED6; border-radius: 999px; padding: 10px 24px; font-size: 16px; font-weight: 500; color: #5A544C">Impact</div>
+<h2 class="h2b" style="margin: 0; max-width: 15em; font-size: 60px; letter-spacing: -.035em; line-height: 1.1; font-weight: 600">From paper and meetings to live data.</h2>
+</div>
+<div class="stack" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px">
+<div style="border-top: 1px solid #D3CEC5; padding-top: 28px; text-align: center">
+<div style="font-size: 88px; font-weight: 600; letter-spacing: -.05em; line-height: 1">30 min</div>
+<div style="margin-top: 14px; font-size: 16px; color: #5A544C">end-of-camp meeting, down from 3 hours</div>
+</div>
+<div style="border-top: 1px solid #D3CEC5; padding-top: 28px; text-align: center">
+<div style="font-size: 88px; font-weight: 600; letter-spacing: -.05em; line-height: 1">Live</div>
+<div style="margin-top: 14px; font-size: 16px; color: #5A544C">candidate scores, for the first time</div>
+</div>
+<div style="border-top: 1px solid #D3CEC5; padding-top: 28px; text-align: center">
+<div style="font-size: 88px; font-weight: 600; letter-spacing: -.05em; line-height: 1">0</div>
+<div style="margin-top: 14px; font-size: 16px; color: #5A544C">paper logs at the camp</div>
+</div>
+</div>
+</section>
+
+</main>
+
+<div style="height: 86px"></div>
+<nav class="stack" aria-label="More case studies" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<a href="seller-platform.html" style="background: #E2DED6; border-radius: 28px; padding: 26px; display: flex; flex-direction: column; gap: 6px; text-decoration: none">
+<span style="font-size: 13px; color: #6E675E">← Previous</span>
+<span style="font-size: 20px; font-weight: 600; color: #0C0B0A">Seller Platform</span>
+<span style="font-size: 14px; color: #5A544C">Product Design · SaaS · B2B</span>
+</a>
+<a href="copycat-v2.html" style="background: #E2DED6; border-radius: 28px; padding: 26px; display: flex; flex-direction: column; gap: 6px; text-decoration: none">
+<span style="font-size: 13px; color: #6E675E">Next →</span>
+<span style="font-size: 20px; font-weight: 600; color: #0C0B0A">CopyCat</span>
+<span style="font-size: 14px; color: #5A544C">Internal AI platform</span>
+</a>
+</nav>
+</div>
+</div>
 <script>
-  (function () {
-    var nav = document.querySelector('.glass-nav');
-    if (!nav) return;
-    var lastY = window.pageYOffset;
-    window.addEventListener('scroll', function () {
-      var y = window.pageYOffset;
-      if (y > lastY && y > 120) {
-        nav.classList.add('nav-hidden');
-      } else {
-        nav.classList.remove('nav-hidden');
-      }
-      lastY = y;
-    }, { passive: true });
-  })();
-</script>
-<script>
-  (function () {
-    var lb = document.createElement('div');
-    lb.className = 'lightbox';
-    lb.innerHTML = '<img loading="lazy" decoding="async" alt="">';
-    document.body.appendChild(lb);
-    var big = lb.querySelector('img');
-    document.querySelectorAll('img.zoomable').forEach(function (img) {
-      img.addEventListener('click', function () {
-        big.src = img.src; big.alt = img.alt;
-        lb.classList.add('open');
-      });
-    });
-    lb.addEventListener('click', function () { lb.classList.remove('open'); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') lb.classList.remove('open'); });
-  })();
+class DCLogic { setState(s) { Object.assign(this.state, typeof s === 'function' ? s(this.state) : s); } }
+class Component extends DCLogic {
+  state = { contactOpen: false };
+  // Plays an entrance each time the element scrolls into view. Without motion the finished state shows.
+  onScroll(build, ratio) {
+    let io = null, anims = [];
+    return (el) => {
+      if (io) { io.disconnect(); io = null; anims.forEach((a) => a.cancel()); anims = []; }
+      if (!el || !el.animate || !window.IntersectionObserver) return;
+      if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      let played = false;
+      const reset = () => {
+        anims.forEach((a) => a.cancel());
+        anims = build(el);
+        anims.forEach((a) => { a.pause(); a.currentTime = 0; });
+        played = false;
+      };
+      io = new IntersectionObserver((list) => {
+        const e = list[list.length - 1];
+        if (!e.isIntersecting) { reset(); return; }
+        if (!anims.length) reset();
+        if (!played && e.intersectionRatio >= ratio) { played = true; anims.forEach((a) => a.play()); }
+      }, { threshold: [0, ratio] });
+      io.observe(el);
+    };
+  }
+  draw(path, duration, delay, easing) {
+    const L = path.getTotalLength();
+    return path.animate([{ strokeDasharray: L + ' ' + L, strokeDashoffset: L }, { strokeDasharray: L + ' ' + L, strokeDashoffset: 0 }], { duration, delay, easing, fill: 'backwards' });
+  }
+  loopVideo = (el) => {
+    if (!el) return;
+    el.muted = true;
+    el.defaultMuted = true;
+    el.loop = true;
+    el.playsInline = true;
+    const go = () => { const p = el.play(); if (p && p.catch) p.catch(() => {}); };
+    el.onended = () => { el.currentTime = 0; go(); };
+    el.oncanplay = () => { el.oncanplay = null; go(); };
+    if (el.readyState >= 3) go();
+  };
+  // data-draw="delay duration", data-grow, data-pop and data-fade="delay" (ms) animate the chart on entry.
+  chartRef = this.onScroll((el) => {
+    const all = (k) => [...el.querySelectorAll('[data-' + k + ']')].map((n) => [n, ...n.getAttribute('data-' + k).split(' ').map(Number)]);
+    const box = (n, o) => { n.style.transformBox = 'fill-box'; n.style.transformOrigin = o; };
+    const out = all('draw').map(([n, at, d]) => this.draw(n, d, at, 'cubic-bezier(.37,0,.63,1)'));
+    all('grow').forEach(([n, at]) => { box(n, 'center bottom'); out.push(n.animate([{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 900, delay: at, easing: 'cubic-bezier(.22,.8,.3,1)', fill: 'backwards' })); });
+    all('pop').forEach(([n, at]) => { box(n, 'center'); out.push(n.animate([{ transform: 'scale(0)' }, { transform: 'scale(1.15)', offset: 0.6 }, { transform: 'scale(1)' }], { duration: 420, delay: at, easing: 'ease-out', fill: 'backwards' })); });
+    all('fade').forEach(([n, at]) => out.push(n.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 400, delay: at, easing: 'ease-out', fill: 'backwards' })));
+    return out;
+  }, 0.5);
+  questionsRef = this.onScroll((el) => {
+    const [title, bracket, grid] = el.children;
+    const rise = (n, delay) => n.animate([{ opacity: 0, transform: 'translateY(28px)' }, { opacity: 1, transform: 'none' }], { duration: 800, delay, easing: 'cubic-bezier(.22,.8,.3,1)', fill: 'backwards' });
+    const out = [rise(title, 0)];
+    bracket.querySelectorAll('path').forEach((p, i) => out.push(this.draw(p, i ? 700 : 250, i ? 600 : 350, 'ease-in-out')));
+    [...grid.children].forEach((q, i) => out.push(rise(q, 900 + i * 350)));
+    return out;
+  }, 0.97);
+  renderVals() {
+    return {
+      contactOpen: this.state.contactOpen,
+      chartRef: this.chartRef,
+      questionsRef: this.questionsRef,
+      loopVideo: this.loopVideo,
+      toggleContact: () => this.setState({ contactOpen: !this.state.contactOpen })
+    };
+  }
+}
+const page = new Component();
+const vals = page.renderVals();
+document.querySelectorAll('[data-ref]').forEach((el) => { const f = vals[el.dataset.ref]; if (typeof f === 'function') f(el); });
+const btn = document.querySelector('[data-contact]'), panel = document.querySelector('[data-contact-panel]');
+if (btn && panel) btn.addEventListener('click', () => { panel.hidden = !panel.hidden; btn.setAttribute('aria-expanded', String(!panel.hidden)); });
+if (btn && panel) {
+  const close = () => { panel.hidden = true; btn.setAttribute('aria-expanded', 'false'); };
+  document.addEventListener('click', (e) => { if (!panel.contains(e.target) && !btn.contains(e.target)) close(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+  panel.querySelectorAll('[data-copy]').forEach((el) => el.addEventListener('click', () => {
+    const hint = el.querySelector('[data-hint]'), text = hint.textContent;
+    navigator.clipboard.writeText(el.dataset.copy).then(() => { hint.textContent = 'Copied'; setTimeout(() => { hint.textContent = text; }, 1400); }).catch(() => {});
+  }));
+}
+const phone = matchMedia('(max-width: 700px)');
+
+// Phones: tap a screen to see it large, then drag to look around
+const view = document.createElement('div');
+view.className = 'zoomView';
+view.innerHTML = '<button type="button" aria-label="Close">&times;</button><div></div>';
+document.body.append(view);
+const closeView = () => { view.classList.remove('open'); view.lastChild.textContent = ''; document.documentElement.style.overflow = ''; };
+view.firstChild.addEventListener('click', closeView);
+addEventListener('keydown', (e) => { if (e.key === 'Escape') closeView(); });
+const wide = (el) => { const w = el.naturalWidth || el.videoWidth, h = el.naturalHeight || el.videoHeight; return w > 700 && w / h > 1.15 && el.getBoundingClientRect().width > 240; };
+document.querySelectorAll('main img, main video').forEach((el) => {
+  el.addEventListener('click', () => {
+    if (!phone.matches || !wide(el)) return;
+    const big = el.cloneNode(true), box = view.lastChild;
+    big.removeAttribute('data-ref'); big.removeAttribute('class');
+    const ratio = (el.naturalWidth || el.videoWidth) / (el.naturalHeight || el.videoHeight);
+    big.style.cssText = `width:${Math.round(Math.min((innerHeight - 90) * ratio, innerWidth * 2.6))}px`;
+    box.replaceChildren(big); view.classList.add('open'); document.documentElement.style.overflow = 'hidden';
+    if (big.play) { big.muted = true; big.currentTime = el.currentTime; big.play().catch(() => {}); }
+    box.scrollLeft = (box.scrollWidth - box.clientWidth) / 2;
+  });
+});
+
 </script>
 </body>
 </html>

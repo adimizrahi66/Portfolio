@@ -22,23 +22,10 @@
       }
     })();
   </script>
-  <!-- ─── A/B TEST: desktop card order ───
-       A = CopyCat top-left, Seller top-right · B = Seller top-left, CopyCat top-right
-       ?o=a / ?o=b → force (tagged "assigned") · otherwise random 50/50 on desktop, remembered · mobile not in test -->
+  <!-- ─── Desktop card order: CopyCat top-left, Seller top-right for everyone (A/B test ended 2026-12-22) ───
+       clears the old test assignment so new visits aren't counted in its results -->
   <script>
-    (function () {
-      var o = null, q = null;
-      try { q = new URLSearchParams(location.search).get('o'); } catch (e) {}
-      function keep(val, src) {
-        try { localStorage.setItem('abOrder', val); localStorage.setItem('abOrderSrc', src); } catch (e) {}
-      }
-      if (q === 'a' || q === 'b') { o = q; keep(o, 'assigned'); }
-      else {
-        try { o = localStorage.getItem('abOrder'); } catch (e) {}
-        if ((o !== 'a' && o !== 'b') && window.innerWidth >= 900) { o = Math.random() < 0.5 ? 'a' : 'b'; keep(o, 'random'); }
-      }
-      if (o === 'a' || o === 'b') document.documentElement.classList.add('order-' + o);
-    })();
+    try { localStorage.removeItem('abOrder'); localStorage.removeItem('abOrderSrc'); } catch (e) {}
   </script>
   <title>Adi Mizrahi — Senior Product Designer</title>
   <meta name="description" content="Adi Mizrahi, Senior Product Designer. Design that moves the needle across B2C, SaaS and AI products.">
@@ -199,10 +186,6 @@
     }
     .hero-actions { display: flex; gap: 10px; margin-top: 16px; }
 
-    /* ─── A/B card order · version A: CopyCat top-left, Seller top-right ─── */
-    html.order-a .stage .card-seller  { --r: 4deg !important;  --o: top right !important; left: auto !important; right: 35px !important; top: 56px !important; }
-    html.order-a .stage .card-copycat { --r: -4deg !important; --o: top left !important;  right: auto !important; left: 30px !important; top: 38px !important; }
-
     /* ─── Mobile ─── */
     .mob { display: none; }
     @media (max-width: 899px) {
@@ -285,23 +268,23 @@
     </div>
 
     <!-- Top-left -->
-    <a class="card card-seller" href="seller-platform.html" style="--r: -4deg; --o: top left; left: 30px; top: 38px;">
-      <img class="shot" src="images%20and%20videos/home-b-seller.webp" alt="Seller Platform overview screen on a laptop" width="1100" height="648">
-      <span class="card-text">
-        <img class="card-logo" src="images%20and%20videos/black%20logo%20roundforest.svg" alt="Roundforest" width="117" height="13">
-        <span class="card-title">Moving Amazon sellers to a new platform in one step</span>
-        <span class="card-tags"><span>B2B</span><i aria-hidden="true">·</i><span>SaaS</span><i aria-hidden="true">·</i><span>Migration flow</span></span>
-      </span>
-      <span class="arrow-btn" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3 9h12M10 4l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-    </a>
-
-    <!-- Top-right -->
-    <a class="card card-copycat" href="copycat-v2.html" style="--r: 4deg; --o: top right; right: 35px; top: 56px;">
+    <a class="card card-copycat" href="copycat-v2.html" style="--r: -4deg; --o: top left; left: 30px; top: 38px;">
       <img class="shot" src="images%20and%20videos/home-b-copycat.webp" alt="CopyCat dashboard on a laptop" width="1100" height="648">
       <span class="card-text">
         <img class="card-logo" src="images%20and%20videos/black%20logo%20roundforest.svg" alt="Roundforest" width="117" height="13">
         <span class="card-title">Six ad tools, one AI production platform</span>
         <span class="card-tags"><span>AI</span><i aria-hidden="true">·</i><span>B2B</span><i aria-hidden="true">·</i><span>Internal tool</span></span>
+      </span>
+      <span class="arrow-btn" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3 9h12M10 4l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    </a>
+
+    <!-- Top-right -->
+    <a class="card card-seller" href="seller-platform.html" style="--r: 4deg; --o: top right; right: 35px; top: 56px;">
+      <img class="shot" src="images%20and%20videos/home-b-seller.webp" alt="Seller Platform overview screen on a laptop" width="1100" height="648">
+      <span class="card-text">
+        <img class="card-logo" src="images%20and%20videos/black%20logo%20roundforest.svg" alt="Roundforest" width="117" height="13">
+        <span class="card-title">Moving Amazon sellers to a new platform in one step</span>
+        <span class="card-tags"><span>B2B</span><i aria-hidden="true">·</i><span>SaaS</span><i aria-hidden="true">·</i><span>Migration flow</span></span>
       </span>
       <span class="arrow-btn" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3 9h12M10 4l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
     </a>
@@ -353,12 +336,12 @@
   </div>
 
   <div class="mob-list" id="work">
-    <a class="card" id="card-copycat" href="copycat-v2.html" style="--r: -1.5deg;">
-      <img class="shot" src="images%20and%20videos/home-b-copycat.webp" alt="CopyCat dashboard on a laptop" width="1100" height="648" loading="lazy">
+    <a class="card" id="card-seller-platform" href="seller-platform.html" style="--r: -1.5deg;">
+      <img class="shot" src="images%20and%20videos/home-b-seller.webp" alt="Seller Platform overview screen on a laptop" width="1100" height="648" loading="lazy">
       <span class="card-text">
         <img class="card-logo" src="images%20and%20videos/black%20logo%20roundforest.svg" alt="Roundforest" width="117" height="13">
-        <span class="card-title">Six ad tools, one AI production platform</span>
-        <span class="card-tags"><span>AI</span><i aria-hidden="true">·</i><span>B2B</span><i aria-hidden="true">·</i><span>Internal tool</span></span>
+        <span class="card-title">Moving Amazon sellers to a new platform in one step</span>
+        <span class="card-tags"><span>B2B</span><i aria-hidden="true">·</i><span>SaaS</span><i aria-hidden="true">·</i><span>Migration flow</span></span>
       </span>
       <span class="arrow-btn" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3 9h12M10 4l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
     </a>
@@ -371,12 +354,12 @@
       </span>
       <span class="arrow-btn" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3 9h12M10 4l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
     </a>
-    <a class="card" id="card-seller-platform" href="seller-platform.html" style="--r: -1.5deg;">
-      <img class="shot" src="images%20and%20videos/home-b-seller.webp" alt="Seller Platform overview screen on a laptop" width="1100" height="648" loading="lazy">
+    <a class="card" id="card-copycat" href="copycat-v2.html" style="--r: -1.5deg;">
+      <img class="shot" src="images%20and%20videos/home-b-copycat.webp" alt="CopyCat dashboard on a laptop" width="1100" height="648" loading="lazy">
       <span class="card-text">
         <img class="card-logo" src="images%20and%20videos/black%20logo%20roundforest.svg" alt="Roundforest" width="117" height="13">
-        <span class="card-title">Moving Amazon sellers to a new platform in one step</span>
-        <span class="card-tags"><span>B2B</span><i aria-hidden="true">·</i><span>SaaS</span><i aria-hidden="true">·</i><span>Migration flow</span></span>
+        <span class="card-title">Six ad tools, one AI production platform</span>
+        <span class="card-tags"><span>AI</span><i aria-hidden="true">·</i><span>B2B</span><i aria-hidden="true">·</i><span>Internal tool</span></span>
       </span>
       <span class="arrow-btn" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3 9h12M10 4l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
     </a>

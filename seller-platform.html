@@ -56,8 +56,9 @@ h1,h2,h3,p{text-wrap:balance}
 @keyframes aiIn{0%{opacity:0;transform:translateY(-14px)}6%,90%{opacity:1;transform:none}95%,100%{opacity:0;transform:none}}
 .aiF{animation:aiIn 10s cubic-bezier(.2,.8,.25,1) infinite both}
 @media (prefers-reduced-motion:reduce){.aiF{animation:none!important}}
-.side+.pan{margin-top:20px}.heroP{height:300px!important}.side{display:none!important}.mid{width:92%!important;top:96px!important}.ghost{font-size:7.4vw!important}
+@media (max-width:900px){.side+.pan{margin-top:20px}.heroP{height:300px!important}.side{display:none!important}.mid{width:92%!important;top:96px!important}.ghost{font-size:7.4vw!important}}
 @keyframes mCoin{0%,54%{transform:translate(-15.0px,258.0px);opacity:0}55.9%{transform:translate(-1.5px,242.2px);opacity:1}57.8%{transform:translate(8.3px,212.6px);opacity:1}59.7%{transform:translate(14.6px,173.9px);opacity:1}61.6%{transform:translate(17.6px,130.5px);opacity:1}63.5%{transform:translate(17.5px,86.9px);opacity:1}65.4%{transform:translate(14.4px,47.6px);opacity:1}67.3%{transform:translate(8.5px,17.2px);opacity:1}69.2%,96%{transform:translate(0.0px,0.0px);opacity:1}100%{transform:none;opacity:0}}
+@keyframes mCoinM{0%,54%{transform:translate(-15.0px,384.0px);opacity:0}55.9%{transform:translate(-1.5px,360.5px);opacity:1}57.8%{transform:translate(8.3px,316.4px);opacity:1}59.7%{transform:translate(14.6px,258.8px);opacity:1}61.6%{transform:translate(17.6px,194.2px);opacity:1}63.5%{transform:translate(17.5px,129.3px);opacity:1}65.4%{transform:translate(14.4px,70.8px);opacity:1}67.3%{transform:translate(8.5px,25.6px);opacity:1}69.2%,96%{transform:translate(0.0px,0.0px);opacity:1}100%{transform:none;opacity:0}}
 @keyframes mTap{0%,35%{opacity:0;transform:translate(24px,30px)}37%{opacity:1;transform:translate(24px,30px)}43%{opacity:1;transform:none}45%{opacity:1;transform:scale(.88)}47%{opacity:1;transform:none}51%,100%{opacity:0;transform:none}}
 @keyframes mDot{0%,33%{opacity:0;transform:none}35%{opacity:1;transform:none}46%{opacity:1;transform:translateY(24px)}49%,100%{opacity:0;transform:translateY(24px)}}
 @keyframes mDotR{0%,48%{opacity:0;transform:none}50%{opacity:1;transform:none}58%{opacity:1;transform:translateX(18px)}61%,100%{opacity:0;transform:translateX(18px)}}
@@ -68,6 +69,7 @@ h1,h2,h3,p{text-wrap:balance}
 /* phones */
 video source{display:none}
 .zoomView,.mob{display:none}
+@media (max-width:360px){nav[aria-label="Main"]>a,nav[aria-label="Main"]>button{padding-left:10px!important;padding-right:10px!important}}
 @media (max-width:700px){
 #top>div:first-child{flex-wrap:nowrap;white-space:nowrap;gap:10px!important;font-size:12px!important;letter-spacing:.03em!important}
 .acw,.rfw{display:none!important}
@@ -82,7 +84,40 @@ video source{display:none}
 .zoomView button{align-self:flex-end;margin:10px;width:44px;height:44px;flex:none;border:0;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;font:400 26px/1 Poppins,sans-serif}
 .zoomView>div{flex:1;min-height:0;overflow:auto;display:flex;touch-action:pan-x pan-y pinch-zoom}
 .zoomView>div>*{margin:auto 0;flex:none;height:auto;max-width:none;border-radius:8px}
+.zoomView p{order:-1;margin:-44px 70px 0 16px;min-height:44px;display:flex;align-items:center;color:rgba(255,255,255,.75);font:400 13px/1.3 Poppins,sans-serif;transform:translateY(54px)}
+.zoomBadge{position:absolute;z-index:5;width:28px;height:28px;border-radius:50%;background:rgba(12,11,10,.72);color:#fff;font:400 16px/28px Poppins,sans-serif;text-align:center;pointer-events:none}
+.heroP .mid>div{height:auto!important}.heroP .mid img{width:172%!important;margin-left:-4%}
+.heroP{align-self:stretch;height:auto!important;background:none!important;overflow:visible!important;border-radius:0!important}
+.heroP .mid{position:static!important;width:100%!important;transform:none!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important}
+.heroP .mid>div{background:#fff!important;border:1px solid #D3CEC5;box-shadow:0 16px 36px -20px rgba(60,45,30,.35)}
+.heroP .mid>div>div[aria-hidden]{display:none!important}
+.heroP .mid>div>img{display:none!important}
+.mobHero>div{overflow:hidden}
+.mobHero video{display:block;height:auto;max-width:none}
+.mobForm{aspect-ratio:100/44.6}.mobForm video{width:172%;margin-left:-2.5%}
+.mobTable{aspect-ratio:760/300;background:#fff;opacity:0;transform:translateY(12px);transition:opacity .5s,transform .5s}
+.mobTable video{width:253%;margin:-14.5% 0 0 -48.7%}
+.mobTable.on{opacity:1;transform:none}
+.heroP .zoomBadge{display:none}
 div:has(>img[alt^="Seller Platform dashboard"]){height:auto!important;padding:0 0 32px!important;overflow:visible!important}
+}
+/* phones: one alignment. Product mockups are marked .keepL and stay as designed */
+@media (max-width:700px){
+body>div>*:not(nav){text-align:center}
+:where(body>div>*:not(nav)) [style*="text-align: left"]:not(.keepL,.keepL *){text-align:center!important}
+:where(body>div>*:not(nav)) div[style*="display: flex"]:not([style*="flex-direction: column"]):not(.keepL,.keepL *){justify-content:center!important}
+:where(body>div>*:not(nav)) div[style*="flex-direction: column"][style*="align-items: flex-start"]:not(.keepL,.keepL *){align-items:center!important}
+:where(body>div>*:not(nav)) ul:not(.keepL,.keepL *)>li{display:block!important}
+.keepL{text-align:left}
+body>div>*:not(nav) .rs>*{text-align:center!important}
+body>div>*:not(nav) div[style*="space-between"]:not(.keepL *){column-gap:8px!important}
+body>div>*:not(nav) div[style*="display: flex"]:not(.keepL *)>p{flex:0 1 auto!important}
+body>div>*:not(nav) ul:not(.keepL *)>li>span:first-child{margin-right:6px}
+/* icon + sentence: icon stays next to the first word */
+body>div>*:not(nav) div[style*="display: flex"]:not(.keepL *):has(>svg:first-child+p:last-child){display:block!important}
+body>div>*:not(nav) div:not(.keepL *)>svg:first-child+p:last-child{display:inline}
+body>div>*:not(nav) div:not(.keepL *)>svg:first-child:has(+p:last-child){display:inline-block;vertical-align:-4px;margin-right:6px}
+body>div>*:not(nav) div[style*="display: flex"]:not(.keepL *)>span[style*="flex: 1"]{flex:0 1 auto!important}
 }
 </style>
 <script src="analytics-tracker.js" defer></script>
@@ -145,6 +180,10 @@ div:has(>img[alt^="Seller Platform dashboard"]){height:auto!important;padding:0 
 <div style="height: 420px; background: #EFF4FE; border-radius: 12px; overflow: hidden">
 <div aria-hidden="true" style="height: 40px; background: #FFFFFF; display: flex; align-items: center; gap: 7px; padding: 0 16px"><span style="width: 10px; height: 10px; border-radius: 50%; background: #D3CEC5"></span><span style="width: 10px; height: 10px; border-radius: 50%; background: #D3CEC5"></span><span style="width: 10px; height: 10px; border-radius: 50%; background: #D3CEC5"></span></div>
 <img src="cs-media/connected-f6dd.png" alt="Connect Your Campaigns screen: one ID entered, 3 campaigns detected" style="display: block; width: 1030px; max-width: none; height: auto">
+<div class="mob mobHero">
+<div class="mobForm"><video data-src="cs-media/flow-2e92.mp4" poster="cs-media/connected-f6dd.png" muted playsinline preload="none" aria-label="One ID is entered and 3 campaigns are detected"></video></div>
+<div class="mobTable"><video data-src="cs-media/happy-b5a4.mp4#t=13.2" muted playsinline preload="none" aria-label="The detected campaigns listed in a table"></video></div>
+</div>
 </div>
 </div>
 </div>
@@ -174,7 +213,7 @@ div:has(>img[alt^="Seller Platform dashboard"]){height:auto!important;padding:0 
 <div style="display: flex; flex-direction: column; gap: 20px">
 <div class="pan" style="border-radius: 28px; padding: 32px 40px; overflow: hidden; background-color: transparent; background-image: none">
 <div style="max-width: 690px; margin: 0 auto">
-<div class="mob"><svg class="rf" viewBox="0 0 302 596" role="img" aria-label="How Roundforest earns: paid ads bring shoppers to its top 10 website, they buy on Amazon, and a commission comes back to Roundforest" font-family="Poppins, system-ui, sans-serif" style="display: block; width: 100%; height: auto; overflow: visible"><g style="filter: drop-shadow(0 6px 14px rgba(60,45,30,.14))"><rect x="54" y="2" width="194" height="272" rx="34" fill="#0C0B0A" stroke="#A9A59E" stroke-width="2.5"/><rect x="62" y="10" width="178" height="256" rx="27" fill="#FFFFFF"/></g><rect x="123" y="17" width="56" height="16" rx="8" fill="#0C0B0A"/><text x="80" y="30" font-size="10" font-weight="600" fill="#0C0B0A" text-anchor="start">9:41</text><g fill="#0C0B0A"><rect x="194" y="26" width="2" height="4" rx="1"/><rect x="198" y="24" width="2" height="6" rx="1"/><rect x="202" y="22" width="2" height="8" rx="1"/><rect x="209" y="23" width="14" height="7" rx="2"/></g><text x="151" y="58" font-size="18" font-weight="600" fill="#0C0B0A" text-anchor="middle">Google</text><rect x="78" y="68" width="146" height="26" rx="13" fill="#FFFFFF" stroke="#7A736A" stroke-width="1"/><text x="90" y="85" font-size="11" font-weight="400" fill="#5A544C" text-anchor="start">Search terms</text><g fill="none" stroke="#0C0B0A" stroke-width="1.5" stroke-linecap="round"><circle cx="207" cy="80" r="4"/><path d="M210 83l3 3"/></g><text x="78" y="112" font-size="11" font-weight="600" fill="#0C0B0A" text-anchor="start">Competitor #1</text><rect x="78" y="119" width="146" height="6" rx="3" fill="#DADADA"/><rect x="78" y="130" width="100" height="6" rx="3" fill="#DADADA"/><text x="78" y="222" font-size="11" font-weight="600" fill="#0C0B0A" text-anchor="start">Competitor #2</text><rect x="78" y="229" width="146" height="6" rx="3" fill="#DADADA"/><rect x="78" y="240" width="100" height="6" rx="3" fill="#DADADA"/><rect x="120" y="256" width="62" height="3.5" rx="1.75" fill="#0C0B0A"/><g style="animation-name: rfPop; filter: drop-shadow(0 6px 14px rgba(60,45,30,.14))"><rect x="16" y="140" width="270" height="66" rx="24" fill="#E2DED6" fill-opacity=".55" stroke="#D3CEC5" stroke-width="1.5"/><rect x="22" y="146" width="258" height="54" rx="18" fill="#FFFFFF"/><circle cx="42" cy="173" r="6" fill="#E86A9B"/><text x="58" y="165" font-size="11" font-weight="400" fill="#5A544C" text-anchor="start">Sponsored</text><text x="58" y="183" font-size="15" font-weight="600" fill="#0C0B0A" text-anchor="start">Our top 10 website</text></g><g style="animation-name: rfP1; filter: drop-shadow(0 6px 14px rgba(60,45,30,.14))"><rect x="26" y="292" width="250" height="36" rx="18" fill="#FFFFFF"/><circle cx="44" cy="310" r="4.5" fill="#E86A9B"/><text x="56" y="314.5" font-size="13" font-weight="400" fill="#2B3245" text-anchor="start">Paid ads bring shoppers in</text><g transform="translate(242 301) scale(.74)" fill="none" stroke="#2B3245" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 19l7-7 5 5 10-11"/><path d="M17 6h7v7"/></g></g><path pathLength="1" d="M151 334V362" fill="none" stroke="#E86A9B" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="1" style="animation-name: rfDraw"/><path d="M145 357L151 363L157 357" fill="none" stroke="#E86A9B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="animation-name: rfHead"/><g style="animation-name: rfShop; filter: drop-shadow(0 6px 14px rgba(60,45,30,.14))"><rect x="31" y="374" width="240" height="124" rx="20" fill="#FFFFFF"/><text x="49" y="399" font-size="15" font-weight="600" fill="#0C0B0A" text-anchor="start">Amazon</text><rect x="49" y="410" width="70" height="70" rx="12" fill="#E2DED6"/><g transform="translate(84 445) scale(.8) translate(-672 -296)"><path d="M652 302v-6a20 20 0 0 1 40 0v6" fill="none" stroke="#5A544C" stroke-width="5" stroke-linecap="round"/><rect x="646" y="298" width="12" height="22" rx="6" fill="#5A544C"/><rect x="686" y="298" width="12" height="22" rx="6" fill="#5A544C"/></g><rect x="133" y="412" width="120" height="6" rx="3" fill="#DADADA"/><rect x="133" y="424" width="120" height="6" rx="3" fill="#DADADA"/><rect x="133" y="436" width="70" height="6" rx="3" fill="#DADADA"/><rect x="133" y="451" width="120" height="30" rx="15" fill="#0C0B0A"/><text x="193" y="470.5" font-size="12" font-weight="600" fill="#FFFFFF" text-anchor="middle">Buy now</text></g><g style="animation-name: rfDone"><rect x="133" y="451" width="120" height="30" rx="15" fill="#2F7D5B"/><path d="M150 466l4 4 7-8" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="203" y="470.5" font-size="12" font-weight="600" fill="#FFFFFF" text-anchor="middle">Purchased</text></g><g style="animation-name: rfP2; filter: drop-shadow(0 6px 14px rgba(60,45,30,.14))"><rect x="42.0" y="512" width="218" height="36" rx="18" fill="#FFFFFF"/><circle cx="60.0" cy="530" r="4.5" fill="#E86A9B"/><text x="72.0" y="534.5" font-size="13" font-weight="400" fill="#2B3245" text-anchor="start">They buy on Amazon</text><g transform="translate(226.0 521) scale(.74)" fill="none" stroke="#2B3245" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1 3h4l3 13h12l3-9H6"/><circle cx="10" cy="21" r="1.4"/><circle cx="18" cy="21" r="1.4"/></g></g><g style="animation-name: mTap"><path transform="translate(224 462) scale(.85)" d="M0 0l0 26 7-6 5 11 6-3-5-10 9-1z" fill="#FFFFFF" stroke="#0C0B0A" stroke-width="1.8" stroke-linejoin="round"/></g><g style="animation-name: rfBack"><g fill="none" stroke="#E86A9B" stroke-width="2.4" stroke-linecap="round"><path d="M275 430C312 410 312 196 292 186" stroke-dasharray="1 7"/></g></g><g class="coin" style="animation-name: mCoin; filter: drop-shadow(0 6px 14px rgba(60,45,30,.14))"><circle cx="286" cy="172" r="15" fill="#E86A9B" stroke="#FFFFFF" stroke-width="2.5"/><text x="286" y="177.5" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">$</text></g><g style="animation-name: rfP3; filter: drop-shadow(0 6px 14px rgba(60,45,30,.14))"><rect x="7.0" y="558" width="288" height="36" rx="18" fill="#FFFFFF"/><circle cx="25.0" cy="576" r="4.5" fill="#E86A9B"/><text x="37.0" y="580.5" font-size="13" font-weight="400" fill="#2B3245" text-anchor="start">Roundforest earns a commission</text><g transform="translate(261.0 567) scale(.74)" fill="none" stroke="#2B3245" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M15.5 8.5c-1-1.2-6.5-1.5-6.5 1 0 3 6.5 1.8 6.5 4.8 0 2.5-5.5 2.5-7 .7M12 5.5v13"/></g></g></svg></div><div class="rfw" style="margin: 0; background: transparent; overflow: visible">
+<div class="mob"><svg class="rf" viewBox="0 0 302 722" role="img" aria-label="How Roundforest earns: paid ads bring shoppers to its top 10 website, they buy on Amazon, and a commission comes back to Roundforest" font-family="Poppins, system-ui, sans-serif" style="display: block; width: 100%; max-width: 300px; margin: 0 auto; height: auto; overflow: visible"><g style="filter: drop-shadow(0 6px 14px rgba(60,45,30,.14))"><rect x="54" y="2" width="194" height="398" rx="34" fill="#0C0B0A" stroke="#A9A59E" stroke-width="2.5"/><rect x="62" y="10" width="178" height="382" rx="27" fill="#FFFFFF"/></g><rect x="123" y="17" width="56" height="16" rx="8" fill="#0C0B0A"/><text x="80" y="30" font-size="10" font-weight="600" fill="#0C0B0A" text-anchor="start">9:41</text><g fill="#0C0B0A"><rect x="194" y="26" width="2" height="4" rx="1"/><rect x="198" y="24" width="2" height="6" rx="1"/><rect x="202" y="22" width="2" height="8" rx="1"/><rect x="209" y="23" width="14" height="7" rx="2"/></g><text x="151" y="58" font-size="18" font-weight="600" fill="#0C0B0A" text-anchor="middle">Google</text><rect x="78" y="68" width="146" height="26" rx="13" fill="#FFFFFF" stroke="#7A736A" stroke-width="1"/><text x="90" y="85" font-size="11" font-weight="400" fill="#5A544C" text-anchor="start">Search terms</text><g fill="none" stroke="#0C0B0A" stroke-width="1.5" stroke-linecap="round"><circle cx="207" cy="80" r="4"/><path d="M210 83l3 3"/></g><text x="78" y="112" font-size="11" font-weight="600" fill="#0C0B0A" text-anchor="start">Competitor #1</text><rect x="78" y="119" width="146" height="6" rx="3" fill="#DADADA"/><rect x="78" y="130" width="100" height="6" rx="3" fill="#DADADA"/><text x="78" y="222" font-size="11" font-weight="600" fill="#0C0B0A" text-anchor="start">Competitor #2</text><rect x="78" y="229" width="146" height="6" rx="3" fill="#DADADA"/><rect x="78" y="240" width="100" height="6" rx="3" fill="#DADADA"/><text x="78" y="278" font-size="11" font-weight="600" fill="#0C0B0A" text-anchor="start">Competitor #3</text><rect x="78" y="285" width="146" height="6" rx="3" fill="#DADADA"/><rect x="78" y="296" width="100" height="6" rx="3" fill="#DADADA"/><text x="78" y="334" font-size="11" font-weight="600" fill="#0C0B0A" text-anchor="start">Competitor #4</text><rect x="78" y="341" width="146" height="6" rx="3" fill="#DADADA"/><rect x="78" y="352" width="100" height="6" rx="3" fill="#DADADA"/><rect x="120" y="382" width="62" height="3.5" rx="1.75" fill="#0C0B0A"/><g style="animation-name: rfPop; filter: drop-shadow(0 6px 14px rgba(60,45,30,.14))"><rect x="16" y="140" width="270" height="66" rx="24" fill="#E2DED6" fill-opacity=".55" stroke="#D3CEC5" stroke-width="1.5"/><rect x="22" y="146" width="258" height="54" rx="18" fill="#FFFFFF"/><circle cx="42" cy="173" r="6" fill="#E86A9B"/><text x="58" y="165" font-size="11" font-weight="400" fill="#5A544C" text-anchor="start">Sponsored</text><text x="58" y="183" font-size="15" font-weight="600" fill="#0C0B0A" text-anchor="start">Our top 10 website</text></g><g transform="translate(0 126)"><g style="animation-name: rfP1; filter: drop-shadow(0 6px 14px rgba(60,45,30,.14))"><rect x="26" y="292" width="250" height="36" rx="18" fill="#FFFFFF"/><circle cx="44" cy="310" r="4.5" fill="#E86A9B"/><text x="56" y="314.5" font-size="13" font-weight="400" fill="#2B3245" text-anchor="start">Paid ads bring shoppers in</text><g transform="translate(242 301) scale(.74)" fill="none" stroke="#2B3245" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 19l7-7 5 5 10-11"/><path d="M17 6h7v7"/></g></g><path pathLength="1" d="M151 334V362" fill="none" stroke="#E86A9B" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="1" style="animation-name: rfDraw"/><path d="M145 357L151 363L157 357" fill="none" stroke="#E86A9B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="animation-name: rfHead"/><g style="animation-name: rfShop; filter: drop-shadow(0 6px 14px rgba(60,45,30,.14))"><rect x="31" y="374" width="240" height="124" rx="20" fill="#FFFFFF"/><text x="49" y="399" font-size="15" font-weight="600" fill="#0C0B0A" text-anchor="start">Amazon</text><rect x="49" y="410" width="70" height="70" rx="12" fill="#E2DED6"/><g transform="translate(84 445) scale(.8) translate(-672 -296)"><path d="M652 302v-6a20 20 0 0 1 40 0v6" fill="none" stroke="#5A544C" stroke-width="5" stroke-linecap="round"/><rect x="646" y="298" width="12" height="22" rx="6" fill="#5A544C"/><rect x="686" y="298" width="12" height="22" rx="6" fill="#5A544C"/></g><rect x="133" y="412" width="120" height="6" rx="3" fill="#DADADA"/><rect x="133" y="424" width="120" height="6" rx="3" fill="#DADADA"/><rect x="133" y="436" width="70" height="6" rx="3" fill="#DADADA"/><rect x="133" y="451" width="120" height="30" rx="15" fill="#0C0B0A"/><text x="193" y="470.5" font-size="12" font-weight="600" fill="#FFFFFF" text-anchor="middle">Buy now</text></g><g style="animation-name: rfDone"><rect x="133" y="451" width="120" height="30" rx="15" fill="#2F7D5B"/><path d="M150 466l4 4 7-8" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="203" y="470.5" font-size="12" font-weight="600" fill="#FFFFFF" text-anchor="middle">Purchased</text></g><g style="animation-name: rfP2; filter: drop-shadow(0 6px 14px rgba(60,45,30,.14))"><rect x="42.0" y="512" width="218" height="36" rx="18" fill="#FFFFFF"/><circle cx="60.0" cy="530" r="4.5" fill="#E86A9B"/><text x="72.0" y="534.5" font-size="13" font-weight="400" fill="#2B3245" text-anchor="start">They buy on Amazon</text><g transform="translate(226.0 521) scale(.74)" fill="none" stroke="#2B3245" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1 3h4l3 13h12l3-9H6"/><circle cx="10" cy="21" r="1.4"/><circle cx="18" cy="21" r="1.4"/></g></g><g style="animation-name: mTap"><path transform="translate(224 462) scale(.85)" d="M0 0l0 26 7-6 5 11 6-3-5-10 9-1z" fill="#FFFFFF" stroke="#0C0B0A" stroke-width="1.8" stroke-linejoin="round"/></g></g><g style="animation-name: rfBack"><g fill="none" stroke="#E86A9B" stroke-width="2.4" stroke-linecap="round"><path d="M275 556C312 536 312 196 292 186" stroke-dasharray="1 7"/></g></g><g class="coin" style="animation-name: mCoinM; filter: drop-shadow(0 6px 14px rgba(60,45,30,.14))"><circle cx="286" cy="172" r="15" fill="#E86A9B" stroke="#FFFFFF" stroke-width="2.5"/><text x="286" y="177.5" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">$</text></g><g transform="translate(0 126)"><g style="animation-name: rfP3; filter: drop-shadow(0 6px 14px rgba(60,45,30,.14))"><rect x="7.0" y="558" width="288" height="36" rx="18" fill="#FFFFFF"/><circle cx="25.0" cy="576" r="4.5" fill="#E86A9B"/><text x="37.0" y="580.5" font-size="13" font-weight="400" fill="#2B3245" text-anchor="start">Roundforest earns a commission</text><g transform="translate(261.0 567) scale(.74)" fill="none" stroke="#2B3245" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M15.5 8.5c-1-1.2-6.5-1.5-6.5 1 0 3 6.5 1.8 6.5 4.8 0 2.5-5.5 2.5-7 .7M12 5.5v13"/></g></g></g></svg></div><div class="rfw" style="margin: 0; background: transparent; overflow: visible">
 <svg class="rf" viewBox="0 0 968 604" role="img" aria-label="How Roundforest earns: paid ads bring shoppers to its top 10 website, they buy on Amazon, and a commission comes back to Roundforest" font-family="Poppins, system-ui, sans-serif" style="display: block; width: 100%; height: auto; overflow: visible; stroke-dasharray: none">
 <g style="filter: drop-shadow(0 8px 18px rgba(60,45,30,.16))">
 <rect x="71" y="32" width="258" height="540" rx="46" fill="#0C0B0A" stroke="#A9A59E" stroke-width="3"></rect>
@@ -347,9 +386,9 @@ div:has(>img[alt^="Seller Platform dashboard"]){height:auto!important;padding:0 
 </div>
 <div style="display: flex; flex-direction: column; gap: 40px">
 <div class="rs" style="position: relative; height: 680px">
-<div style="position: absolute; left: 260px; top: 0; width: 640px; box-sizing: border-box; background: #FFFFFF; border-radius: 24px; padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 12px; line-height: 1.5; box-shadow: 0 24px 48px -20px rgba(60,45,30,.32), 0 2px 8px rgba(60,45,30,.06)">
-<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
-<div style="display: flex; align-items: center; gap: 10px"><span style="font-size: 16px; font-weight: 600; letter-spacing: -.01em">Platform usage</span><span style="background: #E2DED6; border-radius: 999px; padding: 2px 10px; font-size: 11px; font-weight: 500; color: #5A544C">Sample data</span></div>
+<div class="keepL" style="position: absolute; left: 260px; top: 0; width: 640px; box-sizing: border-box; background: #FFFFFF; border-radius: 24px; padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 12px; line-height: 1.5; box-shadow: 0 24px 48px -20px rgba(60,45,30,.32), 0 2px 8px rgba(60,45,30,.06)">
+<div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px">
+<div style="display: flex; align-items: center; gap: 10px"><span style="font-size: 16px; font-weight: 600; letter-spacing: -.01em">Platform usage</span><span style="background: #E2DED6; border-radius: 999px; padding: 4px 10px; white-space: nowrap; font-size: 11px; font-weight: 500; color: #5A544C">Sample data</span></div>
 <span style="border: 1px solid #D3CEC5; border-radius: 999px; padding: 4px 12px; font-size: 11px; font-weight: 500; color: #5A544C; white-space: nowrap">Last 12 months ▾</span>
 </div>
 <div class="dt" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
@@ -606,7 +645,7 @@ div:has(>img[alt^="Seller Platform dashboard"]){height:auto!important;padding:0 
 <div class="pan" style="border-radius: 28px; padding: 48px 56px 56px; display: flex; flex-direction: column; gap: 36px; background-color: transparent; background-image: none; padding-top: 20px">
 <h3 style="margin: 0; text-align: center; font-size: 26px; font-weight: 600; letter-spacing: -.02em; line-height: 1.3; margin-top: 0px">I started with context, then prompts.</h3>
 <div class="stack" style="display: grid; grid-template-columns: minmax(0, 440px); gap: 48px; align-items: center; justify-content: center">
-<div style="min-width: 0; background: #E2DED6; border-radius: 24px; padding: 22px; display: flex; flex-direction: column; gap: 10px">
+<div class="keepL" style="min-width: 0; background: #E2DED6; border-radius: 24px; padding: 22px; display: flex; flex-direction: column; gap: 10px">
 <div style="display: flex; align-items: center; gap: 12px; padding: 0 4px 8px; font-size: 18px; font-weight: 600"><svg viewBox="0 0 24 24" width="26" height="26" fill="#E86A9B" aria-hidden="true" style="flex: none"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h4.6l2 2.2h8.4A1.5 1.5 0 0 1 21 8.7v9.8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z"></path></svg><span>Project folder</span></div>
 <div class="aiF" style="animation-delay: 0.00s; display: flex; align-items: center; gap: 16px; background: #FFFFFF; border-radius: 16px; padding: 12px 18px 12px 12px; box-shadow: 0 6px 18px -10px rgba(60,45,30,.3)">
 <div style="flex: none; width: 44px; height: 44px; border-radius: 12px; background: #E86A9B; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600">01</div>
@@ -785,23 +824,81 @@ if (btn && panel) {
 }
 const phone = matchMedia('(max-width: 700px)');
 
+// Phones: the hero plays the connect flow, then reveals the campaigns table
+const [heroForm, heroTable] = document.querySelectorAll('.mobHero video');
+let heroStarted = false;
+const startHero = () => {
+  if (heroStarted || !phone.matches) return;
+  heroStarted = true;
+  const table = heroTable.parentElement;
+  heroForm.src = heroForm.dataset.src;
+  heroTable.src = heroTable.dataset.src;
+  heroTable.preload = 'auto';
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { table.classList.add('on'); return; }
+  heroForm.addEventListener('ended', () => {
+    table.classList.add('on');
+    setTimeout(() => { table.classList.remove('on'); heroForm.currentTime = 0; heroForm.play().catch(() => {}); }, 4000);
+  });
+  heroForm.play().catch(() => table.classList.add('on'));
+};
+// On phones the hero sits above Role, Team, Timeline and Scope
+const hero = document.querySelector('.heroP'), heroHome = document.createComment('hero');
+hero.before(heroHome);
+const placeHero = () => {
+  if (phone.matches) hero.closest('div:not(.heroP)').querySelector(':scope > header').after(hero); else heroHome.after(hero);
+  if (heroStarted && !heroForm.ended) heroForm.play().catch(() => {});
+};
+phone.addEventListener('change', () => { placeHero(); startHero(); });
+placeHero();
+startHero();
+
 // Phones: tap a screen to see it large, then drag to look around
 const view = document.createElement('div');
 view.className = 'zoomView';
-view.innerHTML = '<button type="button" aria-label="Close">&times;</button><div></div>';
+view.setAttribute('role', 'dialog');
+view.setAttribute('aria-modal', 'true');
+view.setAttribute('aria-label', 'Enlarged screenshot');
+view.innerHTML = '<button type="button" aria-label="Close">&times;</button><div></div><p>Drag to explore · pinch to zoom</p>';
 document.body.append(view);
-const closeView = () => { view.classList.remove('open'); view.lastChild.textContent = ''; document.documentElement.style.overflow = ''; };
+const hideView = () => { view.classList.remove('open'); view.children[1].textContent = ''; document.documentElement.style.overflow = ''; };
+// Closing goes through history, so the phone's back button closes the viewer too
+const closeView = () => { if (view.classList.contains('open')) history.back(); };
+addEventListener('popstate', hideView);
 view.firstChild.addEventListener('click', closeView);
 addEventListener('keydown', (e) => { if (e.key === 'Escape') closeView(); });
-const wide = (el) => { const w = el.naturalWidth || el.videoWidth, h = el.naturalHeight || el.videoHeight; return w > 700 && w / h > 1.15 && el.getBoundingClientRect().width > 240; };
-document.querySelectorAll('main img, main video').forEach((el) => {
+const media = document.querySelectorAll('main img, main video');
+const zoomable = (el) => (el.naturalWidth || el.videoWidth) >= 400 && !el.closest('a') && !el.closest('.mobHero') && el.getBoundingClientRect().width > 100;
+const badges = new Map();
+const mark = () => media.forEach((el) => {
+  const box = el.parentElement, on = phone.matches && zoomable(el);
+  let badge = badges.get(box);
+  if (!on) { if (badge && badge.el === el) { badge.node.remove(); badges.delete(box); } return; }
+  el.classList.add('zoomable');
+  if (!badge) {
+    if (getComputedStyle(box).position === 'static') box.style.position = 'relative';
+    badge = { el, node: document.createElement('span') };
+    badge.node.className = 'zoomBadge';
+    badge.node.setAttribute('aria-hidden', 'true');
+    badge.node.textContent = '⤢';
+    box.append(badge.node);
+    badges.set(box, badge);
+  }
+  if (badge.el === el) { badge.node.style.left = `${el.offsetLeft + el.offsetWidth - 36}px`; badge.node.style.top = `${el.offsetTop + 8}px`; }
+});
+media.forEach((el) => el.addEventListener(el.tagName === 'VIDEO' ? 'loadedmetadata' : 'load', mark));
+addEventListener('load', mark);
+addEventListener('resize', mark);
+mark();
+media.forEach((el) => {
   el.addEventListener('click', () => {
-    if (!phone.matches || !wide(el)) return;
-    const big = el.cloneNode(true), box = view.lastChild;
+    if (!phone.matches || !zoomable(el)) return;
+    const big = el.cloneNode(true), box = view.children[1];
     big.removeAttribute('data-ref'); big.removeAttribute('class');
     const ratio = (el.naturalWidth || el.videoWidth) / (el.naturalHeight || el.videoHeight);
-    big.style.cssText = `width:${Math.round(Math.min((innerHeight - 90) * ratio, innerWidth * 2.6))}px`;
+    // Very tall screens fill the width and scroll
+    big.style.cssText = `width:${Math.round(ratio < .4 ? innerWidth : Math.min((innerHeight - 90) * ratio, innerWidth * 2.6))}px`;
     box.replaceChildren(big); view.classList.add('open'); document.documentElement.style.overflow = 'hidden';
+    history.pushState({ zoom: true }, '');
     if (big.play) { big.muted = true; big.currentTime = el.currentTime; big.play().catch(() => {}); }
     box.scrollLeft = (box.scrollWidth - box.clientWidth) / 2;
   });

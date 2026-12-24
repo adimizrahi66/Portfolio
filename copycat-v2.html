@@ -36,6 +36,7 @@ h1,h2,h3,p{text-wrap:balance}
 /* phones */
 video source{display:none}
 .zoomView,.mob{display:none}
+@media (max-width:360px){nav[aria-label="Main"]>a,nav[aria-label="Main"]>button{padding-left:10px!important;padding-right:10px!important}}
 @media (max-width:700px){
 #top>div:first-child{flex-wrap:nowrap;white-space:nowrap;gap:10px!important;font-size:12px!important;letter-spacing:.03em!important}
 .acw,.rfw{display:none!important}
@@ -50,7 +51,27 @@ video source{display:none}
 .zoomView button{align-self:flex-end;margin:10px;width:44px;height:44px;flex:none;border:0;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;font:400 26px/1 Poppins,sans-serif}
 .zoomView>div{flex:1;min-height:0;overflow:auto;display:flex;touch-action:pan-x pan-y pinch-zoom}
 .zoomView>div>*{margin:auto 0;flex:none;height:auto;max-width:none;border-radius:8px}
+.zoomView p{order:-1;margin:-44px 70px 0 16px;min-height:44px;display:flex;align-items:center;color:rgba(255,255,255,.75);font:400 13px/1.3 Poppins,sans-serif;transform:translateY(54px)}
+.zoomBadge{position:absolute;z-index:5;width:28px;height:28px;border-radius:50%;background:rgba(12,11,10,.72);color:#fff;font:400 16px/28px Poppins,sans-serif;text-align:center;pointer-events:none}
 div:has(>img[alt^="Seller Platform dashboard"]){height:auto!important;padding:0 0 32px!important;overflow:visible!important}
+}
+/* phones: one alignment. Product mockups are marked .keepL and stay as designed */
+@media (max-width:700px){
+body>div>*:not(nav){text-align:center}
+:where(body>div>*:not(nav)) [style*="text-align: left"]:not(.keepL,.keepL *){text-align:center!important}
+:where(body>div>*:not(nav)) div[style*="display: flex"]:not([style*="flex-direction: column"]):not(.keepL,.keepL *){justify-content:center!important}
+:where(body>div>*:not(nav)) div[style*="flex-direction: column"][style*="align-items: flex-start"]:not(.keepL,.keepL *){align-items:center!important}
+:where(body>div>*:not(nav)) ul:not(.keepL,.keepL *)>li{display:block!important}
+.keepL{text-align:left}
+body>div>*:not(nav) .rs>*{text-align:center!important}
+body>div>*:not(nav) div[style*="space-between"]:not(.keepL *){column-gap:8px!important}
+body>div>*:not(nav) div[style*="display: flex"]:not(.keepL *)>p{flex:0 1 auto!important}
+body>div>*:not(nav) ul:not(.keepL *)>li>span:first-child{margin-right:6px}
+/* icon + sentence: icon stays next to the first word */
+body>div>*:not(nav) div[style*="display: flex"]:not(.keepL *):has(>svg:first-child+p:last-child){display:block!important}
+body>div>*:not(nav) div:not(.keepL *)>svg:first-child+p:last-child{display:inline}
+body>div>*:not(nav) div:not(.keepL *)>svg:first-child:has(+p:last-child){display:inline-block;vertical-align:-4px;margin-right:6px}
+body>div>*:not(nav) div[style*="display: flex"]:not(.keepL *)>span[style*="flex: 1"]{flex:0 1 auto!important}
 }
 </style>
 <script src="analytics-tracker.js" defer></script>
@@ -516,20 +537,50 @@ const phone = matchMedia('(max-width: 700px)');
 // Phones: tap a screen to see it large, then drag to look around
 const view = document.createElement('div');
 view.className = 'zoomView';
-view.innerHTML = '<button type="button" aria-label="Close">&times;</button><div></div>';
+view.setAttribute('role', 'dialog');
+view.setAttribute('aria-modal', 'true');
+view.setAttribute('aria-label', 'Enlarged screenshot');
+view.innerHTML = '<button type="button" aria-label="Close">&times;</button><div></div><p>Drag to explore · pinch to zoom</p>';
 document.body.append(view);
-const closeView = () => { view.classList.remove('open'); view.lastChild.textContent = ''; document.documentElement.style.overflow = ''; };
+const hideView = () => { view.classList.remove('open'); view.children[1].textContent = ''; document.documentElement.style.overflow = ''; };
+// Closing goes through history, so the phone's back button closes the viewer too
+const closeView = () => { if (view.classList.contains('open')) history.back(); };
+addEventListener('popstate', hideView);
 view.firstChild.addEventListener('click', closeView);
 addEventListener('keydown', (e) => { if (e.key === 'Escape') closeView(); });
-const wide = (el) => { const w = el.naturalWidth || el.videoWidth, h = el.naturalHeight || el.videoHeight; return w > 700 && w / h > 1.15 && el.getBoundingClientRect().width > 240; };
-document.querySelectorAll('main img, main video').forEach((el) => {
+const media = document.querySelectorAll('main img, main video');
+const zoomable = (el) => (el.naturalWidth || el.videoWidth) >= 400 && !el.closest('a') && el.getBoundingClientRect().width > 100;
+const badges = new Map();
+const mark = () => media.forEach((el) => {
+  const box = el.parentElement, on = phone.matches && zoomable(el);
+  let badge = badges.get(box);
+  if (!on) { if (badge && badge.el === el) { badge.node.remove(); badges.delete(box); } return; }
+  el.classList.add('zoomable');
+  if (!badge) {
+    if (getComputedStyle(box).position === 'static') box.style.position = 'relative';
+    badge = { el, node: document.createElement('span') };
+    badge.node.className = 'zoomBadge';
+    badge.node.setAttribute('aria-hidden', 'true');
+    badge.node.textContent = '⤢';
+    box.append(badge.node);
+    badges.set(box, badge);
+  }
+  if (badge.el === el) { badge.node.style.left = `${el.offsetLeft + el.offsetWidth - 36}px`; badge.node.style.top = `${el.offsetTop + 8}px`; }
+});
+media.forEach((el) => el.addEventListener(el.tagName === 'VIDEO' ? 'loadedmetadata' : 'load', mark));
+addEventListener('load', mark);
+addEventListener('resize', mark);
+mark();
+media.forEach((el) => {
   el.addEventListener('click', () => {
-    if (!phone.matches || !wide(el)) return;
-    const big = el.cloneNode(true), box = view.lastChild;
+    if (!phone.matches || !zoomable(el)) return;
+    const big = el.cloneNode(true), box = view.children[1];
     big.removeAttribute('data-ref'); big.removeAttribute('class');
     const ratio = (el.naturalWidth || el.videoWidth) / (el.naturalHeight || el.videoHeight);
-    big.style.cssText = `width:${Math.round(Math.min((innerHeight - 90) * ratio, innerWidth * 2.6))}px`;
+    // Very tall screens fill the width and scroll
+    big.style.cssText = `width:${Math.round(ratio < .4 ? innerWidth : Math.min((innerHeight - 90) * ratio, innerWidth * 2.6))}px`;
     box.replaceChildren(big); view.classList.add('open'); document.documentElement.style.overflow = 'hidden';
+    history.pushState({ zoom: true }, '');
     if (big.play) { big.muted = true; big.currentTime = el.currentTime; big.play().catch(() => {}); }
     box.scrollLeft = (box.scrollWidth - box.clientWidth) / 2;
   });

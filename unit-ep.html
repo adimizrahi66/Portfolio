@@ -41,6 +41,7 @@ h1,h2,h3,p{text-wrap:balance}
 /* phones */
 video source{display:none}
 .zoomView,.mob{display:none}
+@media (max-width:360px){nav[aria-label="Main"]>a,nav[aria-label="Main"]>button{padding-left:10px!important;padding-right:10px!important}}
 @media (max-width:700px){
 #top>div:first-child{flex-wrap:nowrap;white-space:nowrap;gap:10px!important;font-size:12px!important;letter-spacing:.03em!important}
 .acw,.rfw{display:none!important}
@@ -55,7 +56,27 @@ video source{display:none}
 .zoomView button{align-self:flex-end;margin:10px;width:44px;height:44px;flex:none;border:0;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;font:400 26px/1 Poppins,sans-serif}
 .zoomView>div{flex:1;min-height:0;overflow:auto;display:flex;touch-action:pan-x pan-y pinch-zoom}
 .zoomView>div>*{margin:auto 0;flex:none;height:auto;max-width:none;border-radius:8px}
+.zoomView p{order:-1;margin:-44px 70px 0 16px;min-height:44px;display:flex;align-items:center;color:rgba(255,255,255,.75);font:400 13px/1.3 Poppins,sans-serif;transform:translateY(54px)}
+.zoomBadge{position:absolute;z-index:5;width:28px;height:28px;border-radius:50%;background:rgba(12,11,10,.72);color:#fff;font:400 16px/28px Poppins,sans-serif;text-align:center;pointer-events:none}
 div:has(>img[alt^="Seller Platform dashboard"]){height:auto!important;padding:0 0 32px!important;overflow:visible!important}
+}
+/* phones: one alignment. Product mockups are marked .keepL and stay as designed */
+@media (max-width:700px){
+body>div>*:not(nav){text-align:center}
+:where(body>div>*:not(nav)) [style*="text-align: left"]:not(.keepL,.keepL *){text-align:center!important}
+:where(body>div>*:not(nav)) div[style*="display: flex"]:not([style*="flex-direction: column"]):not(.keepL,.keepL *){justify-content:center!important}
+:where(body>div>*:not(nav)) div[style*="flex-direction: column"][style*="align-items: flex-start"]:not(.keepL,.keepL *){align-items:center!important}
+:where(body>div>*:not(nav)) ul:not(.keepL,.keepL *)>li{display:block!important}
+.keepL{text-align:left}
+body>div>*:not(nav) .rs>*{text-align:center!important}
+body>div>*:not(nav) div[style*="space-between"]:not(.keepL *){column-gap:8px!important}
+body>div>*:not(nav) div[style*="display: flex"]:not(.keepL *)>p{flex:0 1 auto!important}
+body>div>*:not(nav) ul:not(.keepL *)>li>span:first-child{margin-right:6px}
+/* icon + sentence: icon stays next to the first word */
+body>div>*:not(nav) div[style*="display: flex"]:not(.keepL *):has(>svg:first-child+p:last-child){display:block!important}
+body>div>*:not(nav) div:not(.keepL *)>svg:first-child+p:last-child{display:inline}
+body>div>*:not(nav) div:not(.keepL *)>svg:first-child:has(+p:last-child){display:inline-block;vertical-align:-4px;margin-right:6px}
+body>div>*:not(nav) div[style*="display: flex"]:not(.keepL *)>span[style*="flex: 1"]{flex:0 1 auto!important}
 }
 </style>
 <script src="analytics-tracker.js" defer></script>
@@ -152,7 +173,7 @@ div:has(>img[alt^="Seller Platform dashboard"]){height:auto!important;padding:0 
 <div class="pan" style="background: #E2DED6; border-radius: 28px; padding: 28px 100px; overflow: hidden">
 <div class="mob"><svg class="ac" viewBox="0 0 302 302" role="img" aria-label="Before, paper scores from every station meet in a 3-hour meeting. After, one tablet app collects them into live scores and a 30-minute meeting." font-family="Poppins, system-ui, sans-serif" style="display: block; width: 100%; height: auto; overflow: visible"><rect x="1" y="1" width="72" height="40" rx="12" fill="#FFFFFF" stroke="#D3CEC5" stroke-width="1.5"/><text x="37" y="25.5" font-size="12.5" font-weight="500" fill="#0C0B0A" text-anchor="middle">Station 1</text><rect x="77" y="1" width="72" height="40" rx="12" fill="#FFFFFF" stroke="#D3CEC5" stroke-width="1.5"/><text x="113" y="25.5" font-size="12.5" font-weight="500" fill="#0C0B0A" text-anchor="middle">Station 2</text><rect x="153" y="1" width="72" height="40" rx="12" fill="#FFFFFF" stroke="#D3CEC5" stroke-width="1.5"/><text x="189" y="25.5" font-size="12.5" font-weight="500" fill="#0C0B0A" text-anchor="middle">Station 3</text><rect x="229" y="1" width="72" height="40" rx="12" fill="#FFFFFF" stroke="#D3CEC5" stroke-width="1.5"/><text x="265" y="25.5" font-size="12.5" font-weight="500" fill="#0C0B0A" text-anchor="middle">Station 4</text><g style="animation-name: loOld"><g fill="none" stroke="#8F8880" stroke-width="1.75" stroke-linecap="round" stroke-dasharray="5 6"><path d="M37 45C37 125.5 151 109.5 151 190"/><path d="M113 45C113 125.5 151 109.5 151 190"/><path d="M189 45C189 125.5 151 109.5 151 190"/><path d="M265 45C265 125.5 151 109.5 151 190"/></g><rect x="41" y="194" width="220" height="72" rx="18" fill="#F5F3EF" stroke="#D3CEC5" stroke-width="1.5"/><text x="151" y="227" font-size="17" font-weight="600" fill="#0C0B0A" text-anchor="middle">3-hour meeting</text><text x="151" y="248" font-size="12.5" font-weight="400" fill="#5A544C" text-anchor="middle">to align paper scores</text><text x="151" y="296" font-size="12" font-weight="500" fill="#5A544C" text-anchor="middle">Before</text></g><g style="animation-name: loB"><g fill="none" stroke="#1E6A64" stroke-width="1.75" stroke-linecap="round" stroke-dasharray="5 6"><path d="M37 45C37 71.5 151 55.5 151 82"/><path d="M113 45C113 71.5 151 55.5 151 82"/><path d="M189 45C189 71.5 151 55.5 151 82"/><path d="M265 45C265 71.5 151 55.5 151 82"/></g></g><g style="animation-name: loA; filter: drop-shadow(0 6px 14px rgba(60,45,30,.14))"><rect x="61" y="86" width="180" height="74" rx="16" fill="#0C0B0A"/><rect x="69" y="94" width="164" height="58" rx="9" fill="#FFFFFF"/><text x="151" y="120" font-size="15" font-weight="600" fill="#0C0B0A" text-anchor="middle">One tablet app</text><text x="151" y="139" font-size="12" font-weight="400" fill="#5A544C" text-anchor="middle">at every station</text></g><g style="animation-name: loA"><text x="151" y="296" font-size="12" font-weight="500" fill="#5A544C" text-anchor="middle">After</text></g><g style="animation-name: loB"><g fill="none" stroke="#1E6A64" stroke-width="1.75" stroke-linecap="round" stroke-dasharray="5 6"><path d="M151 165V190"/></g></g><g style="animation-name: loC; filter: drop-shadow(0 6px 14px rgba(60,45,30,.14))"><rect x="41" y="194" width="220" height="72" rx="18" fill="#FFFFFF" stroke="#1E6A64" stroke-width="2"/><text x="151" y="227" font-size="17" font-weight="600" fill="#0C0B0A" text-anchor="middle">Live scores</text><text x="151" y="248" font-size="12.5" font-weight="400" fill="#5A544C" text-anchor="middle">and a 30-minute meeting</text></g><g style="animation-name: loD"><circle cx="258" cy="197" r="13" fill="#2F7D5B" stroke="#FFFFFF" stroke-width="2.5"/><path d="M252 197l4.500 4.500 7.500-8.500" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g></svg></div><div class="acw"><div class="acs" style="position: relative">
 <svg class="ac" viewBox="0 14 976 336" role="img" aria-label="Before, paper scores from every station meet in a 3-hour meeting. After, one tablet app collects them into live scores and a 30-minute meeting." font-family="Poppins, system-ui, sans-serif" style="display: block; width: 100%; height: auto; overflow: visible">
-<rect x="14" y="24" width="150" height="58" rx="14" fill="#FFFFFF" stroke="#D3CEC5" stroke-width="1.5"></rect><path d="M32 44h14M32 53h14M32 62h9" stroke="#8F8880" stroke-width="2" stroke-linecap="round"></path><text x="60" y="59" font-size="16" font-weight="500" fill="#0C0B0A" text-anchor="start">Station 1</text><rect x="14" y="106" width="150" height="58" rx="14" fill="#FFFFFF" stroke="#D3CEC5" stroke-width="1.5"></rect><path d="M32 126h14M32 135h14M32 144h9" stroke="#8F8880" stroke-width="2" stroke-linecap="round"></path><text x="60" y="141" font-size="16" font-weight="500" fill="#0C0B0A" text-anchor="start">Station 2</text><rect x="14" y="188" width="150" height="58" rx="14" fill="#FFFFFF" stroke="#D3CEC5" stroke-width="1.5"></rect><path d="M32 208h14M32 217h14M32 226h9" stroke="#8F8880" stroke-width="2" stroke-linecap="round"></path><text x="60" y="223" font-size="16" font-weight="500" fill="#0C0B0A" text-anchor="start">Station 3</text><rect x="14" y="270" width="150" height="58" rx="14" fill="#FFFFFF" stroke="#D3CEC5" stroke-width="1.5"></rect><path d="M32 290h14M32 299h14M32 308h9" stroke="#8F8880" stroke-width="2" stroke-linecap="round"></path><text x="60" y="305" font-size="16" font-weight="500" fill="#0C0B0A" text-anchor="start">Station 4</text>
+<rect x="14" y="24" width="150" height="58" rx="14" fill="#FFFFFF" stroke="#D3CEC5" stroke-width="1.5"></rect><path d="M40 44h14M40 53h14M40 62h9" stroke="#8F8880" stroke-width="2" stroke-linecap="round"></path><text x="68" y="59" font-size="16" font-weight="500" fill="#0C0B0A" text-anchor="start">Station 1</text><rect x="14" y="106" width="150" height="58" rx="14" fill="#FFFFFF" stroke="#D3CEC5" stroke-width="1.5"></rect><path d="M40 126h14M40 135h14M40 144h9" stroke="#8F8880" stroke-width="2" stroke-linecap="round"></path><text x="68" y="141" font-size="16" font-weight="500" fill="#0C0B0A" text-anchor="start">Station 2</text><rect x="14" y="188" width="150" height="58" rx="14" fill="#FFFFFF" stroke="#D3CEC5" stroke-width="1.5"></rect><path d="M40 208h14M40 217h14M40 226h9" stroke="#8F8880" stroke-width="2" stroke-linecap="round"></path><text x="68" y="223" font-size="16" font-weight="500" fill="#0C0B0A" text-anchor="start">Station 3</text><rect x="14" y="270" width="150" height="58" rx="14" fill="#FFFFFF" stroke="#D3CEC5" stroke-width="1.5"></rect><path d="M40 290h14M40 299h14M40 308h9" stroke="#8F8880" stroke-width="2" stroke-linecap="round"></path><text x="68" y="305" font-size="16" font-weight="500" fill="#0C0B0A" text-anchor="start">Station 4</text>
 <g style="animation-name: loOld; opacity: 0"><g fill="none" stroke="#8F8880" stroke-width="2" stroke-linecap="round" stroke-dasharray="7 7"><path d="M168 53C420 53 440 176 676 176"></path><path d="M168 135C420 135 440 176 676 176"></path><path d="M168 217C420 217 440 176 676 176"></path><path d="M168 299C420 299 440 176 676 176"></path></g><rect x="680" y="116" width="274" height="120" rx="20" fill="#F5F3EF" stroke="#D3CEC5" stroke-width="1.5"></rect><text x="817" y="170" font-size="22" font-weight="600" fill="#0C0B0A" text-anchor="middle">3-hour meeting</text><text x="817" y="200" font-size="15" font-weight="400" fill="#5A544C" text-anchor="middle">to align paper scores</text><text x="440" y="342" font-size="14" font-weight="400" fill="#5A544C" text-anchor="middle">Before</text></g>
 <g style="animation-name: loB"><g fill="none" stroke="#1E6A64" stroke-width="2" stroke-linecap="round" stroke-dasharray="7 7"><path d="M168 53C260 53 270 176 358 176"></path><path d="M168 135C260 135 270 176 358 176"></path><path d="M168 217C260 217 270 176 358 176"></path><path d="M168 299C260 299 270 176 358 176"></path></g></g>
 <g style="animation-name: loA; filter: drop-shadow(0 8px 18px rgba(60,45,30,.16))"><rect x="362" y="98" width="220" height="156" rx="20" fill="#0C0B0A"></rect><rect x="374" y="110" width="196" height="132" rx="10" fill="#FFFFFF"></rect><text x="472" y="172" font-size="19" font-weight="600" fill="#0C0B0A" text-anchor="middle">One tablet app</text><text x="472" y="198" font-size="14" font-weight="400" fill="#5A544C" text-anchor="middle">at every station</text><text x="472" y="284" font-size="14" font-weight="400" fill="#5A544C" text-anchor="middle">After</text></g>
@@ -493,20 +514,50 @@ const phone = matchMedia('(max-width: 700px)');
 // Phones: tap a screen to see it large, then drag to look around
 const view = document.createElement('div');
 view.className = 'zoomView';
-view.innerHTML = '<button type="button" aria-label="Close">&times;</button><div></div>';
+view.setAttribute('role', 'dialog');
+view.setAttribute('aria-modal', 'true');
+view.setAttribute('aria-label', 'Enlarged screenshot');
+view.innerHTML = '<button type="button" aria-label="Close">&times;</button><div></div><p>Drag to explore · pinch to zoom</p>';
 document.body.append(view);
-const closeView = () => { view.classList.remove('open'); view.lastChild.textContent = ''; document.documentElement.style.overflow = ''; };
+const hideView = () => { view.classList.remove('open'); view.children[1].textContent = ''; document.documentElement.style.overflow = ''; };
+// Closing goes through history, so the phone's back button closes the viewer too
+const closeView = () => { if (view.classList.contains('open')) history.back(); };
+addEventListener('popstate', hideView);
 view.firstChild.addEventListener('click', closeView);
 addEventListener('keydown', (e) => { if (e.key === 'Escape') closeView(); });
-const wide = (el) => { const w = el.naturalWidth || el.videoWidth, h = el.naturalHeight || el.videoHeight; return w > 700 && w / h > 1.15 && el.getBoundingClientRect().width > 240; };
-document.querySelectorAll('main img, main video').forEach((el) => {
+const media = document.querySelectorAll('main img, main video');
+const zoomable = (el) => (el.naturalWidth || el.videoWidth) >= 400 && !el.closest('a') && el.getBoundingClientRect().width > 100;
+const badges = new Map();
+const mark = () => media.forEach((el) => {
+  const box = el.parentElement, on = phone.matches && zoomable(el);
+  let badge = badges.get(box);
+  if (!on) { if (badge && badge.el === el) { badge.node.remove(); badges.delete(box); } return; }
+  el.classList.add('zoomable');
+  if (!badge) {
+    if (getComputedStyle(box).position === 'static') box.style.position = 'relative';
+    badge = { el, node: document.createElement('span') };
+    badge.node.className = 'zoomBadge';
+    badge.node.setAttribute('aria-hidden', 'true');
+    badge.node.textContent = '⤢';
+    box.append(badge.node);
+    badges.set(box, badge);
+  }
+  if (badge.el === el) { badge.node.style.left = `${el.offsetLeft + el.offsetWidth - 36}px`; badge.node.style.top = `${el.offsetTop + 8}px`; }
+});
+media.forEach((el) => el.addEventListener(el.tagName === 'VIDEO' ? 'loadedmetadata' : 'load', mark));
+addEventListener('load', mark);
+addEventListener('resize', mark);
+mark();
+media.forEach((el) => {
   el.addEventListener('click', () => {
-    if (!phone.matches || !wide(el)) return;
-    const big = el.cloneNode(true), box = view.lastChild;
+    if (!phone.matches || !zoomable(el)) return;
+    const big = el.cloneNode(true), box = view.children[1];
     big.removeAttribute('data-ref'); big.removeAttribute('class');
     const ratio = (el.naturalWidth || el.videoWidth) / (el.naturalHeight || el.videoHeight);
-    big.style.cssText = `width:${Math.round(Math.min((innerHeight - 90) * ratio, innerWidth * 2.6))}px`;
+    // Very tall screens fill the width and scroll
+    big.style.cssText = `width:${Math.round(ratio < .4 ? innerWidth : Math.min((innerHeight - 90) * ratio, innerWidth * 2.6))}px`;
     box.replaceChildren(big); view.classList.add('open'); document.documentElement.style.overflow = 'hidden';
+    history.pushState({ zoom: true }, '');
     if (big.play) { big.muted = true; big.currentTime = el.currentTime; big.play().catch(() => {}); }
     box.scrollLeft = (box.scrollWidth - box.clientWidth) / 2;
   });

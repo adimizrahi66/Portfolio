@@ -26,19 +26,6 @@
   /* Opening home-b.html directly = Adi testing → this browser is left out of all stats (GoatCounter + Clarity) */
   if (abSrc === 'direct') { try { localStorage.setItem('skipgc', 't'); } catch (e) {} }
 
-  /* Version B visitors: links back to the homepage ("Home", "Back to work") go straight to home-b.html */
-  if (abV === 'b') {
-    var fixHomeLinks = function () {
-      document.querySelectorAll('a[href]').forEach(function (a) {
-        var h = a.getAttribute('href');
-        var m = h.match(/^(?:\.\/|\/)?(?:index\.html)?(#.*)?$/);
-        if (h && m && (h.indexOf('index.html') > -1 || h === '/' || h === './')) a.setAttribute('href', 'home-b.html' + (m[1] || ''));
-      });
-      var cta = document.getElementById('contactBtn');
-      if (cta && /Contact\s*\+/.test(cta.textContent)) cta.textContent = 'Contact';
-    };
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fixHomeLinks); else fixHomeLinks();
-  }
   var abTag = (abV === 'a' || abV === 'b') ? abV.toUpperCase() + (abSrc === 'assigned' ? '-assigned' : '') : null;
   var AB_EVENTS = /^(resume-open|contact-|cs-open|home-view)/;
 
@@ -121,7 +108,7 @@
     else if (/^mailto:/i.test(href) || copy.indexOf('@') > -1) send('contact-email', 'Email · ' + slug);
     else if (/^tel:/i.test(href) || /^\+?\d[\d\s-]{6,}$/.test(copy)) send('contact-phone', 'Phone · ' + slug);
     else if (el.id === 'backpackTrigger')     send('video-backpack', 'Backpack video · ' + slug);
-    var cs = href.match(/(copycat-v2|cs2-funnel|seller-platform|unit-ep)\.html/);
+    var cs = href.match(/(copycat-v2|cs2-funnel|brg-homepage|seller-platform|unit-ep)\.html/);
     if (cs && (slug === 'home' || slug === 'home-b')) send('cs-open-' + cs[1], 'Case study opened · ' + cs[1] + ' · ' + slug);
   }, true);
 

@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BestReviews.Guide Homepage – Adi Mizrahi</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;display=swap">
+<style>
+body{margin:0;background:#F5F3EF}
+a{color:#5A544C}a:hover{color:#0C0B0A}
+h1,h2,h3,p{text-wrap:balance}
+@keyframes loOld{0%{opacity:0}4%,33%{opacity:1}39%,100%{opacity:0}}
+@keyframes loA{0%,39%{opacity:0;transform:scale(.92)}45%,97%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+@keyframes loB{0%,46%{opacity:0}52%,97%{opacity:1}100%{opacity:0}}
+@keyframes loC{0%,56%{opacity:0;transform:scale(.92)}62%,97%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+@keyframes loD{0%,64%{opacity:0;transform:scale(.4)}70%,97%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+.ac g[style*="animation-name"]{animation-duration:12s;animation-iteration-count:infinite;animation-timing-function:ease-out;transform-box:fill-box;transform-origin:center}
+@media (prefers-reduced-motion:reduce){.ac g[style*="animation-name"]{animation:none!important}}
+@media (max-width:700px){.acw{overflow-x:auto!important}.acs{min-width:680px}}
+@media (max-width:900px){
+.stack{grid-template-columns:minmax(0,1fr)!important}
+.main{gap:88px!important}.pan{padding:20px!important}
+.h1{font-size:34px!important}.h2{font-size:26px!important}.h2b{font-size:36px!important}
+.rs{height:auto!important;display:flex!important;flex-direction:column;gap:20px}.rs>*{position:static!important;width:auto!important;transform:none!important;text-align:left!important}
+.heroP{height:300px!important}.side{display:none!important}.mid{width:92%!important;top:96px!important}.ghost{font-size:7.4vw!important}
+}
+@media (max-width:360px){.eyeb{padding:8px 14px!important;font-size:14px!important;white-space:nowrap}}
+/* phones */
+video source{display:none}
+.zoomView,.mob{display:none}
+@media (max-width:360px){nav[aria-label="Main"]>a,nav[aria-label="Main"]>button{padding-left:10px!important;padding-right:10px!important}}
+@media (max-width:700px){
+#top>div:first-child{flex-wrap:nowrap;white-space:nowrap;gap:10px!important;font-size:12px!important;letter-spacing:.03em!important}
+.acw,.rfw{display:none!important}
+.mob{display:block}
+.mob g[transform],.mob path[transform]{transform-box:view-box!important;transform-origin:0 0!important}
+[data-ref=chartRef] text{font-size:25px}
+[data-ref=questionsRef]>div:first-child{text-wrap:balance}
+.flow{aspect-ratio:4/5!important}
+.zoomable{cursor:zoom-in}
+.zoomView.open{display:flex;flex-direction:column;position:fixed;inset:0;z-index:1000;background:#0C0B0A}
+.zoomView button{align-self:flex-end;margin:10px;width:44px;height:44px;flex:none;border:0;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;font:400 26px/1 Manrope,sans-serif}
+.zoomView>div{flex:1;min-height:0;overflow:auto;display:flex;touch-action:pan-x pan-y pinch-zoom}
+.zoomView>div>*{margin:auto 0;flex:none;height:auto;max-width:none;border-radius:8px}
+.zoomView p{order:-1;margin:-44px 70px 0 16px;min-height:44px;display:flex;align-items:center;color:rgba(255,255,255,.75);font:400 13px/1.3 Manrope,sans-serif;transform:translateY(54px)}
+.zoomBadge{position:absolute;z-index:5;width:28px;height:28px;border-radius:50%;background:rgba(12,11,10,.72);color:#fff;font:400 16px/28px Manrope,sans-serif;text-align:center;pointer-events:none}
+div:has(>div[style*="flex: 0 1 2"]){flex-direction:column;align-items:center!important}div[style*="flex: 0 1 2"]{flex:none!important;width:100%;max-width:285px}
+div:has(>img[alt^="Seller Platform dashboard"]){height:auto!important;padding:0 0 32px!important;overflow:visible!important}
+}
+/* phones: one alignment. Product mockups are marked .keepL and stay as designed */
+@media (max-width:700px){
+body>div>*:not(nav){text-align:center}
+:where(body>div>*:not(nav)) [style*="text-align: left"]:not(.keepL,.keepL *){text-align:center!important}
+:where(body>div>*:not(nav)) div[style*="display: flex"]:not([style*="flex-direction: column"]):not(.keepL,.keepL *){justify-content:center!important}
+:where(body>div>*:not(nav)) div[style*="flex-direction: column"][style*="align-items: flex-start"]:not(.keepL,.keepL *){align-items:center!important}
+:where(body>div>*:not(nav)) ul:not(.keepL,.keepL *)>li{display:block!important}
+.keepL{text-align:left}
+body>div>*:not(nav) .rs>*{text-align:center!important}
+body>div>*:not(nav) div[style*="space-between"]:not(.keepL *){column-gap:8px!important}
+body>div>*:not(nav) div[style*="display: flex"]:not(.keepL *)>p{flex:0 1 auto!important}
+body>div>*:not(nav) ul:not(.keepL *)>li>span:first-child{margin-right:6px}
+/* icon + sentence: icon stays next to the first word */
+body>div>*:not(nav) div[style*="display: flex"]:not(.keepL *):has(>svg:first-child+p:last-child){display:block!important}
+body>div>*:not(nav) div:not(.keepL *)>svg:first-child+p:last-child{display:inline}
+body>div>*:not(nav) div:not(.keepL *)>svg:first-child:has(+p:last-child){display:inline-block;vertical-align:-4px;margin-right:6px}
+body>div>*:not(nav) div[style*="display: flex"]:not(.keepL *)>span[style*="flex: 1"]{flex:0 1 auto!important}
+}
+
+/* BRG homepage case study */
+.brow,.phone{overflow:hidden;box-shadow:0 24px 60px -20px rgba(60,45,30,.35)}
+.brow{background:#fff;border-radius:16px}
+.brow i{height:32px;display:flex;align-items:center;gap:7px;padding:0 14px}
+.brow i::before{content:"";width:9px;height:9px;border-radius:50%;background:#D3CEC5;box-shadow:16px 0 #D3CEC5,32px 0 #D3CEC5}
+.phone{position:relative;box-sizing:border-box;border:7px solid #0C0B0A;border-radius:34px;background:#000;outline:1.5px solid #A9A59E;outline-offset:-1px}
+.phone::before{content:"";display:block;height:26px;background:radial-gradient(#0000 0 0),#000}
+.phone::after{content:"";position:absolute;top:7px;left:50%;width:58px;height:15px;margin-left:-29px;border-radius:9px;background:#1E1E1E}
+.view{overflow:hidden}
+.view img,.crop{display:block;width:100%;height:auto}
+.fan{position:relative;height:560px;background:#E2DED6;border-radius:28px;overflow:hidden}
+.fan .phone{position:absolute;top:56px;left:50%;width:300px;margin-left:-150px;z-index:1}
+.fan .phone:first-child{transform:translate(-300px,64px) rotate(-7deg) scale(.88);z-index:0}
+.fan .phone:last-child{transform:translate(300px,64px) rotate(7deg) scale(.88);z-index:0}
+.fan .view{height:620px}
+.gi{display:flex;align-items:center;justify-content:center;width:52px;height:52px;margin:0 auto 18px;border-radius:50%;background:#4A8516}
+.src{flex-direction:row!important;align-items:flex-start;gap:18px!important}
+.find{max-width:22em;margin:8px auto 0;text-align:center;text-wrap:balance;font-size:30px;font-weight:300;letter-spacing:-.025em;line-height:1.3}
+.find strong{font-weight:600}
+@media (max-width:900px){.find{font-size:24px;margin-top:28px}}
+@media (max-width:700px){.src{flex-direction:column!important;align-items:center}}
+.duo{display:grid;grid-template-columns:290px minmax(0,1fr);gap:40px;align-items:center;background:#E2DED6;border-radius:28px;padding:48px}
+.duo figure{margin:0}
+.duo figcaption{margin-bottom:14px;text-align:center;font-size:15px;font-weight:600}
+.duo .crop{border-radius:14px;box-shadow:0 16px 40px -22px rgba(60,45,30,.4)}
+.duo .view{overflow-y:auto;scrollbar-width:thin;scrollbar-color:#A9A59E transparent}
+.duo .view:focus-visible{outline:2px solid #4A8516;outline-offset:-2px}
+.duo .phone .view{height:560px;scrollbar-width:none}.duo .phone .view::-webkit-scrollbar{display:none}
+.duo .brow .view{height:520px}
+.note{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:4px;font-size:14px;font-weight:500;color:#7A736A;white-space:nowrap}
+.ana{position:relative;height:476px;max-width:1080px;margin:0 auto}
+.ana>img{position:absolute;left:50%;top:0;width:290px;height:476px;margin-left:-145px;border-radius:20px;box-shadow:0 24px 60px -28px rgba(60,45,30,.45)}
+.ana>svg{position:absolute;inset:0;width:100%;height:100%}
+.ana>div{position:absolute;width:230px}
+.ana b,.why b{display:block;font-size:16px;font-weight:600;color:#356510}
+.ana p{margin:2px 0 0;font-size:15px;line-height:1.5;color:#5A544C}
+.pcs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start;background:#F1EFEA;border-radius:14px;padding:20px}
+.pcs small{display:block;margin-bottom:10px;font-size:13px;font-weight:600;text-align:center;color:#356510}.pcs .no{color:#B3261E}
+.pc{display:flex;flex-direction:column;gap:7px;padding:9px;background:#fff;border-radius:14px;box-shadow:0 8px 20px -12px rgba(60,45,30,.4);text-align:left;font-size:14px;line-height:1.3}
+.pc img{display:block;width:100%;height:auto;border-radius:8px}
+.pc span{font-weight:600;color:#0C0B0A}.pc .one{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.pc em{font-style:normal;font-size:12px;color:#5A544C}
+.pc u{padding:9px 4px;border-radius:999px;background:#76BF2C;color:#0C0B0A;font-size:12px;font-weight:600;text-align:center;text-decoration:none}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;font-size:15px;font-weight:500}
+.links a,.links button{padding:10px 20px;border:1px solid #D3CEC5;border-radius:999px;background:#fff;color:#0C0B0A;font:inherit;text-decoration:none;cursor:pointer}
+.links a:hover,.links button:hover{border-color:#8F8880}
+a:focus-visible,button:focus-visible{outline:2px solid #4A8516;outline-offset:3px}
+.flowx{display:grid;grid-template-columns:230px 64px minmax(0,1fr);gap:28px;align-items:center;max-width:860px;margin:0 auto}
+.flowx>img{display:block;width:100%;height:auto}
+.arr{display:block;width:100%;height:auto}
+.res{display:flex;flex-direction:column;gap:16px}
+.res>div,.card{background:#fff;border-radius:20px;padding:24px;box-shadow:0 16px 36px -24px rgba(60,45,30,.35)}
+.res b,.k{display:block;font-size:14px;font-weight:600;color:#356510}
+.res .bad b{color:#B3261E}
+.res span{display:block;margin-top:6px;font-size:20px;font-weight:600;letter-spacing:-.015em;line-height:1.35}
+.card{display:flex;flex-direction:column;gap:12px}
+.card h3,.t3{margin:0;font-size:21px;font-weight:600;letter-spacing:-.015em;line-height:1.25}
+.card p,.body{margin:0;font-size:16px;line-height:1.6;color:#5A544C}
+.card .so{margin-top:auto;padding-top:14px;border-top:1px solid #D3CEC5;color:#0C0B0A}
+.cmp{width:100%;border-collapse:collapse;background:#fff;border-radius:20px;overflow:hidden;font-size:16px}
+.cmp th,.cmp td{padding:16px 20px;border-bottom:1px solid #EAE6DF;text-align:center;font-weight:400;color:#5A544C}
+.cmp tr:last-child>*{border-bottom:0}
+.cmp tbody th{text-align:left;font-weight:500;color:#0C0B0A}
+.cmp thead th{font-weight:600;color:#0C0B0A}
+.cmp td:last-child,.cmp thead th:last-child{background:#F1F6EA;color:#356510;font-weight:600}
+.chg{display:grid;grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr);gap:28px;align-items:center}
+.chg .lab{font-size:15px;font-weight:600;margin-bottom:14px;text-align:center}
+.chg img{display:block;height:auto;margin:0 auto}
+.dec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 40px;align-items:end}
+.dec h3{margin:0;font-size:26px;font-weight:600;letter-spacing:-.02em;line-height:1.25}
+@media (max-width:900px){
+.flowx,.chg,.dec{grid-template-columns:minmax(0,1fr)}.flowx>img{max-width:220px;margin:0 auto}
+.arr{width:48px;margin:0 auto;transform:rotate(90deg)}
+.fan{height:430px}.fan .phone{width:220px;margin-left:-110px;top:36px}.fan .phone:first-child{transform:translate(-150px,50px) rotate(-7deg) scale(.85)}.fan .phone:last-child{transform:translate(150px,50px) rotate(7deg) scale(.85)}
+.duo{grid-template-columns:minmax(0,1fr);padding:28px 16px;gap:32px}.duo .phone{width:264px;margin:0 auto}.duo .mv{width:100%;max-width:290px;margin:0 auto}.duo .phone .view{height:480px}.duo .brow .view{height:300px}
+.ana{height:auto;display:flex;flex-direction:column;align-items:center;gap:18px}.ana>img,.ana>div{position:static;margin:0;text-align:center!important}.ana>div{width:auto;max-width:300px}
+
+.cmp{font-size:14px}.cmp th,.cmp td{padding:12px 8px}
+}
+</style>
+<script src="analytics-tracker.js" defer></script>
+</head>
+<body>
+<div style="box-sizing: border-box; min-height: 100%; background: #F5F3EF; color: #0C0B0A; font-family: Manrope, system-ui, sans-serif; font-size: 16px; line-height: 1.6; padding: 24px 24px 56px">
+<nav aria-label="Main" style="position: sticky; top: 24px; z-index: 10; width: fit-content; height: 52px; box-sizing: border-box; margin: 0 auto 56px; display: flex; align-items: center; gap: 4px; padding: 6px; background: #FFFFFF; border: 1px solid #D3CEC5; border-radius: 999px; box-shadow: 0 8px 20px -12px rgba(60,45,30,.35); font-size: 14px; white-space: nowrap">
+<a href="index.html#work" style="padding: 8px 16px; border-radius: 999px; background: #E2DED6; color: #1E1E1E; font-weight: 500; text-decoration: none">Work</a>
+<a href="about.html" style="padding: 8px 16px; border-radius: 999px; color: #5A544C; text-decoration: none">About</a>
+<a href="Adi_Mizrahi_Resume.pdf" target="_blank" rel="noopener" style="padding: 8px 16px; border-radius: 999px; color: #5A544C; text-decoration: none">CV</a>
+<button type="button" data-contact aria-expanded="false" style="padding: 8px 16px; border: 0; border-radius: 999px; background: transparent; color: #5A544C; font: inherit; cursor: pointer">Contact +</button>
+<div data-contact-panel hidden>
+<div style="position: absolute; top: 64px; right: 0; min-width: 210px; box-sizing: border-box; display: flex; flex-direction: column; gap: 2px; padding: 6px; background: #FFFFFF; border: 1px solid #D3CEC5; border-radius: 16px; box-shadow: 0 16px 40px rgba(0,0,0,.16); font-size: 13px; font-weight: 500">
+<a href="https://www.linkedin.com/in/adi-mizrahi/" target="_blank" rel="noopener" style="padding: 10px 12px; color: #0C0B0A; text-decoration: none">LinkedIn</a>
+<button type="button" data-copy="adimizrahi66@gmail.com" style="padding: 10px 12px; border: 0; background: transparent; color: #0C0B0A; font: inherit; text-align: left; cursor: pointer">Email<span data-hint style="display: block; font-size: 12px; font-weight: 400; color: #5A544C">adimizrahi66@gmail.com</span></button>
+<button type="button" data-copy="+972 544304626" style="padding: 10px 12px; border: 0; background: transparent; color: #0C0B0A; font: inherit; text-align: left; cursor: pointer">Phone<span data-hint style="display: block; font-size: 12px; font-weight: 400; color: #5A544C">+972 54-430-4626</span></button>
+</div>
+</div>
+</nav>
+
+<div style="max-width: 1160px; margin: 0 auto; display: flex; flex-direction: column; gap: 86px">
+
+<div style="display: flex; flex-direction: column; gap: 56px">
+<header id="top" style="display: flex; flex-direction: column; align-items: center; gap: 28px; text-align: center">
+<div style="display: flex; align-items: center; gap: 12px; font-size: 13px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: #6E675E">
+<img src="cs-media/blue-logo-roundforest-5119.svg" alt="Roundforest" style="height: 14px; width: auto; display: block">
+<span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #4A8516"></span>
+<span>eCommerce, mobile first</span>
+</div>
+<h1 class="h1" style="margin: 0; max-width: 20em; font-size: 56px; font-weight: 300; letter-spacing: -.045em; line-height: 1.12; text-wrap: balance">Building a Trusted Shopping Experience That <strong style="font-weight: 700">Increased Engagement by&nbsp;7% and Boosted Google Rankings</strong></h1>
+<p style="margin: 0; max-width: 720px; font-size: 18px; line-height: 1.65; color: #5A544C">BestReviews.Guide is a review site, but its homepage looked like a deals feed. When Google changed its algorithm in 2025, I redesigned it, mobile first, as part of our tests.</p>
+</header>
+<div class="stack" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px">
+<div style="border-top: 1px solid #D3CEC5; padding-top: 18px; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center">
+<div style="font-size: 12px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: #6E675E">Role</div>
+<div style="font-size: 15px; font-weight: 500">Senior Product Designer</div>
+</div>
+<div style="border-top: 1px solid #D3CEC5; padding-top: 18px; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center">
+<div style="font-size: 12px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: #6E675E">Team</div>
+<div style="font-size: 15px; font-weight: 500">1 PM, 2 Analysts, 1 Engineer</div>
+</div>
+<div style="border-top: 1px solid #D3CEC5; padding-top: 18px; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center">
+<div style="font-size: 12px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: #6E675E">Year</div>
+<div style="font-size: 15px; font-weight: 500">2025</div>
+</div>
+<div style="border-top: 1px solid #D3CEC5; padding-top: 18px; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center">
+<div style="font-size: 12px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: #6E675E">Scope</div>
+<div style="font-size: 15px; font-weight: 500">Research, UX, UI, mobile first</div>
+</div>
+</div>
+<div class="fan">
+<div class="phone"><div class="view"><img src="cs-media/brg-mobile.webp" width="786" height="8812" alt="Trending reviews and discounts on mobile" style="transform: translateY(-23.491%)"></div></div>
+<div class="phone"><div class="view"><img src="cs-media/brg-mobile.webp" width="786" height="8812" alt="New BestReviews.Guide homepage on mobile"></div></div>
+<div class="phone"><div class="view"><img src="cs-media/brg-mobile.webp" width="786" height="8812" alt="How we rank products, on mobile" style="transform: translateY(-45.211%)"></div></div>
+</div>
+<div class="stack" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px">
+<div style="border-top: 1px solid #D3CEC5; padding-top: 24px; display: flex; flex-direction: column; gap: 14px">
+<div style="font-size: 14px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #356510">Problem</div>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #5A544C">The homepage was <strong style="font-weight: 600; color: #0C0B0A">overloaded with deals</strong> and did not feel like a review site with editors.</p>
+</div>
+<div style="border-top: 1px solid #D3CEC5; padding-top: 24px; display: flex; flex-direction: column; gap: 14px">
+<div style="font-size: 14px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #356510">Solution</div>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #5A544C"><strong style="font-weight: 600; color: #0C0B0A">Reviews first, deals as a bonus.</strong> One clear page, designed mobile first.</p>
+</div>
+<div style="border-top: 1px solid #D3CEC5; padding-top: 24px; display: flex; flex-direction: column; gap: 14px">
+<div style="font-size: 14px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #356510">Impact</div>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #5A544C"><strong style="font-weight: 600; color: #0C0B0A">+7% engagement rate</strong> compared with the old homepage, and a better Google ranking, our main KPI.</p>
+</div>
+</div>
+</div>
+
+<main class="main" style="display: flex; flex-direction: column; gap: 86px">
+
+<section id="background" style="scroll-margin-top: 96px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center">
+<div class="eyeb" style="background: #E2DED6; border-radius: 999px; padding: 10px 24px; font-size: 16px; font-weight: 500; color: #5A544C">Background</div>
+<h2 class="h2" style="margin: 0; max-width: 28em; font-size: 34px; letter-spacing: -.02em; line-height: 1.28; font-weight: 600">Low engagement was holding back our Google ranking.</h2>
+<p style="margin: 0; max-width: 640px; font-size: 17px; line-height: 1.7; color: #5A544C">BestReviews.Guide helps shoppers choose with data-driven "Top 10" lists, and it depends on Google for visitors. When the algorithm changed in 2025, we tested new page designs. The homepage was one of them.</p>
+</div>
+<div class="pan" style="background: #E2DED6; border-radius: 28px; padding: 28px 100px; overflow: hidden">
+<div class="mob"><svg class="ac" viewBox="0 0 302 338" role="img" aria-label="Today, low engagement keeps our top 10 list low in Google results. The goal: more engagement lifts it to a higher ranking." font-family="Manrope, system-ui, sans-serif" style="display: block; width: 100%; height: auto; overflow: visible"><rect x="30" y="62" width="242" height="40" rx="12" fill="#F5F3EF" stroke="#D3CEC5" stroke-width="1.5"/><rect x="46" y="74" width="140" height="6" rx="3" fill="#D3CEC5"/><rect x="46" y="85" width="90" height="6" rx="3" fill="#D3CEC5"/><rect x="30" y="110" width="242" height="40" rx="12" fill="#F5F3EF" stroke="#D3CEC5" stroke-width="1.5"/><rect x="46" y="122" width="140" height="6" rx="3" fill="#D3CEC5"/><rect x="46" y="133" width="90" height="6" rx="3" fill="#D3CEC5"/><rect x="30" y="158" width="242" height="40" rx="12" fill="#F5F3EF" stroke="#D3CEC5" stroke-width="1.5"/><rect x="46" y="170" width="140" height="6" rx="3" fill="#D3CEC5"/><rect x="46" y="181" width="90" height="6" rx="3" fill="#D3CEC5"/><rect x="30" y="206" width="242" height="40" rx="12" fill="#F5F3EF" stroke="#D3CEC5" stroke-width="1.5"/><rect x="46" y="218" width="140" height="6" rx="3" fill="#D3CEC5"/><rect x="46" y="229" width="90" height="6" rx="3" fill="#D3CEC5"/><g style="animation-name: loOld"><rect x="30" y="206" width="242" height="40" rx="12" fill="#FFFFFF" stroke="#8F8880" stroke-width="2"/><circle cx="50" cy="226" r="5" fill="#8F8880"/><text x="63" y="231" font-size="14" font-weight="600" fill="#0C0B0A" text-anchor="start">Our top 10 list</text><g fill="none" stroke="#8F8880" stroke-width="1.75" stroke-linecap="round" stroke-dasharray="5 6"><path d="M68 20H24Q12 20 12 32V216Q12 226 20 226H26"/><path d="M276 226H280Q290 226 290 236V277Q290 289 278 289H238"/></g><path d="M22 221L27 226L22 231" fill="none" stroke="#8F8880" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M240 284L235 289L240 294" fill="none" stroke="#8F8880" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><rect x="71" y="1" width="160" height="38" rx="19" fill="#FFFFFF" stroke="#D3CEC5" stroke-width="1.5"/><text x="151" y="25" font-size="13.5" font-weight="600" fill="#0C0B0A" text-anchor="middle">Low engagement</text><rect x="71" y="270" width="160" height="38" rx="19" fill="#FFFFFF" stroke="#D3CEC5" stroke-width="1.5"/><text x="151" y="294" font-size="13.5" font-weight="600" fill="#0C0B0A" text-anchor="middle">Lower ranking</text><text x="151" y="332" font-size="12" font-weight="500" fill="#5A544C" text-anchor="middle">Today</text></g><g style="animation-name: loA"><rect x="30" y="62" width="242" height="40" rx="12" fill="#FFFFFF" stroke="#4A8516" stroke-width="2"/><circle cx="50" cy="82" r="5" fill="#4A8516"/><text x="63" y="87" font-size="14" font-weight="600" fill="#0C0B0A" text-anchor="start">Our top 10 list</text><text x="151" y="332" font-size="12" font-weight="500" fill="#5A544C" text-anchor="middle">The goal</text></g><g style="animation-name: loB"><g fill="none" stroke="#4A8516" stroke-width="1.75" stroke-linecap="round" stroke-dasharray="5 6"><path d="M68 20H24Q12 20 12 32V72Q12 82 20 82H26"/><path d="M276 82H280Q290 82 290 92V277Q290 289 278 289H238"/></g><path d="M22 77L27 82L22 87" fill="none" stroke="#4A8516" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M240 284L235 289L240 294" fill="none" stroke="#4A8516" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><rect x="71" y="1" width="160" height="38" rx="19" fill="#FFFFFF" stroke="#4A8516" stroke-width="2"/><text x="151" y="25" font-size="13.5" font-weight="600" fill="#0C0B0A" text-anchor="middle">More engagement</text></g><g style="animation-name: loC"><rect x="71" y="270" width="160" height="38" rx="19" fill="#FFFFFF" stroke="#4A8516" stroke-width="2"/><text x="151" y="294" font-size="13.5" font-weight="600" fill="#0C0B0A" text-anchor="middle">Higher ranking</text></g></svg></div><div class="acw"><div class="acs" style="position: relative">
+<svg class="ac" viewBox="0 14 968 360" role="img" aria-label="Today, low engagement keeps our top 10 list low in Google results. The goal: more engagement lifts it to a higher ranking." font-family="Manrope, system-ui, sans-serif" style="display: block; width: 100%; height: auto; overflow: visible">
+<rect x="330" y="30" width="308" height="62" rx="15" fill="#F5F3EF" stroke="#D3CEC5" stroke-width="1.5"></rect><rect x="352" y="50" width="190" height="9" rx="4.5" fill="#D3CEC5"></rect><rect x="352" y="66" width="120" height="9" rx="4.5" fill="#D3CEC5"></rect><rect x="330" y="106" width="308" height="62" rx="15" fill="#F5F3EF" stroke="#D3CEC5" stroke-width="1.5"></rect><rect x="352" y="126" width="190" height="9" rx="4.5" fill="#D3CEC5"></rect><rect x="352" y="142" width="120" height="9" rx="4.5" fill="#D3CEC5"></rect><rect x="330" y="182" width="308" height="62" rx="15" fill="#F5F3EF" stroke="#D3CEC5" stroke-width="1.5"></rect><rect x="352" y="202" width="190" height="9" rx="4.5" fill="#D3CEC5"></rect><rect x="352" y="218" width="120" height="9" rx="4.5" fill="#D3CEC5"></rect><rect x="330" y="258" width="308" height="62" rx="15" fill="#F5F3EF" stroke="#D3CEC5" stroke-width="1.5"></rect><rect x="352" y="278" width="190" height="9" rx="4.5" fill="#D3CEC5"></rect><rect x="352" y="294" width="120" height="9" rx="4.5" fill="#D3CEC5"></rect>
+<g style="animation-name: loOld; opacity: 0"><rect x="330" y="30" width="308" height="62" rx="15" fill="#F5F3EF" stroke="#D3CEC5" stroke-width="1.5"></rect><rect x="352" y="50" width="190" height="9" rx="4.5" fill="#D3CEC5"></rect><rect x="352" y="66" width="120" height="9" rx="4.5" fill="#D3CEC5"></rect><rect x="330" y="106" width="308" height="62" rx="15" fill="#F5F3EF" stroke="#D3CEC5" stroke-width="1.5"></rect><rect x="352" y="126" width="190" height="9" rx="4.5" fill="#D3CEC5"></rect><rect x="352" y="142" width="120" height="9" rx="4.5" fill="#D3CEC5"></rect><rect x="330" y="182" width="308" height="62" rx="15" fill="#F5F3EF" stroke="#D3CEC5" stroke-width="1.5"></rect><rect x="352" y="202" width="190" height="9" rx="4.5" fill="#D3CEC5"></rect><rect x="352" y="218" width="120" height="9" rx="4.5" fill="#D3CEC5"></rect><rect x="330" y="258" width="308" height="62" rx="15" fill="#FFFFFF" stroke="#8F8880" stroke-width="2"></rect><circle cx="358" cy="289" r="7" fill="#8F8880"></circle><text x="376" y="295" font-size="17" font-weight="600" fill="#0C0B0A" text-anchor="start">Our top 10 list</text><g fill="none" stroke="#8F8880" stroke-width="2" stroke-linecap="round" stroke-dasharray="7 7"><path d="M202 290H326"></path></g><g fill="none" stroke="#8F8880" stroke-width="2" stroke-linecap="round" stroke-dasharray="7 7"><path d="M642 290H752"></path></g><rect x="4" y="262" width="196" height="56" rx="28" fill="#FFFFFF" stroke="#D3CEC5" stroke-width="1.5"></rect><text x="102" y="296" font-size="16" font-weight="500" fill="#0C0B0A" text-anchor="middle">Low engagement</text><rect x="756" y="262" width="208" height="56" rx="28" fill="#FFFFFF" stroke="#D3CEC5" stroke-width="1.5"></rect><text x="860" y="296" font-size="16" font-weight="500" fill="#0C0B0A" text-anchor="middle">Lower ranking</text><text x="484" y="360" font-size="14" font-weight="400" fill="#5A544C" text-anchor="middle">Today</text></g>
+<g style="animation-name: loA"><rect x="330" y="30" width="308" height="62" rx="15" fill="#FFFFFF" stroke="#4A8516" stroke-width="2"></rect><circle cx="358" cy="61" r="7" fill="#4A8516"></circle><text x="376" y="67" font-size="17" font-weight="600" fill="#0C0B0A" text-anchor="start">Our top 10 list</text><rect x="330" y="106" width="308" height="62" rx="15" fill="#F5F3EF" stroke="#D3CEC5" stroke-width="1.5"></rect><rect x="352" y="126" width="190" height="9" rx="4.5" fill="#D3CEC5"></rect><rect x="352" y="142" width="120" height="9" rx="4.5" fill="#D3CEC5"></rect><rect x="330" y="182" width="308" height="62" rx="15" fill="#F5F3EF" stroke="#D3CEC5" stroke-width="1.5"></rect><rect x="352" y="202" width="190" height="9" rx="4.5" fill="#D3CEC5"></rect><rect x="352" y="218" width="120" height="9" rx="4.5" fill="#D3CEC5"></rect><rect x="330" y="258" width="308" height="62" rx="15" fill="#F5F3EF" stroke="#D3CEC5" stroke-width="1.5"></rect><rect x="352" y="278" width="190" height="9" rx="4.5" fill="#D3CEC5"></rect><rect x="352" y="294" width="120" height="9" rx="4.5" fill="#D3CEC5"></rect><text x="484" y="360" font-size="14" font-weight="400" fill="#5A544C" text-anchor="middle">The goal</text></g>
+<g style="animation-name: loB"><g fill="none" stroke="#4A8516" stroke-width="2" stroke-linecap="round" stroke-dasharray="7 7"><path d="M202 61H326"></path></g><g fill="none" stroke="#4A8516" stroke-width="2" stroke-linecap="round" stroke-dasharray="7 7"><path d="M642 61H752"></path></g><rect x="4" y="33" width="196" height="56" rx="28" fill="#FFFFFF" stroke="#4A8516" stroke-width="2"></rect><text x="102" y="67" font-size="16" font-weight="600" fill="#0C0B0A" text-anchor="middle">More engagement</text></g>
+<g style="animation-name: loC"><rect x="756" y="33" width="208" height="56" rx="28" fill="#FFFFFF" stroke="#4A8516" stroke-width="2"></rect><text x="860" y="67" font-size="16" font-weight="600" fill="#0C0B0A" text-anchor="middle">Higher ranking</text></g>
+</svg>
+</div></div>
+</div>
+
+</section>
+
+<section id="problem" style="scroll-margin-top: 96px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center">
+<div class="eyeb" style="background: #E2DED6; border-radius: 999px; padding: 10px 24px; font-size: 16px; font-weight: 500; color: #5A544C">The problem</div>
+<h2 class="h2" style="margin: 0; max-width: 28em; font-size: 34px; letter-spacing: -.02em; line-height: 1.28; font-weight: 600">The homepage promised deals, then opened a regular list.</h2>
+<p style="margin: 0; max-width: 640px; font-size: 17px; line-height: 1.7; color: #5A544C">I reviewed our own page first, clicking through it like a shopper would.</p>
+</div>
+<div class="pan" style="background: #E2DED6; border-radius: 28px; padding: 56px 40px">
+<div class="flowx"><img src="cs-media/brg-deal-old-v2.webp" width="774" height="1437" alt="Old homepage box titled Shop Best Deals on Home and Kitchen, with four discounted products and a View all button" loading="lazy"><svg class="arr" viewBox="0 0 64 24" fill="none" aria-hidden="true"><path d="M2 12H60M51 4l9 8-9 8" stroke="#4A8516" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div class="res"><div><b>What shoppers expect after "View all"</b><span>A list of deals</span></div><div class="bad"><b>What they got</b><span>A regular list, with the discounted product somewhere inside</span><p class="body" style="margin-top: 8px">For example, the toaster opened our regular toaster list. That toaster was in it, but it was not a list of deals.</p></div></div></div>
+</div>
+<div class="stack" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px">
+<div class="card"><span class="k">1</span><h3>Overloaded</h3><p>Too many boxes competed for attention on one page.</p></div>
+<div class="card"><span class="k">2</span><h3>Unclear flow</h3><p>Buttons promised one thing and opened another.</p></div>
+<div class="card"><span class="k">3</span><h3>Wrong first impression</h3><p>We wanted to be known for reviews by editors. The homepage said something else.</p></div>
+</div>
+</section>
+
+<section id="goals" style="scroll-margin-top: 96px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center">
+<div class="eyeb" style="background: #E2DED6; border-radius: 999px; padding: 10px 24px; font-size: 16px; font-weight: 500; color: #5A544C">The goals</div>
+<h2 class="h2" style="margin: 0; max-width: 28em; font-size: 34px; letter-spacing: -.02em; line-height: 1.28; font-weight: 600">Two things the new homepage had to do.</h2>
+</div>
+<div class="stack" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px">
+<div style="border-top: 1px solid #D3CEC5; padding-top: 28px; text-align: center"><span class="gi"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.500 2"/></svg></span><div class="t3" style="font-size: 26px">More time on site</div><p class="body" style="margin-top: 10px">Give shoppers a reason to keep exploring.</p></div>
+<div style="border-top: 1px solid #D3CEC5; padding-top: 28px; text-align: center"><span class="gi"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7.500 3v5.500c0 4.500-3 7.700-7.500 9.500-4.500-1.800-7.500-5-7.500-9.500V6z"/><path d="M8.800 12l2.300 2.300 4.300-4.500"/></svg></span><div class="t3" style="font-size: 26px">Authority</div><p class="body" style="margin-top: 10px">Show who we are and how we rank products.</p></div>
+</div>
+</section>
+
+<section id="research" style="scroll-margin-top: 96px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center">
+<div class="eyeb" style="background: #E2DED6; border-radius: 999px; padding: 10px 24px; font-size: 16px; font-weight: 500; color: #5A544C">Research</div>
+<h2 class="h2" style="margin: 0; max-width: 28em; font-size: 34px; letter-spacing: -.02em; line-height: 1.28; font-weight: 600">Homepage visitors were not like our paid users.</h2>
+<p style="margin: 0; max-width: 640px; font-size: 17px; line-height: 1.7; color: #5A544C">Before designing, I wanted to know who comes to the homepage, and why.</p>
+</div>
+<div class="pan" style="background: #E2DED6; border-radius: 28px; padding: 40px">
+<div class="stack" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px">
+<div class="card src"><span class="gi" style="margin: 0; flex: none"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c0-3.600 2.900-6 6.500-6s6.500 2.400 6.500 6M16 5a3.500 3.500 0 0 1 0 6.500M18 14.500c2.200.8 3.500 2.800 3.500 5.500"/></svg></span><div><span class="k">Main source</span><h3 style="margin: 4px 0 6px">Google acquisition team</h3><p>I consulted the people who know our traffic, to understand the type of users and their intent.</p></div></div>
+<div class="card src"><span class="gi" style="margin: 0; flex: none"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20v-6M12 20V5M19 20v-9"/></svg></span><div><span class="k">Supporting data</span><h3 style="margin: 4px 0 6px">Our other tests</h3><p>I collected what we had already learned about how shoppers use our pages.</p></div></div>
+</div>
+<svg class="side" viewBox="0 0 1080 60" fill="none" aria-hidden="true" style="display: block; width: 100%; height: auto"><g stroke="#4A8516" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M264 6V20Q264 34 278 34H802Q816 34 816 20V6M540 34V56M533 49l7 7 7-7"/></g></svg>
+<div class="find">They want to explore, and buy <strong>the best product at the best price.</strong></div>
+</div>
+</section>
+
+<section id="competitors" style="scroll-margin-top: 96px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center">
+<div class="eyeb" style="background: #E2DED6; border-radius: 999px; padding: 10px 24px; font-size: 16px; font-weight: 500; color: #5A544C">Competitor research</div>
+<h2 class="h2" style="margin: 0; max-width: 28em; font-size: 34px; letter-spacing: -.02em; line-height: 1.28; font-weight: 600">Competitors open with lists. Deals are not the story.</h2>
+<p style="margin: 0; max-width: 640px; font-size: 17px; line-height: 1.7; color: #5A544C">I mapped the homepages of two competitors, section by section, and compared them with our plan.</p>
+</div>
+<div class="keepL" style="background: #E2DED6; border-radius: 28px; padding: 24px">
+<table class="cmp"><thead><tr><th scope="col" style="text-align: left">Section</th><th scope="col"><a href="https://www.bestproductsreviews.com/" target="_blank" rel="noopener" style="color: inherit">Best<wbr>Products<wbr>Reviews</a></th><th scope="col">Buyer's Guide</th><th scope="col">Our new page</th></tr></thead><tbody>
+<tr><th scope="row">Lists up front</th><td><span role="img" aria-label="Yes">✓</span></td><td><span role="img" aria-label="Yes">✓</span></td><td><span role="img" aria-label="Yes">✓</span></td></tr>
+<tr><th scope="row">Search bar</th><td><span role="img" aria-label="No">–</span></td><td><span role="img" aria-label="Yes">✓</span></td><td><span role="img" aria-label="Yes">✓</span></td></tr>
+<tr><th scope="row">Popular categories</th><td><span role="img" aria-label="Yes">✓</span></td><td><span role="img" aria-label="No">–</span></td><td><span role="img" aria-label="Yes">✓</span></td></tr>
+<tr><th scope="row">About us</th><td><span role="img" aria-label="Yes">✓</span></td><td><span role="img" aria-label="No">–</span></td><td><span role="img" aria-label="Yes">✓</span></td></tr>
+<tr><th scope="row">Latest articles</th><td><span role="img" aria-label="Yes">✓</span></td><td><span role="img" aria-label="Yes">✓</span></td><td><span role="img" aria-label="Yes">✓</span></td></tr>
+<tr><th scope="row">Email sign-up</th><td><span role="img" aria-label="Yes">✓</span></td><td><span role="img" aria-label="Yes">✓</span></td><td>Footer link</td></tr>
+<tr><th scope="row">How products are ranked</th><td><span role="img" aria-label="No">–</span></td><td><span role="img" aria-label="No">–</span></td><td><span role="img" aria-label="Yes">✓</span></td></tr>
+</tbody></table>
+</div>
+</section>
+
+<section id="insight" style="scroll-margin-top: 96px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center">
+<div class="eyeb" style="background: #E2DED6; border-radius: 999px; padding: 10px 24px; font-size: 16px; font-weight: 500; color: #5A544C">Key insight</div>
+<h2 class="h2b" style="margin: 0; max-width: 15em; font-size: 60px; letter-spacing: -.035em; line-height: 1.1; font-weight: 600">Reviews come first. Deals are a bonus.</h2>
+<p style="margin: 0; max-width: 640px; font-size: 17px; line-height: 1.7; color: #5A544C">Deals stay on the page. They just should not be the first thing the page says about us.</p>
+</div>
+
+</section>
+
+<section id="approach" style="scroll-margin-top: 96px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center">
+<div class="eyeb" style="background: #E2DED6; border-radius: 999px; padding: 10px 24px; font-size: 16px; font-weight: 500; color: #5A544C">The approach</div>
+<h2 class="h2" style="margin: 0; max-width: 28em; font-size: 34px; letter-spacing: -.02em; line-height: 1.28; font-weight: 600">Same data, clearer page.</h2>
+<p style="margin: 0; max-width: 640px; font-size: 17px; line-height: 1.7; color: #5A544C">The old page already picked popular lists and discounts automatically. I kept that logic and changed how it is shown.</p>
+</div>
+<div class="pan" style="background: #E2DED6; border-radius: 28px; padding: 48px">
+<div class="chg"><div><div class="lab">Before: a box of deals for every category</div><img src="cs-media/brg-deal-old-v2.webp" width="774" height="1437" alt="Old blue deals box for Home and Kitchen" loading="lazy" style="width: 200px"></div><svg class="arr" viewBox="0 0 64 24" fill="none" aria-hidden="true"><path d="M2 12H60M51 4l9 8-9 8" stroke="#4A8516" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><div><div class="lab">After: one row of discounted products</div><img src="cs-media/brg-deal-new.webp" width="410" height="673" alt="New product card with a 17% off tag and a Buy it on Amazon button" loading="lazy" style="width: 220px; border-radius: 16px"></div></div>
+</div>
+<div class="pan" style="background: #E2DED6; border-radius: 28px; padding: 48px">
+<div class="chg"><div><div class="lab">Before: two separate category sections</div><div style="display: flex; flex-direction: column; gap: 16px"><img src="cs-media/brg-old-cats.webp" width="960" height="222" alt="Old Categories to Explore section with six category cards" loading="lazy" style="width: 100%"><img src="cs-media/brg-old-spot.webp" width="960" height="194" alt="Old Home and Kitchen section with four lists" loading="lazy" style="width: 100%"></div></div><svg class="arr" viewBox="0 0 64 24" fill="none" aria-hidden="true"><path d="M2 12H60M51 4l9 8-9 8" stroke="#4A8516" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><div><div class="lab">After: one section with category chips</div><img src="cs-media/brg-m-lists.webp" width="786" height="1160" alt="New Our Top Lists section on mobile, with category chips" loading="lazy" style="width: 240px; border-radius: 14px"></div></div>
+</div>
+
+</section>
+
+<section id="solution" style="scroll-margin-top: 96px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center">
+<div class="eyeb" style="background: #E2DED6; border-radius: 999px; padding: 10px 24px; font-size: 16px; font-weight: 500; color: #5A544C">The solution</div>
+<h2 class="h2" style="margin: 0; max-width: 28em; font-size: 34px; letter-spacing: -.02em; line-height: 1.28; font-weight: 600">Designed for mobile first, then for desktop.</h2>
+<p style="margin: 0; max-width: 640px; font-size: 17px; line-height: 1.7; color: #5A544C">I started from the smallest screen, then gave desktop the same care, because many homepage visitors came from there. The order of sections stays the same on both.</p>
+</div>
+<div class="duo">
+<figure><figcaption>Mobile<span class="note"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.500" width="10" height="19" rx="5"/><path d="M12 7v4"/></svg>Scroll inside to view the whole page</span></figcaption><div><div class="phone"><div class="view" tabindex="0" role="region" aria-label="Mobile homepage, scrollable"><img src="cs-media/brg-mobile.webp" width="786" height="8812" alt="New BestReviews.Guide homepage on mobile" loading="lazy"></div></div></div></figure>
+<figure><figcaption>Desktop<span class="note"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.500" width="10" height="19" rx="5"/><path d="M12 7v4"/></svg>Scroll inside to view the whole page</span></figcaption><div><div class="brow"><i aria-hidden="true"></i><div class="view" tabindex="0" role="region" aria-label="Desktop homepage, scrollable"><img src="cs-media/brg-desktop.webp" width="1440" height="3881" alt="New BestReviews.Guide homepage on desktop" loading="lazy"></div></div></div></figure>
+</div>
+<div class="links"><a href="cs-media/brg-mobile.webp" target="_blank" rel="noopener">Full mobile design</a><a href="cs-media/brg-desktop.webp" target="_blank" rel="noopener">Full desktop design</a></div>
+</section>
+
+<section id="real-data" style="scroll-margin-top: 96px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center">
+<div class="eyeb" style="background: #E2DED6; border-radius: 999px; padding: 10px 24px; font-size: 16px; font-weight: 500; color: #5A544C">Designing with real data</div>
+<h2 class="h2" style="margin: 0; max-width: 28em; font-size: 34px; letter-spacing: -.02em; line-height: 1.28; font-weight: 600">Every card had to work with any product from Amazon.</h2>
+<p style="margin: 0; max-width: 640px; font-size: 17px; line-height: 1.7; color: #5A544C">The products come from the Amazon API, and no two look the same. I planned each card, badge and element around the data it would receive.</p>
+</div>
+<div class="pan" style="background: #E2DED6; border-radius: 28px; padding: 48px 40px">
+<div class="ana">
+<img src="cs-media/brg-deal-new.webp" width="410" height="673" alt="Product card with a discount badge, image, brand, title, rating and Amazon button" loading="lazy">
+<svg class="side" viewBox="0 0 1080 476" fill="none" aria-hidden="true"><g stroke="#4A8516" stroke-width="2" stroke-linecap="round"><path d="M262 135H424"/><circle cx="424" cy="135" r="4.500" fill="#4A8516" stroke="#FFFFFF" stroke-width="2"/><path d="M262 348H408"/><circle cx="408" cy="348" r="4.500" fill="#4A8516" stroke="#FFFFFF" stroke-width="2"/><path d="M818 47H664"/><circle cx="664" cy="47" r="4.500" fill="#4A8516" stroke="#FFFFFF" stroke-width="2"/><path d="M818 435H672"/><circle cx="672" cy="435" r="4.500" fill="#4A8516" stroke="#FFFFFF" stroke-width="2"/></g></svg>
+<div style="left: 16px; top: 122px; text-align: right"><b>Image</b><p>Tall or wide, it fits the same box.</p></div>
+<div style="left: 16px; top: 335px; text-align: right"><b>Title</b><p>One line, however long it is.</p></div>
+<div style="right: 16px; top: 34px"><b>Discount badge</b><p>Always in the same corner.</p></div>
+<div style="right: 16px; top: 422px"><b>Button</b><p>Lines up across the whole row.</p></div>
+</div>
+</div>
+<div class="stack" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px">
+<div class="card"><div class="pcs keepL"><div><small class="no">Without a rule</small><div class="pc"><img src="cs-media/brg-pic-card.webp" width="368" height="383" alt="" loading="lazy"><span>Shark NV752 Rotator Powered Lift-Away TruePet Upright Vacuum</span><em>★ 4.9</em><u>Buy it on Amazon</u></div></div><div><small>My design</small><div class="pc"><img src="cs-media/brg-pic-card.webp" width="368" height="383" alt="" loading="lazy"><span class="one">Shark NV752 Rotator Powered Lift-Away TruePet Upright Vacuum</span><em>★ 4.9</em><u>Buy it on Amazon</u></div></div></div><h3 style="margin-top: 6px">What if the title is very long?</h3><p>It stays on one line and ends with “…”, so the rating and button never move.</p></div>
+<div class="card"><div class="pcs keepL" style="flex: 1; align-items: center"><div class="pc"><img src="cs-media/brg-pic-tall.webp" width="234" height="244" alt="Tall vacuum centred in the image box" loading="lazy"></div><div class="pc"><img src="cs-media/brg-pic-wide.webp" width="234" height="244" alt="Wide treadmill centred in the same image box" loading="lazy"></div></div><h3 style="margin-top: 6px">What if every image has a different shape?</h3><p>Each product sits in the same soft-coloured box, with the badge on top.</p></div>
+</div>
+</section>
+
+<section id="responsive" style="scroll-margin-top: 96px; display: flex; flex-direction: column; gap: 56px">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center">
+<div class="eyeb" style="background: #E2DED6; border-radius: 999px; padding: 10px 24px; font-size: 16px; font-weight: 500; color: #5A544C">Responsive design</div>
+<h2 class="h2" style="margin: 0; max-width: 28em; font-size: 34px; letter-spacing: -.02em; line-height: 1.28; font-weight: 600">Each section starts on mobile and grows on desktop.</h2>
+</div>
+<div style="display: flex; flex-direction: column; gap: 24px">
+<div class="dec"><div><span class="k" style="margin-bottom: 8px">Goal: more time on site</span><h3>Top lists, one tap away</h3></div><p class="body">Chips sort the lists by category. On mobile, four lists fit in a two-by-two grid. On desktop, they open into one row.</p></div>
+<div class="duo"><figure class="mv"><figcaption>Mobile</figcaption><img src="cs-media/brg-m-lists.webp" width="786" height="1160" alt="Top lists on mobile: a two by two grid" loading="lazy" class="crop"></figure><figure><figcaption>Desktop</figcaption><img src="cs-media/brg-d-lists.webp" width="1180" height="505" alt="Top lists on desktop: four cards in a row" loading="lazy" class="crop"></figure></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 24px">
+<div class="dec"><div><span class="k" style="margin-bottom: 8px">Goal: authority</span><h3>How we rank, in the open</h3></div><p class="body">On mobile, an accordion keeps the section short. On desktop, there is room to show all four cards open.</p></div>
+<div class="duo"><figure class="mv"><figcaption>Mobile</figcaption><img src="cs-media/brg-m-method.webp" width="786" height="1360" alt="Methodology on mobile: an accordion" loading="lazy" class="crop"></figure><figure><figcaption>Desktop</figcaption><img src="cs-media/brg-d-method.webp" width="1180" height="593" alt="Methodology on desktop: four open cards" loading="lazy" class="crop"></figure></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 24px">
+<div class="dec"><div><span class="k" style="margin-bottom: 8px">Goal: more time on site</span><h3>Articles that are easy to scan</h3></div><p class="body">Compact rows fit more articles on a phone. On desktop, they become larger, image-led cards.</p></div>
+<div class="duo"><figure class="mv"><figcaption>Mobile</figcaption><img src="cs-media/brg-m-articles.webp" width="786" height="1170" alt="Latest articles on mobile: compact rows" loading="lazy" class="crop"></figure><figure><figcaption>Desktop</figcaption><img src="cs-media/brg-d-articles.webp" width="1180" height="505" alt="Latest articles on desktop: three cards" loading="lazy" class="crop"></figure></div>
+</div>
+
+</section>
+
+<section id="impact" style="scroll-margin-top: 96px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center">
+<div class="eyeb" style="background: #E2DED6; border-radius: 999px; padding: 10px 24px; font-size: 16px; font-weight: 500; color: #5A544C">Impact</div>
+<h2 class="h2" style="margin: 0; max-width: 28em; font-size: 34px; letter-spacing: -.02em; line-height: 1.28; font-weight: 600">More engagement, and a better Google ranking.</h2>
+<p style="margin: 0; max-width: 640px; font-size: 17px; line-height: 1.7; color: #5A544C">Improving our Google ranking was the main KPI. The new homepage helped us get there.</p>
+</div>
+<div class="stack" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px">
+<div style="border-top: 1px solid #D3CEC5; padding-top: 28px; text-align: center">
+<div style="font-size: 88px; font-weight: 600; letter-spacing: -.05em; line-height: 1">+7%</div>
+<div style="margin-top: 14px; font-size: 16px; color: #5A544C">engagement rate, compared with the old homepage</div>
+</div>
+<div style="border-top: 1px solid #D3CEC5; padding-top: 28px; text-align: center">
+<div style="font-size: 88px; font-weight: 600; letter-spacing: -.05em; line-height: 1">+12%</div>
+<div style="margin-top: 14px; font-size: 16px; color: #5A544C">organic traffic in our top lists</div>
+</div>
+<div style="border-top: 1px solid #D3CEC5; padding-top: 28px; text-align: center">
+<div style="font-size: 88px; font-weight: 600; letter-spacing: -.05em; line-height: 1"><svg viewBox="0 0 88 88" width="88" height="88" fill="none" role="img" aria-label="Up" style="display: block; margin: 0 auto"><path d="M44 74V16M20 40l24-24 24 24" stroke="#0C0B0A" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<div style="margin-top: 14px; font-size: 16px; color: #5A544C">Google ranking, our main KPI</div>
+</div>
+</div>
+</section>
+
+</main>
+
+<div style="height: 86px"></div>
+<nav class="stack" aria-label="More case studies" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<a href="cs2-funnel.html" style="background: #E2DED6; border-radius: 28px; padding: 26px; display: flex; flex-direction: column; gap: 6px; text-decoration: none">
+<span style="font-size: 13px; color: #6E675E">← Previous</span>
+<span style="font-size: 20px; font-weight: 600; color: #0C0B0A">Data-Driven UX Funnel</span>
+<span style="font-size: 14px; color: #5A544C">eCommerce · A/B testing</span>
+</a>
+<a href="seller-platform.html" style="background: #E2DED6; border-radius: 28px; padding: 26px; display: flex; flex-direction: column; gap: 6px; text-decoration: none">
+<span style="font-size: 13px; color: #6E675E">Next →</span>
+<span style="font-size: 20px; font-weight: 600; color: #0C0B0A">Seller Platform</span>
+<span style="font-size: 14px; color: #5A544C">Product Design · SaaS · B2B</span>
+</a>
+</nav>
+</div>
+</div>
+<script>
+class DCLogic { setState(s) { Object.assign(this.state, typeof s === 'function' ? s(this.state) : s); } }
+class Component extends DCLogic {
+  state = { contactOpen: false };
+  // Plays an entrance each time the element scrolls into view. Without motion the finished state shows.
+  onScroll(build, ratio) {
+    let io = null, anims = [];
+    return (el) => {
+      if (io) { io.disconnect(); io = null; anims.forEach((a) => a.cancel()); anims = []; }
+      if (!el || !el.animate || !window.IntersectionObserver) return;
+      if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      let played = false;
+      const reset = () => {
+        anims.forEach((a) => a.cancel());
+        anims = build(el);
+        anims.forEach((a) => { a.pause(); a.currentTime = 0; });
+        played = false;
+      };
+      io = new IntersectionObserver((list) => {
+        const e = list[list.length - 1];
+        if (!e.isIntersecting) { reset(); return; }
+        if (!anims.length) reset();
+        if (!played && e.intersectionRatio >= ratio) { played = true; anims.forEach((a) => a.play()); }
+      }, { threshold: [0, ratio] });
+      io.observe(el);
+    };
+  }
+  draw(path, duration, delay, easing) {
+    const L = path.getTotalLength();
+    return path.animate([{ strokeDasharray: L + ' ' + L, strokeDashoffset: L }, { strokeDasharray: L + ' ' + L, strokeDashoffset: 0 }], { duration, delay, easing, fill: 'backwards' });
+  }
+  loopVideo = (el) => {
+    if (!el) return;
+    el.muted = true;
+    el.defaultMuted = true;
+    el.loop = true;
+    el.playsInline = true;
+    const go = () => { const p = el.play(); if (p && p.catch) p.catch(() => {}); };
+    el.onended = () => { el.currentTime = 0; go(); };
+    el.oncanplay = () => { el.oncanplay = null; go(); };
+    if (el.readyState >= 3) go();
+  };
+  // data-draw="delay duration", data-grow, data-pop and data-fade="delay" (ms) animate the chart on entry.
+  chartRef = this.onScroll((el) => {
+    const all = (k) => [...el.querySelectorAll('[data-' + k + ']')].map((n) => [n, ...n.getAttribute('data-' + k).split(' ').map(Number)]);
+    const box = (n, o) => { n.style.transformBox = 'fill-box'; n.style.transformOrigin = o; };
+    const out = all('draw').map(([n, at, d]) => this.draw(n, d, at, 'cubic-bezier(.37,0,.63,1)'));
+    all('grow').forEach(([n, at]) => { box(n, 'center bottom'); out.push(n.animate([{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 900, delay: at, easing: 'cubic-bezier(.22,.8,.3,1)', fill: 'backwards' })); });
+    all('pop').forEach(([n, at]) => { box(n, 'center'); out.push(n.animate([{ transform: 'scale(0)' }, { transform: 'scale(1.15)', offset: 0.6 }, { transform: 'scale(1)' }], { duration: 420, delay: at, easing: 'ease-out', fill: 'backwards' })); });
+    all('fade').forEach(([n, at]) => out.push(n.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 400, delay: at, easing: 'ease-out', fill: 'backwards' })));
+    return out;
+  }, 0.5);
+  questionsRef = this.onScroll((el) => {
+    const [title, bracket, grid] = el.children;
+    const rise = (n, delay) => n.animate([{ opacity: 0, transform: 'translateY(28px)' }, { opacity: 1, transform: 'none' }], { duration: 800, delay, easing: 'cubic-bezier(.22,.8,.3,1)', fill: 'backwards' });
+    const out = [rise(title, 0)];
+    bracket.querySelectorAll('path').forEach((p, i) => out.push(this.draw(p, i ? 700 : 250, i ? 600 : 350, 'ease-in-out')));
+    [...grid.children].forEach((q, i) => out.push(rise(q, 900 + i * 350)));
+    return out;
+  }, 0.97);
+  renderVals() {
+    return {
+      contactOpen: this.state.contactOpen,
+      chartRef: this.chartRef,
+      questionsRef: this.questionsRef,
+      loopVideo: this.loopVideo,
+      toggleContact: () => this.setState({ contactOpen: !this.state.contactOpen })
+    };
+  }
+}
+const page = new Component();
+const vals = page.renderVals();
+document.querySelectorAll('[data-ref]').forEach((el) => { const f = vals[el.dataset.ref]; if (typeof f === 'function') f(el); });
+const btn = document.querySelector('[data-contact]'), panel = document.querySelector('[data-contact-panel]');
+if (btn && panel) btn.addEventListener('click', () => { panel.hidden = !panel.hidden; btn.setAttribute('aria-expanded', String(!panel.hidden)); });
+if (btn && panel) {
+  const close = () => { panel.hidden = true; btn.setAttribute('aria-expanded', 'false'); };
+  document.addEventListener('click', (e) => { if (!panel.contains(e.target) && !btn.contains(e.target)) close(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+  panel.querySelectorAll('[data-copy]').forEach((el) => el.addEventListener('click', () => {
+    const hint = el.querySelector('[data-hint]'), text = hint.textContent;
+    navigator.clipboard.writeText(el.dataset.copy).then(() => { hint.textContent = 'Copied'; setTimeout(() => { hint.textContent = text; }, 1400); }).catch(() => {});
+  }));
+}
+const phone = matchMedia('(max-width: 700px)');
+
+// Phones: tap a screen to see it large, then drag to look around
+const view = document.createElement('div');
+view.className = 'zoomView';
+view.setAttribute('role', 'dialog');
+view.setAttribute('aria-modal', 'true');
+view.setAttribute('aria-label', 'Enlarged screenshot');
+view.innerHTML = '<button type="button" aria-label="Close">&times;</button><div></div><p>Drag to explore · pinch to zoom</p>';
+document.body.append(view);
+const hideView = () => { view.classList.remove('open'); view.children[1].textContent = ''; document.documentElement.style.overflow = ''; };
+// Closing goes through history, so the phone's back button closes the viewer too
+const closeView = () => { if (view.classList.contains('open')) history.back(); };
+addEventListener('popstate', hideView);
+view.firstChild.addEventListener('click', closeView);
+addEventListener('keydown', (e) => { if (e.key === 'Escape') closeView(); });
+const media = document.querySelectorAll('main img, main video');
+const zoomable = (el) => (el.naturalWidth || el.videoWidth) >= 400 && !el.closest('a') && el.getBoundingClientRect().width > 100;
+const badges = new Map();
+const mark = () => media.forEach((el) => {
+  const box = el.parentElement, on = phone.matches && zoomable(el);
+  let badge = badges.get(box);
+  if (!on) { if (badge && badge.el === el) { badge.node.remove(); badges.delete(box); } return; }
+  el.classList.add('zoomable');
+  if (!badge) {
+    if (getComputedStyle(box).position === 'static') box.style.position = 'relative';
+    badge = { el, node: document.createElement('span') };
+    badge.node.className = 'zoomBadge';
+    badge.node.setAttribute('aria-hidden', 'true');
+    badge.node.textContent = '⤢';
+    box.append(badge.node);
+    badges.set(box, badge);
+  }
+  if (badge.el === el) { badge.node.style.left = `${el.offsetLeft + el.offsetWidth - 36}px`; badge.node.style.top = `${el.offsetTop + 8}px`; }
+});
+media.forEach((el) => el.addEventListener(el.tagName === 'VIDEO' ? 'loadedmetadata' : 'load', mark));
+addEventListener('load', mark);
+addEventListener('resize', mark);
+mark();
+media.forEach((el) => {
+  el.addEventListener('click', () => {
+    if (!phone.matches || !zoomable(el)) return;
+    const big = el.cloneNode(true), box = view.children[1];
+    big.removeAttribute('data-ref'); big.removeAttribute('class');
+    const ratio = (el.naturalWidth || el.videoWidth) / (el.naturalHeight || el.videoHeight);
+    // Very tall screens fill the width and scroll
+    big.style.cssText = `width:${Math.round(ratio < .4 ? innerWidth : Math.min((innerHeight - 90) * ratio, innerWidth * 2.6))}px`;
+    box.replaceChildren(big); view.classList.add('open'); document.documentElement.style.overflow = 'hidden';
+    history.pushState({ zoom: true }, '');
+    if (big.play) { big.muted = true; big.currentTime = el.currentTime; big.play().catch(() => {}); }
+    box.scrollLeft = (box.scrollWidth - box.clientWidth) / 2;
+  });
+});
+
+</script>
+</body>
+</html>
